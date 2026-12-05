@@ -141,6 +141,7 @@ These thresholds were set by looking at the map: harvested fields, village pixel
   - otherwise `other`: a change where neither built-like surface nor bare ground dominates (mixed surfaces, vegetation loss).
 
   A site of tens of hectares can be `building_footprint`: at 10 m that means "surface that reads like buildings", not a count of buildings. The sub-metre step gives the count.
+- **Regrading and demolition** (the brief asks to document them in `evidence_note` rather than present them as a new build). The `evidence_note` of every `earthworks` site says in words that it is recorded as ground work, not as a new build, and that it can be site preparation, a cleared plot, a quarry or a harvested field. Demolition is not a class of its own: at 10 m a cleared plot reads as bare ground, so it falls under `earthworks` and carries the same note.
 - **`confidence`** (Sentinel-2):
   - `high`: magnitude ≥ 2 × threshold and ≥ 20% built-like;
   - `medium`: magnitude ≥ 1.4 × threshold (0.126);
@@ -200,7 +201,9 @@ The gain is real but small.
 
 The ladder runs after the frozen Sentinel-2 run.
 - **What it never changes:** it never removes a site and never changes a polygon, a `site_id`, the counts or the sample check; the status stays `requires_review`.
-- **What it changes:** only `scale`, `priority_reason`, the `confirmation` term, `score`, `priority_rank`, `confidence`, `sensors_used` and the `hires_*` fields.
+- **What it changes:** only `scale`, `priority_reason`, the `confirmation` term, `score`, `priority_rank`, `confidence`, `sensors_used` and the `hires_*` fields. For two rules of the brief it also writes:
+  - `lat` / `lon` with 6 decimals. The frozen run wrote 4 decimals (about 10 m), which put the point of 64 narrow sites just outside their polygon. It is the same representative point; `ladder.py` checks that every point lies inside its polygon and within the rounding of the frozen values;
+  - the regrading sentence in the `evidence_note` of `earthworks` sites (section 4.4).
 - **The Sentinel-2-only queue** is kept as [`outputs/review_queue_s2.csv`](outputs/review_queue_s2.csv); every row of the final queue also carries `s2_priority_rank`, `s2_score` and `s2_confidence`.
 
 **Zones** ([`zones.py`](newtashkent/zones.py)):

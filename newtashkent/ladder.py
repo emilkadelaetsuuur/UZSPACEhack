@@ -13,6 +13,10 @@ They change only these fields (brief v2, section 6):
   sensors_used     S2+VHR where a sub-metre pair was actually used (VHR: very high resolution archive)
   hires_*          sub-metre status, number of new roof groups, the image dates and the appearance interval
   mag              written with 6 decimals: the value the confidence rule used (4 decimals made two sites look misclassified)
+  lat, lon         written with 6 decimals. The core run wrote 4 (about 10 m), which put the point of 64 thin sites just
+                   outside their polygon; the brief asks for a point inside it. Same representative point, same values.
+  evidence_note    earthworks sites say in words that they are recorded as ground work, not as a new build (brief:
+                   document regrading or demolition in evidence_note); sub-metre sites say where that check is
 
 Run after zones.py and hires.py:  python newtashkent/ladder.py
 Writes outputs/review_queue.csv, review_queue.geojson, candidate_sites.gpkg, ladder_summary.json; keeps review_queue_s2.csv.
@@ -33,6 +37,24 @@ REQUIRED = ["site_id", "lat", "lon", "area_m2", "period_1", "period_2", "priorit
             "evidence_note", "change_type", "confidence", "sensors_used"]
 HIRES_COLS = ["hires_status", "hires_new_structures", "hires_before", "hires_after", "hires_first_seen_after",
               "hires_first_seen_before", "hires_scope"]
+# detect_changes.change_type(): earthworks = half or more of the site is bare ground in 2025 and the built-surface rule
+# does not apply. At 10 m a cleared (demolished) plot looks the same, so the note covers both.
+EARTHWORKS_NOTE = ("Earthworks or regrading: 50% or more bare ground in 2025 and not enough built-like surface for a "
+                   "building class, so it is recorded as ground work, not as a new build. It can be site preparation, "
+                   "a cleared plot, a quarry or a harvested field.")
+
+
+def inside_points(site_ids):
+    """lat / lon of each site's representative point with 6 decimals, from the polygons in candidate_sites.gpkg.
+    The same point detect_changes.py computed (it rounded to 6 and its CSV kept 4); checked against the 4-decimal values."""
+    polys = gpd.read_file(OUT / "candidate_sites.gpkg")[["site_id", "geometry"]].set_index("site_id")
+    rep = polys.geometry.representative_point().to_crs("EPSG:4326")
+    pts = pd.DataFrame({"lat": rep.y.round(6), "lon": rep.x.round(6)}).loc[site_ids]
+    inside = polys.geometry.loc[site_ids].contains(
+        gpd.GeoSeries(gpd.points_from_xy(pts["lon"], pts["lat"]), index=pts.index, crs="EPSG:4326").to_crs(polys.crs))
+    if not inside.all():
+        raise RuntimeError(f"points outside their polygon: {list(inside[~inside].index[:5])}")
+    return pts
 
 
 def s2_queue():
@@ -116,6 +138,8 @@ def main():
         terms["confirmation"] = confirm
         if sensors != "S2":                      # the note holds the Sentinel-2 values only; say where the rest is
             r["evidence_note"] = r["evidence_note"].replace("sensors S2.", "Sentinel-2 values; the sub-metre check is in priority_reason.")
+        if r["change_type"] == "earthworks":
+            r["evidence_note"] = f"{r['evidence_note']} {EARTHWORKS_NOTE}"
         r.update(priority_terms=json.dumps(terms), score=round(sum(terms.values()), 2), confidence=confidence, sensors_used=sensors,
                  priority_reason=" ".join(reason), mag=r["mag_exact"],
                  hires_status=h and h["status"], hires_new_structures=h and int(h["new_structures"] or 0),
@@ -125,10 +149,17 @@ def main():
         rows.append(r)
     sites = pd.DataFrame(rows).sort_values(["score", "area_m2"], ascending=[False, False]).reset_index(drop=True)
     sites["priority_rank"] = np.arange(1, len(sites) + 1)
+    pts = inside_points(sites["site_id"])
+    if (np.abs(pts["lat"].values - sites["lat"].values).max() > 5.1e-5
+            or np.abs(pts["lon"].values - sites["lon"].values).max() > 5.1e-5):
+        raise RuntimeError("representative points differ from the core run's")
+    sites["lat"], sites["lon"] = pts["lat"].values, pts["lon"].values
 
     extra = ["scale", "score", "priority_terms", "s2_priority_rank", "s2_score", "s2_confidence", *HIRES_COLS,
              "built_frac", "crop1_frac", "bare_frac", "mag", "d_ndvi", "d_ndbi", "d_bsi", "d_vis", "road_m"]
-    sites[REQUIRED + extra].to_csv(OUT / "review_queue.csv", index=False, float_format="%.4f")
+    table = sites[REQUIRED + extra].copy()
+    table["lat"], table["lon"] = table["lat"].map("{:.6f}".format), table["lon"].map("{:.6f}".format)
+    table.to_csv(OUT / "review_queue.csv", index=False, float_format="%.4f")
     point_cols = REQUIRED + ["scale", "score", "priority_terms", "s2_priority_rank", *HIRES_COLS]
     gpd.GeoDataFrame(sites[point_cols], geometry=gpd.points_from_xy(sites["lon"], sites["lat"]), crs="EPSG:4326").to_file(
         OUT / "review_queue.geojson", driver="GeoJSON")
