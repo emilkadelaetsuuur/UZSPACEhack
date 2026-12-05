@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-05T16:09",
+ "generated": "2026-12-05T16:42",
  "imagery": "Esri World Imagery Wayback (Maxar, Vantor, Earthstar Geographics and the GIS User Community); capture dates from SRC_DATE2",
  "model": "ResNet-18 building-presence model (roof visible in a 10 m cell), trained before the hackathon on 0.31-0.5 m imagery of other parts of Tashkent, Kibray and Samarkand; not trained on New Tashkent",
  "status_text": {
@@ -32,7 +32,8 @@
   "NEW_MIN": 0.03,
   "NONE_MAX": 0.05,
   "ABSENT_MAX": 0.2,
-  "CHIP_PX": 480,
+  "CHIP_PX_MIN": 480,
+  "CHIP_PX_MAX": 1000,
   "CHIP_MAX_M": 400.0,
   "CHIP_MIN_M": 120.0
  },

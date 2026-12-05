@@ -16,7 +16,9 @@ of the zones among the first 40 rows, and the 8 development points for the local
   6. status, from a closed list: new_structures (n), earthworks_only, no_structure_visible, existing_structures,
      not_checked_coarse (the model was trained on 0.31-0.5 m imagery: a capture whose metadata resolution is coarser than
      COARSE_M, or for which the archive has only zoom-17 tiles, about 0.9 m per pixel, over most of the place), not_checked;
-  7. before/after cut-outs, CHIP_PX square, outline in red with a dark edge (the same files go to the local VLM).
+  7. before/after cut-outs at the archive's own resolution (CHIP_PX_MIN to CHIP_PX_MAX pixels square), outline in red
+     with a dark edge: a site's outline smoothed for display (outline.py), a zone start cell's 250 m square
+     (the same files go to the local VLM).
 
 The model was trained before the hackathon (04.12.2026) on other parts of Tashkent, Kibray and Samarkand; its weights
 are not in this repository (brief rule), so this step runs only where models/building_presence.pt exists.
@@ -24,6 +26,7 @@ Every threshold below was fixed before the first run on New Tashkent. ladder.py 
 
 Run:  python newtashkent/hires.py [--only site|zone_cell|dev_point] [--threads N]
       python newtashkent/hires.py --collect     (rebuild results.json and outputs/hires_sites.csv from the cache, no model)
+      python newtashkent/hires.py --chips       (redraw the cut-outs of finished places from cached tiles, no model)
 Writes: data/newtashkent_hires/units/<id>.json (cache: finished places are not recomputed),
         data/newtashkent_hires/chips/<id>_before.jpg, <id>_after.jpg, data/newtashkent_hires/results.json,
         outputs/hires_sites.csv
@@ -44,7 +47,9 @@ import pandas as pd
 import requests
 import shapely
 from scipy import ndimage
-from shapely.geometry import shape
+from shapely.geometry import Polygon, shape
+
+import outline
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 WORK = ROOT / "data" / "newtashkent_hires"
@@ -76,7 +81,7 @@ COARSE_TILES_MAX = 0.5     # ... same if over half of the tiles had to be enlarg
 NEW_MIN = 0.03             # new_structures: at least 3% of the cells show a new roof
 NONE_MAX = 0.05            # no structure: roofs on under 5% of the cells on "after"
 ABSENT_MAX = 0.2           # dating: a snapshot is "absent" if under 20% of the new-roof cells show a roof
-CHIP_PX = 480              # cut-outs, at least 448 px (brief)
+CHIP_PX_MIN, CHIP_PX_MAX = 480, 1000   # cut-outs: native archive pixels, at least 448 px (brief)
 CHIP_MAX_M, CHIP_MIN_M = 400.0, 120.0
 STATUS_TEXT = {
     "new_structures": "new structures",
@@ -373,18 +378,21 @@ def look(model, version, local, gx, gy):
 
 
 def cutout(version, geom_ll, window_ll, path):
-    """Cut-out of the window with the outline in red over a dark edge; returns the Laplacian sharpness."""
+    """Cut-out of the window with the outline in red over a dark edge; returns the Laplacian sharpness.
+    Size: the archive's own pixels over the window, within CHIP_PX_MIN..CHIP_PX_MAX (no blur from resampling)."""
     mosaic = Mosaic(version, window_ll)
     (x0, y0), (x1, y1) = mosaic.px(window_ll[0], window_ll[3]), mosaic.px(window_ll[2], window_ll[1])
     x0, y0, x1, y1 = (int(round(v)) for v in (x0, y0, x1, y1))
     crop = mosaic.image[max(0, y0):y1, max(0, x0):x1]
-    out = cv2.resize(crop, (CHIP_PX, CHIP_PX), interpolation=cv2.INTER_AREA if crop.shape[0] > CHIP_PX else cv2.INTER_CUBIC)
-    sx, sy = CHIP_PX / max(1, x1 - x0), CHIP_PX / max(1, y1 - y0)
+    size = int(min(max(crop.shape[0], CHIP_PX_MIN), CHIP_PX_MAX))
+    out = cv2.resize(crop, (size, size), interpolation=cv2.INTER_AREA if crop.shape[0] > size else cv2.INTER_CUBIC)
+    sx, sy = size / max(1, x1 - x0), size / max(1, y1 - y0)
+    edge, line = max(3, round(size / 160)), max(2, round(size / 320))
     for poly in getattr(geom_ll, "geoms", [geom_ll]):
         for ring in [poly.exterior, *poly.interiors]:
             pts = np.array([[(mosaic.px(lon, lat)[0] - x0) * sx, (mosaic.px(lon, lat)[1] - y0) * sy] for lon, lat in ring.coords], np.int32)
-            cv2.polylines(out, [pts], True, (20, 20, 20), 4, cv2.LINE_AA)
-            cv2.polylines(out, [pts], True, (40, 40, 255), 2, cv2.LINE_AA)
+            cv2.polylines(out, [pts], True, (20, 20, 20), edge + 2, cv2.LINE_AA)
+            cv2.polylines(out, [pts], True, (40, 40, 255), line, cv2.LINE_AA)
     path.parent.mkdir(parents=True, exist_ok=True)
     cv2.imwrite(str(path), out, [cv2.IMWRITE_JPEG_QUALITY, 88])
     return round(float(cv2.Laplacian(cv2.cvtColor(crop, cv2.COLOR_BGR2GRAY), cv2.CV_64F).var()), 1)
@@ -401,6 +409,30 @@ def snapshot_row(v):
 
 def coarse(v, enlarged_share=0.0):
     return (v.get("resolution_m") or 0) > COARSE_M or enlarged_share > COARSE_TILES_MAX
+
+
+def drawn_outline(unit, local, geom_m):
+    """What the cut-outs show: a zone start cell's 250 m square, otherwise the outline smoothed for display."""
+    ring = unit["properties"].get("cell_ring")
+    if ring:
+        return Polygon(json.loads(ring) if isinstance(ring, str) else ring)
+    smooth = outline.smooth(geom_m)
+    return shapely.transform(smooth, lambda c: np.column_stack(local.to_ll(c[:, 0], c[:, 1])))
+
+
+def make_chips(unit, local, geom_m, before, after):
+    """Before / after cut-outs: a square window around the outline (CHIP_MIN_M..CHIP_MAX_M); returns (chips, side)."""
+    p = unit["properties"]
+    minx, miny, maxx, maxy = geom_m.bounds
+    side = min(max(max(maxx - minx, maxy - miny) * 1.25 + 30, CHIP_MIN_M), CHIP_MAX_M)
+    cx, cy = ((minx + maxx) / 2, (miny + maxy) / 2) if side < CHIP_MAX_M else (0.0, 0.0)    # (0, 0) = reference point
+    (w, s), (e, n) = local.to_ll(cx - side / 2, cy - side / 2), local.to_ll(cx + side / 2, cy + side / 2)
+    drawn = drawn_outline(unit, local, geom_m)
+    chips = {}
+    for which, v in (("before", before), ("after", after)):
+        name = f"chips/{p['unit_id']}_{which}.jpg"
+        chips[which] = {"file": name, "date": version_date(v), "sharpness": cutout(v, drawn, [w, s, e, n], WORK / name)}
+    return chips, round(side)
 
 
 def check_unit(model, unit):
@@ -422,14 +454,7 @@ def check_unit(model, unit):
     record["before"], record["after"] = snapshot_row(before), snapshot_row(after)
 
     # cut-outs first: a reviewer can look even where the model is not used
-    minx, miny, maxx, maxy = geom_m.bounds
-    side = min(max(max(maxx - minx, maxy - miny) * 1.25 + 30, CHIP_MIN_M), CHIP_MAX_M)
-    cx, cy = ((minx + maxx) / 2, (miny + maxy) / 2) if side < CHIP_MAX_M else (0.0, 0.0)    # (0, 0) = reference point
-    (w, s), (e, n) = local.to_ll(cx - side / 2, cy - side / 2), local.to_ll(cx + side / 2, cy + side / 2)
-    for which, v in (("before", before), ("after", after)):
-        name = f"chips/{p['unit_id']}_{which}.jpg"
-        record["chips"][which] = {"file": name, "date": version_date(v), "sharpness": cutout(v, geom_ll, [w, s, e, n], WORK / name)}
-    record["window_m"] = round(side)
+    record["chips"], record["window_m"] = make_chips(unit, local, geom_m, before, after)
 
     if coarse(before) or coarse(after):
         record["status"] = "not_checked_coarse"
@@ -505,10 +530,30 @@ def main():
     parser.add_argument("--threads", type=int, default=0)
     parser.add_argument("--ids", help="comma-separated unit ids (a test run on a few places)")
     parser.add_argument("--collect", action="store_true", help="only rebuild the result files from the cache")
+    parser.add_argument("--chips", action="store_true", help="only redraw the cut-outs of finished places (no model)")
     args = parser.parse_args()
     if args.collect:
         records = collect()
         print(json.dumps({k: sum(r["status"] == k for r in records) for k in STATUS_TEXT}))
+        return
+    if args.chips:
+        for unit in json.loads((WORK / "units.geojson").read_text(encoding="utf-8"))["features"]:
+            uid = unit["properties"]["unit_id"]
+            cache = WORK / "units" / f"{uid}.json"
+            if args.ids and uid not in args.ids.split(","):
+                continue
+            if not cache.exists():
+                continue
+            r = json.loads(cache.read_text(encoding="utf-8"))
+            if not r["before"] or not r["after"]:
+                continue
+            p = unit["properties"]
+            local = Local(p["lon"], p["lat"])
+            by_release = {v["release"]: v for v in versions_at(p["lon"], p["lat"])}
+            r["chips"], r["window_m"] = make_chips(unit, local, local.to_m(shape(unit["geometry"])),
+                                                   by_release[r["before"]["release"]], by_release[r["after"]["release"]])
+            cache.write_text(json.dumps(r), encoding="utf-8")
+            print(uid, r["window_m"], "m", {k: c["sharpness"] for k, c in r["chips"].items()}, flush=True)
         return
     if args.threads:
         torch.set_num_threads(args.threads)

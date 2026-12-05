@@ -125,8 +125,11 @@ def main():
               "change_type": s.change_type, "geometry": s.geometry} for s in sites[sites["scale"] == "site"].head(HIRES_TOP).itertuples()]
     for zone in top[top["scale"] == "zone"].itertuples():
         for c in cells[(cells["site_id"] == zone.site_id) & (cells["cell_rank"] <= HIRES_ZONE_CELLS)].itertuples():
+            square = gpd.GeoSeries([box(c.cell_x_m, c.cell_y_m, c.cell_x_m + CELL_M, c.cell_y_m + CELL_M)], crs=dc.CRS).to_crs("EPSG:4326")
+            ring = [[round(x, 7), round(y, 7)] for x, y in square.iloc[0].exterior.coords]
             units.append({"unit_id": f"{zone.site_id}-C{c.cell_rank}", "kind": "zone_cell", "site_id": zone.site_id,
-                          "priority_rank": int(zone.priority_rank), "change_type": zone.change_type, "geometry": c.geometry})
+                          "priority_rank": int(zone.priority_rank), "change_type": zone.change_type, "geometry": c.geometry,
+                          "cell_ring": json.dumps(ring)})       # the 250 m cell, drawn on the cut-outs instead of the jagged zone part
     dev = gpd.read_file(PACK / "04_validation" / "dev_examples.gpkg").to_crs(dc.CRS)
     for p in dev.itertuples():
         units.append({"unit_id": p.point_id, "kind": "dev_point", "site_id": None, "priority_rank": None,

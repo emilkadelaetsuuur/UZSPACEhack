@@ -5,7 +5,8 @@ Reads the data pack and the files written by detect_changes.py, zones.py and lad
   s2_2023_x2.jpg, s2_2025_x2.jpg   the same at 5 m display pixels (Lanczos + light unsharp mask), loaded when zoomed in.
                              Display only: detection and outputs/ use the original 10 m pixels.
   meta.json                  image bounds, run summary, parameters, sample-check rows, dev-point rows
-  sites.geojson              site polygons (EPSG:4326, simplified by 7 m for display) with queue fields
+  sites.geojson              site polygons (EPSG:4326) with queue fields; outlines smoothed for display (outline.py),
+                             the exact 10 m pixel polygons stay in outputs/candidate_sites.gpkg
   zone_cells.geojson         start cells of the zones (outputs/zone_cells.csv) as points
   rejected.geojson           patches removed by the farm/soil filter, with the reason
   points.geojson             26 validation points and 8 development points with their categories
@@ -28,6 +29,7 @@ from rasterio.windows import Window
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import detect_changes as dc  # noqa: E402  (same constants and the same sample-check function)
+import outline  # noqa: E402
 
 ROOT = dc.ROOT
 PACK = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else dc.PACK
@@ -35,7 +37,7 @@ OUT = dc.OUT
 WEB = ROOT / "data" / "newtashkent"
 TOP_CHIPS = 40            # cut-outs for the first sites of the queue
 CHIP_PX = 240             # cut-out size on screen
-SIMPLIFY_M = 7          # display only: under one 10 m pixel, removes the pixel staircase
+THIN_M = 1.0              # display only: drops the extra points of the smoothed outlines (file size)
 # Display only. A fixed stretch (reflectance / 0.3) clipped 5-7% of red over bright August soil and cast the image
 # yellow. Per-band limits taken from both dates together remove the cast and keep the two dates comparable.
 STRETCH_PCT = (0.5, 99.8)
@@ -96,7 +98,7 @@ def rounded(node):
 
 def write_geojson(frame, path, keep):
     frame = frame.copy()
-    frame["geometry"] = frame.geometry.simplify(SIMPLIFY_M, preserve_topology=True)
+    frame["geometry"] = [outline.smooth(g).simplify(THIN_M, preserve_topology=True) for g in frame.geometry]
     frame = frame.to_crs("EPSG:4326")
     feats = []
     for _, row in frame.iterrows():

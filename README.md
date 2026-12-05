@@ -91,7 +91,7 @@ The flagged area is 17.8% of the territory. It is the area of candidates for rev
 | Grid and areas | EPSG:32642 (UTM 42N). Areas come from polygon geometry in this CRS |
 | Context | OSM roads, used only for the "near a major road" priority term. A building missing from OSM is never used as evidence |
 | Sub-metre archive (evidence ladder) | Esri World Imagery Wayback: every distinct capture since 2022 at each checked place, capture date from the `SRC_DATE2` field of each release's metadata layer (not the release date), zoom-18 tiles (about 0.45 m per pixel) |
-| Map display (not analysis) | True colour B04/B03/B02, one per-band stretch for both dates (0.5–99.8 percentile, gamma 0.7). Zoomed in, the map loads copies resampled to 5 m display pixels (Lanczos) with a light unsharp mask; cut-outs are enlarged the same way. This adds no detail. Detection uses the original 10 m reflectance |
+| Map display (not analysis) | True colour B04/B03/B02, one per-band stretch for both dates (0.5–99.8 percentile, gamma 0.7). Zoomed in, the map loads copies resampled to 5 m display pixels (Lanczos) with a light unsharp mask; cut-outs are enlarged the same way. This adds no detail. Past zoom 16 the map shows the current Esri World Imagery instead, with a note that it is not a before/after. Site outlines on the map and on the sub-metre cut-outs are smoothed for display ([`outline.py`](newtashkent/outline.py)); a zone start cell is drawn as its 250 m square. Detection, areas and `outputs/` use the original 10 m reflectance and the exact pixel polygons |
 
 ### 4.2 Detection rule
 
