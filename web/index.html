@@ -823,14 +823,14 @@ function vlmMethod() {
     <p>${esc(m.model)} runs offline on the team's machine (llama.cpp, no cloud service). It answers closed-set questions on the sub-metre before/after pair of a site: the main change inside the outline, what is visible afterwards, and whether the ground is clearly visible. Prompt <code>${esc(m.prompt)}</code>, temperature 0, every answer cached in <code>outputs/vlm_cache.jsonl</code> (<code>newtashkent/run_vlm.py</code>).</p>
     <table class="t"><tr><th>Points scored (construction change or unchanged)</th><th class="n">Model</th><th class="n">Sentinel-2 rule</th></tr>
       ${row('Development points, used to choose the prompt', 'dev')}${row('Validation points, one run after the freeze', 'val')}</table>
-    <p>The development score did not hold on the validation points, so the answer is only an <b>AI note</b>: it never changes confidence, rank or status and is not evidence. It was run on the first ${m.top} sites before the evidence ladder re-ranked the queue: ${m.sites} sites have a note (${m.ran} with an answer), ${m.top_covered} of the current first ${m.top}. <b>Rules ≠ VLM</b> lists the ${m.disagree.length} sites where the model calls a construction-type change a field or no change, recomputed against the current change type. These are a few points: none of the counts is an accuracy for the area.</p>`;
+    <p>The development score did not hold on the validation points, so the answer is only an <b>AI note</b>: it never changes confidence, rank or status and is not evidence. It was run on the first ${m.top} sites of the Sentinel-2 queue, then on the sites that entered the first ${m.top} when the evidence ladder re-ranked it: ${m.sites} sites have a note (${m.ran} with an answer), ${m.top_covered} of the current first ${m.top}. ${m.centre_only} of the answered sites are wider than the cut-out, so the model saw only their centre; the card says so. <b>Rules ≠ VLM</b> lists the ${m.disagree.length} sites where the model calls a construction-type change a field or no change, recomputed against the current change type. These are a few points: none of the counts is an accuracy for the area.</p>`;
 }
 function vlmBlock(p) {
   const v = p.vlm, m = state.meta.vlm;
   if (!m) return '';
   if (!v) {
     return p.priority_rank <= m.top ? `<div class="h3">AI note · local VLM · not evidence</div>
-      <p class="note">No AI note for this site: the model was run on the first ${m.top} sites of the queue before the evidence ladder re-ranked it.</p>` : '';
+      <p class="note">No AI note for this site: the model was not run on it.</p>` : '';
   }
   if (!v.change) {
     return `<div class="h3">AI note · local VLM · not evidence</div><p class="note">No AI note: ${esc(String(v.note).replace(/; model not run$/, ''))}, so the model was not run.</p>`;
@@ -851,6 +851,7 @@ function vlmBlock(p) {
       </div>
       <p class="why"><b class="verdict">${word}</b> ${why}</p>
       ${demo}
+      ${v.span_m ? `<p class="meta">Centre only: the model saw a ${fmt(v.chip_m)} m cut-out of a site ${fmt(v.span_m)} m across.</p>` : ''}
       <p class="meta">Seen after: ${seen} · frames ${esc(v.frames.join(' → '))} · ${esc(v.model)}, run locally</p>
       <p class="meta">A second opinion only: it never changes confidence, rank or status. Validation points: model ${m.val.vlm.match} of ${m.val.vlm.n}, rule ${m.val.rule.match} of ${m.val.rule.n}.</p>
     </div>`;

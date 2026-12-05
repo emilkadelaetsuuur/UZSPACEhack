@@ -170,16 +170,19 @@
  "vlm": {
   "model": "Qwen3-VL-2B 8-bit",
   "prompt": "triage_v2+quality_v1, variant A",
-  "sites": 40,
+  "sites": 47,
   "demolition_on_new_roofs": [
    6,
-   11
+   12
   ],
-  "ran": 39,
+  "ran": 46,
+  "centre_only": 28,
   "disagree": [
+   "CHG-0011",
    "CHG-0017",
    "CHG-0025",
    "CHG-0027",
+   "CHG-0028",
    "CHG-0033",
    "CHG-0038",
    "CHG-0045",
@@ -187,16 +190,8 @@
    "CHG-0048"
   ],
   "top": 40,
-  "top_covered": 33,
-  "top_missing": [
-   "CHG-0005",
-   "CHG-0009",
-   "CHG-0010",
-   "CHG-0011",
-   "CHG-0026",
-   "CHG-0028",
-   "CHG-0031"
-  ],
+  "top_covered": 40,
+  "top_missing": [],
   "dev": {
    "vlm": {
     "match": 7,

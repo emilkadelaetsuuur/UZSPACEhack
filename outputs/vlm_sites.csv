@@ -39,3 +39,10 @@ CHG-0045,45,earthworks,medium,requires_review,2023-10-29|2025-11-02,agriculture_
 CHG-0046,46,earthworks,medium,requires_review,2023-10-29|2025-09-12,agriculture_or_bare_soil,crops|trees,clear,False,Qwen3-VL-2B 8-bit,"triage_v2+quality_v1, variant A","AI note (local VLM, not evidence)",clear
 CHG-0047,47,other,high,requires_review,2023-10-29|2025-11-02,earthworks,machinery|bare_soil,clear,,Qwen3-VL-2B 8-bit,"triage_v2+quality_v1, variant A","AI note (local VLM, not evidence)",clear
 CHG-0048,48,earthworks,medium,requires_review,2023-03-17|2025-09-12,agriculture_or_bare_soil,bare_soil|crops,clear,False,Qwen3-VL-2B 8-bit,"triage_v2+quality_v1, variant A","AI note (local VLM, not evidence)",clear
+CHG-0005,2,earthworks,high,requires_review,2023-10-29|2025-09-12,earthworks,bare_soil|paved_surface,clear,True,Qwen3-VL-2B 8-bit,"triage_v2+quality_v1, variant A","AI note (local VLM, not evidence)",clear
+CHG-0009,16,other,medium,requires_review,2023-03-17|2025-09-12,agriculture_or_bare_soil,crops|trees,clear,,Qwen3-VL-2B 8-bit,"triage_v2+quality_v1, variant A","AI note (local VLM, not evidence)",clear
+CHG-0010,17,other,medium,requires_review,2023-10-29|2025-09-12,agriculture_or_bare_soil,crops|trees,clear,,Qwen3-VL-2B 8-bit,"triage_v2+quality_v1, variant A","AI note (local VLM, not evidence)",clear
+CHG-0011,18,earthworks,medium,requires_review,2023-10-29|2025-09-12,agriculture_or_bare_soil,crops|trees,clear,False,Qwen3-VL-2B 8-bit,"triage_v2+quality_v1, variant A","AI note (local VLM, not evidence)",clear
+CHG-0026,29,other,medium,requires_review,2023-10-05|2025-09-12,agriculture_or_bare_soil,crops|trees,clear,,Qwen3-VL-2B 8-bit,"triage_v2+quality_v1, variant A","AI note (local VLM, not evidence)",clear
+CHG-0028,31,earthworks,medium,requires_review,2023-03-17|2025-09-01,agriculture_or_bare_soil,crops|trees,clear,False,Qwen3-VL-2B 8-bit,"triage_v2+quality_v1, variant A","AI note (local VLM, not evidence)",clear
+CHG-0031,34,earthworks,medium,requires_review,2023-03-17|2025-09-01,earthworks,crops|trees|paved_surface,clear,True,Qwen3-VL-2B 8-bit,"triage_v2+quality_v1, variant A","AI note (local VLM, not evidence)",clear

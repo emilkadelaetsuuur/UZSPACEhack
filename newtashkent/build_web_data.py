@@ -26,6 +26,7 @@ Run after ladder.py:  python newtashkent/build_web_data.py [path/to/pack]
 import hashlib
 import json
 import pathlib
+import re
 import sys
 
 import geopandas as gpd
@@ -136,8 +137,10 @@ def web_classes(cls, profile, path, upscale=UPSCALE):
 
 def vlm_notes(sites):
     """AI note per site from run_vlm.py (outputs/vlm_sites.json), or None. Shown as "AI note (local VLM, not evidence)":
-    it never changes confidence, rank or status. The model ran on the top 40 before the evidence ladder re-ranked the
-    queue, so agreement is recomputed against the current change_type; the file's own rank columns are not used."""
+    it never changes confidence, rank or status. The model ran on the top 40 of the Sentinel-2 queue and later on the
+    sites the re-ranked top 40 added, so agreement is recomputed against the current change_type; the file's own rank
+    columns are not used. From the chip manifest (outputs/vlm_manifest_sites.csv): the cut-out side, and the site's span
+    when the site is wider, because then the model saw only the centre."""
     path = OUT / "vlm_sites.json"
     if not path.exists():
         return [None] * len(sites)
@@ -145,6 +148,10 @@ def vlm_notes(sites):
     unknown = set(answers) - set(sites["site_id"])
     if unknown:
         raise RuntimeError(f"AI notes for sites not in the queue: {sorted(unknown)}")
+    view = {}
+    for r in pd.read_csv(OUT / "vlm_manifest_sites.csv", dtype=str, keep_default_na=False).itertuples():
+        span = re.search(r"site spans (\d+) m", r.note)
+        view[r.id] = {"chip_m": int(float(r.chip_m)), "span_m": int(span.group(1)) if span else None}
     notes = []
     for site_id, change_type in zip(sites["site_id"], sites["change_type"]):
         o = answers.get(site_id)
@@ -153,7 +160,8 @@ def vlm_notes(sites):
             "change": o.get("vlm.change"), "visible": o.get("vlm.visible") or [],
             "quality": [o.get("vlm.quality_before"), o.get("vlm.quality")], "frames": frames.split("|") if frames else [],
             "agrees": vlm.agrees_with_rules(change_type, o.get("vlm.change")),
-            "model": o.get("vlm.model"), "prompt": o.get("vlm.prompt_version"), "note": o.get("vlm.note")})
+            "model": o.get("vlm.model"), "prompt": o.get("vlm.prompt_version"), "note": o.get("vlm.note"),
+            **view.get(site_id, {"chip_m": None, "span_m": None})})
     return notes
 
 
@@ -178,6 +186,7 @@ def vlm_summary(sites):
     return {"model": first["model"], "prompt": first["prompt"], "sites": int(notes.notna().sum()),
             "demolition_on_new_roofs": [sum(n["change"] == "demolition_only" for n in roofs), len(roofs)],
             "ran": int(sum(n is not None and n["change"] is not None for n in notes)),
+            "centre_only": int(sum(n is not None and n["change"] is not None and n["span_m"] is not None for n in notes)),
             "disagree": [s for s, n in zip(sites["site_id"], notes) if n is not None and n["agrees"] is False],
             "top": TOP_CHIPS, "top_covered": int(top["vlm"].notna().sum()),
             "top_missing": top.loc[top["vlm"].isna(), "site_id"].tolist(),
