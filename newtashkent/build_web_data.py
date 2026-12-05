@@ -4,10 +4,12 @@ Reads the data pack and the files written by detect_changes.py, zones.py and lad
   s2_2023.jpg, s2_2025.jpg   true-colour Sentinel-2 images reprojected to Web Mercator, same stretch for both dates
   s2_2023_x2.jpg, s2_2025_x2.jpg   the same at 5 m display pixels (Lanczos + light unsharp mask), loaded when zoomed in.
                              Display only: detection and outputs/ use the original 10 m pixels.
-  ground_2023.png, ground_2025.png   ground cover per 10 m pixel for each date: the surface classes detect_changes.py
-                             uses (bare soil, crop residue, green and sparse vegetation, built-like surface) plus SCL water,
-                             same constants, nothing new tuned; class shares inside the AOI go to meta.json. Physical
-                             surface only: not soil type, bearing capacity or permission to build.
+  ground_2023.png, ground_2025.png   ground cover for each date: the surface classes detect_changes.py uses (bare
+                             ground, crop residue, green and sparse vegetation, built-like surface) plus SCL water, same
+                             constants, nothing new tuned. Display: patches under the MMU merged, corners rounded on the
+                             5 m display grid. Class shares inside the AOI go to meta.json and the share inside each site
+                             (unsmoothed 10 m pixels) to sites.geojson. Physical surface only: not soil type, bearing
+                             capacity or permission to build.
   meta.json                  image bounds, run summary, parameters, sample-check rows, dev-point rows
   sites.geojson              site polygons (EPSG:4326) with queue fields; outlines smoothed for display (outline.py),
                              the exact 10 m pixel polygons stay in outputs/candidate_sites.gpkg
@@ -29,7 +31,7 @@ import pandas as pd
 import rasterio
 from affine import Affine
 from PIL import Image, ImageDraw, ImageFilter
-from rasterio import warp
+from rasterio import features, warp
 from rasterio.windows import Window
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
@@ -50,6 +52,7 @@ STRETCH_PCT = (0.5, 99.8)
 GAMMA = 0.7
 UPSCALE = 2               # zoomed-in images get 5 m display pixels (Lanczos) instead of the browser's bilinear blur
 SHARPEN = ImageFilter.UnsharpMask(radius=1.2, percent=60, threshold=2)
+GROUND_SMOOTH_PX = 1.6    # display only: blur radius, in 5 m display pixels, that rounds the corners of the ground-cover patches
 
 
 def stretch_limits(scenes, valid):
@@ -96,19 +99,30 @@ def web_image(rgb, profile, path, upscale=1):
     return [[round(south, 6), round(west, 6)], [round(north, 6), round(east, 6)]]
 
 
-def web_classes(cls, profile, path):
-    """A class raster as a palette PNG in EPSG:3857 (nearest neighbour), on the bounds of the true-colour images."""
+def web_classes(cls, profile, path, upscale=UPSCALE):
+    """A class raster as a palette PNG in EPSG:3857 on the bounds of the true-colour images. Display only: patches under
+    the MMU (10 pixels, 1,000 m2) merge into their surroundings, then the 10 m staircase is rounded on the 5 m display
+    grid (each class mask blurred, the strongest class kept). Shares and site figures use the unsmoothed classes."""
     src_crs, transform = profile["crs"], profile["transform"]
+    cls = features.sieve(cls, size=dc.MMU_PX, connectivity=8, mask=cls > 0)
     h, w = cls.shape
     bounds = rasterio.transform.array_bounds(h, w, transform)
     dst_transform, dw, dh = warp.calculate_default_transform(src_crs, "EPSG:3857", w, h, *bounds)
+    dst_transform, dw, dh = dst_transform * Affine.scale(1 / upscale), dw * upscale, dh * upscale
     out = np.zeros((dh, dw), dtype="uint8")
     warp.reproject(cls, out, src_transform=transform, src_crs=src_crs, dst_transform=dst_transform, dst_crs="EPSG:3857",
                    resampling=warp.Resampling.nearest)
-    palette = [0, 0, 0] + [v for _, _, _, rgb in GROUND for v in rgb]
-    im = Image.fromarray(out, mode="P")
-    im.putpalette(palette + [0] * (768 - len(palette)))
-    im.save(path, optimize=True, transparency=0)
+    smooth, best = np.zeros_like(out), np.zeros_like(out)
+    for code in np.unique(out):
+        mask = np.asarray(Image.fromarray(np.where(out == code, 255, 0).astype("uint8")).filter(ImageFilter.GaussianBlur(GROUND_SMOOTH_PX)))
+        take = mask > best
+        smooth[take], best[take] = code, mask[take]
+    palette, alpha = [0] * 768, [0] * 256
+    for code, _, _, rgb, a in GROUND:
+        palette[3 * code:3 * code + 3], alpha[code] = rgb, a
+    im = Image.fromarray(smooth, mode="P")
+    im.putpalette(palette)
+    im.save(path, optimize=True, transparency=bytes(alpha[:1 + max(c for c, *_ in GROUND)]))
     west, south, east, north = warp.transform_bounds("EPSG:3857", "EPSG:4326",
                                                      *rasterio.transform.array_bounds(dh, dw, dst_transform))
     return [[round(south, 6), round(west, 6)], [round(north, 6), round(east, 6)]]
@@ -195,25 +209,39 @@ def run():
 
     # ground cover for both dates; shares among the valid pixels inside the AOI
     aoi = dc.aoi_mask(A.shape[1:], profile["transform"])
-    ground = {"classes": [{"code": c, "key": k, "label": lab, "hex": "#%02x%02x%02x" % rgb} for c, k, lab, rgb in GROUND],
-              "share": {}}
+    ground = {"classes": [{"code": c, "key": k, "label": lab, "hex": "#%02x%02x%02x" % rgb, "alpha": round(a / 255, 2)}
+                          for c, k, lab, rgb, a in GROUND],
+              "share": {}, "display": {"mmu_px": dc.MMU_PX, "display_px_m": 10 / UPSCALE, "smooth_px": GROUND_SMOOTH_PX}}
+    classes = {}
     for date in (dc.PERIOD_1, dc.PERIOD_2):
-        cls = ground_classes(date, PACK)
+        cls = classes[date] = ground_classes(date, PACK)
         if web_classes(cls, profile, WEB / f"ground_{date[:4]}.png") != bounds:
             raise RuntimeError("the ground-cover image must cover exactly the same bounds")
         inside = cls[aoi & (cls > 0)]
-        ground["share"][date[:4]] = {k: round(float((inside == c).mean()), 4) for c, k, _, _ in GROUND}
+        ground["share"][date[:4]] = {k: round(float((inside == c).mean()), 4) for c, k, *_ in GROUND}
         ground["share"][date[:4]]["no_data"] = round(float((cls[aoi] == 0).mean()), 4)
 
     queue = pd.read_csv(OUT / "review_queue.csv")
     sites = gpd.read_file(OUT / "candidate_sites.gpkg")
     sites = sites[["site_id", "geometry"]].merge(queue, on="site_id")
     sites["priority_terms"] = sites["priority_terms"].map(json.loads)
+    # ground cover inside each site on both dates: percent of its valid 10 m pixels per class code 1..6 (unsmoothed)
+    if sites.crs.to_epsg() != profile["crs"].to_epsg():
+        raise RuntimeError("sites and scene must share the 10 m grid's CRS")
+    site_px = features.rasterize(((g, i + 1) for i, g in enumerate(sites.geometry)), out_shape=A.shape[1:],
+                                 transform=profile["transform"], dtype="int32")
+    n_codes = 1 + max(c for c, *_ in GROUND)
+    for date, cls in classes.items():
+        ok = (site_px > 0) & (cls > 0)
+        counts = np.bincount(site_px[ok] * n_codes + cls[ok], minlength=(len(sites) + 1) * n_codes).reshape(-1, n_codes)[1:, 1:]
+        total = counts.sum(axis=1, keepdims=True)
+        sites[f"ground_{date[:4]}"] = [list(map(int, r)) if t else None
+                                       for r, t in zip(np.rint(100 * counts / np.maximum(total, 1)).astype(int), total[:, 0])]
     keep = ["site_id", "priority_rank", "score", "area_m2", "change_type", "confidence", "lat", "lon", "priority_reason",
             "evidence_note", "priority_terms", "built_frac", "crop1_frac", "bare_frac", "mag", "d_ndvi", "d_ndbi", "d_bsi",
             "d_vis", "road_m", "status", "sensors_used", "scale", "s2_priority_rank", "s2_score", "s2_confidence",
             "hires_status", "hires_new_structures", "hires_before", "hires_after", "hires_first_seen_after",
-            "hires_first_seen_before", "hires_scope"]
+            "hires_first_seen_before", "hires_scope", "ground_2023", "ground_2025"]
     write_geojson(sites, WEB / "sites.geojson", keep)
     cells = pd.read_csv(OUT / "zone_cells.csv")
     (WEB / "zone_cells.geojson").write_text(json.dumps({"type": "FeatureCollection", "features": [

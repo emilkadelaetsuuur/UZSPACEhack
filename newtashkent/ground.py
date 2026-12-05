@@ -8,14 +8,18 @@ import rasterio
 
 import detect_changes as dc
 
-# (code, key, label, colour) in legend order; 0 = no data (cloud, shadow, NoData)
-GROUND = [(1, "bare", "Bare soil", (156, 90, 46)),
-          (2, "residue", "Crop residue, stubble", (217, 194, 138)),
-          (3, "sparse", "Sparse vegetation", (138, 166, 90)),
-          (4, "green", "Green vegetation", (31, 107, 58)),
-          (5, "built", "Built-like surface", (142, 124, 195)),
-          (6, "water", "Water (SCL)", (43, 108, 176))]
-CODE = {key: code for code, key, _, _ in GROUND}
+# (code, key, label, colour, alpha) in legend order; 0 = no data (cloud, shadow, NoData).
+# Display colours: the usual hues for vegetation, water, soil and straw, and magenta for built-like surface, the subject
+# of the review. Sparse vegetation is the vegetation green at lower opacity, one family with dense vegetation.
+# Checked with a colour-vision validator against a dark surface: the closest pair under protanopia is built-like and
+# water (rare, mostly the river), told apart by the legend and the readout under the cursor.
+GROUND = [(5, "built", "Built-like surface", (208, 112, 200), 255),
+          (1, "bare", "Bare ground", (192, 112, 56), 255),
+          (2, "residue", "Harvested field, stubble", (207, 174, 58), 255),
+          (4, "green", "Vegetation, dense", (51, 160, 112), 255),
+          (3, "sparse", "Vegetation, sparse", (51, 160, 112), 110),
+          (6, "water", "Water", (60, 128, 240), 255)]
+CODE = {key: code for code, key, *_ in GROUND}
 SCL_WATER = 6
 
 

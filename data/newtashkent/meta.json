@@ -98,61 +98,72 @@
  "ground": {
   "classes": [
    {
+    "code": 5,
+    "key": "built",
+    "label": "Built-like surface",
+    "hex": "#d070c8",
+    "alpha": 1.0
+   },
+   {
     "code": 1,
     "key": "bare",
-    "label": "Bare soil",
-    "hex": "#9c5a2e"
+    "label": "Bare ground",
+    "hex": "#c07038",
+    "alpha": 1.0
    },
    {
     "code": 2,
     "key": "residue",
-    "label": "Crop residue, stubble",
-    "hex": "#d9c28a"
-   },
-   {
-    "code": 3,
-    "key": "sparse",
-    "label": "Sparse vegetation",
-    "hex": "#8aa65a"
+    "label": "Harvested field, stubble",
+    "hex": "#cfae3a",
+    "alpha": 1.0
    },
    {
     "code": 4,
     "key": "green",
-    "label": "Green vegetation",
-    "hex": "#1f6b3a"
+    "label": "Vegetation, dense",
+    "hex": "#33a070",
+    "alpha": 1.0
    },
    {
-    "code": 5,
-    "key": "built",
-    "label": "Built-like surface",
-    "hex": "#8e7cc3"
+    "code": 3,
+    "key": "sparse",
+    "label": "Vegetation, sparse",
+    "hex": "#33a070",
+    "alpha": 0.43
    },
    {
     "code": 6,
     "key": "water",
-    "label": "Water (SCL)",
-    "hex": "#2b6cb0"
+    "label": "Water",
+    "hex": "#3c80f0",
+    "alpha": 1.0
    }
   ],
   "share": {
    "2023": {
+    "built": 0.0575,
     "bare": 0.1774,
     "residue": 0.1699,
-    "sparse": 0.1592,
     "green": 0.4344,
-    "built": 0.0575,
+    "sparse": 0.1592,
     "water": 0.0016,
     "no_data": 0.0
    },
    "2025": {
+    "built": 0.0707,
     "bare": 0.2403,
     "residue": 0.1883,
-    "sparse": 0.1567,
     "green": 0.343,
-    "built": 0.0707,
+    "sparse": 0.1567,
     "water": 0.001,
     "no_data": 0.0
    }
+  },
+  "display": {
+   "mmu_px": 10,
+   "display_px_m": 5.0,
+   "smooth_px": 1.6
   }
  },
  "display": {

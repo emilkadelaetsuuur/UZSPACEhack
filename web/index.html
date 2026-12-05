@@ -63,7 +63,16 @@
   .legend .k { display: inline-block; width: 10px; height: 10px; border-radius: 2px; vertical-align: -1px; margin-right: 7px; }
   .legend .n { text-align: right; color: var(--ink-2); } .legend .up { color: var(--ink); }
   .legend p { margin: 6px 0 0; color: var(--ink-2); font-size: 9px; white-space: normal; }
-  #map.ground .leaflet-image-layer { image-rendering: pixelated; }
+  #groundLegend { pointer-events: auto; }
+  .legend .d { text-align: right; color: var(--ink-3); } .legend tr.hl td { color: #fff; font-weight: 700; } .legend tr.hl .d { color: var(--ink); }
+  .legend .read { display: grid; grid-template-columns: 32px 1fr; gap: 1px 6px; margin-top: 7px; padding-top: 6px; border-top: 1px solid var(--hair); min-height: 40px; color: var(--ink-2); }
+  .legend .read .h { grid-column: 1 / -1; font-size: 8.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); }
+  .legend .read b { color: var(--ink); font-weight: 500; } .legend .read .chg { color: #fff; font-weight: 700; }
+  .legend .op { display: flex; align-items: center; gap: 8px; margin-top: 6px; font-size: 8.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); }
+  .legend .op input { flex: 1; height: 12px; accent-color: var(--paper); }
+  .gbars { display: grid; grid-template-columns: 30px 1fr; gap: 5px 8px; align-items: center; margin: 8px 0 6px; font: 10px var(--mono); color: var(--ink-2); }
+  .gbars .track { display: flex; gap: 2px; height: 12px; } .gbars .track i { display: block; min-width: 2px; border-radius: 2px; }
+  .gk { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
   .over.vhr .legends { display: none; }
   .legend .bins { display: flex; gap: 2px; margin: 2px 0 1px; } .legend .bins span { flex: 1; min-width: 34px; text-align: center; }
   .legend .bins i { display: block; height: 8px; border-radius: 2px; margin-bottom: 2px; }
@@ -238,7 +247,7 @@
     <div class="seg s2" role="group" aria-label="Sentinel-2 image">
       <button type="button" data-mode="p1">2023</button><button type="button" data-mode="swipe" aria-pressed="true">Swipe</button><button type="button" data-mode="p2">2025</button>
     </div>
-    <div class="seg s2" role="group" aria-label="Image under the sites" title="Photo: true colour. Ground cover: the surface classes the detection rule uses, per 10 m pixel">
+    <div class="seg s2" role="group" aria-label="Image under the sites" title="Photo: true colour. Ground cover: the detection rule's surface classes laid over the photo of the same date">
       <span class="lbl">Image</span><button type="button" data-img="photo" aria-pressed="true">Photo</button><button type="button" data-img="ground" aria-pressed="false">Ground cover</button>
     </div>
   </div>
@@ -354,35 +363,45 @@ function clipLater() {
   $('swipe').hidden = state.mode !== 'swipe';
   if (state.mode !== 'swipe') {
     el.style.clip = '';
+    groundEls().forEach((g) => { if (g) g.style.clip = ''; });
     $('divider').style.left = '0px';
     $('tagA').hidden = state.mode !== 'p1'; $('tagB').hidden = state.mode !== 'p2';
     $('divider').style.background = 'transparent';
     return;
   }
   $('tagA').hidden = false; $('tagB').hidden = false; $('divider').style.background = '';
-  const x = swipeX();
+  const x = swipeX(), w = map.getSize().x;
   $('divider').style.left = x + 'px';
-  // clip the 2025 image to the right of the divider; coordinates are relative to the image element
+  // the 2025 photo right of the divider; the ground cover is see-through, so each date is clipped to its own side
+  clipX(el, x, w);
+  const [g1, g2] = groundEls();
+  clipX(g1, 0, x); clipX(g2, x, w);
+}
+// clip an image overlay to the screen columns x0..x1; coordinates are relative to the image element
+function clipX(el, x0, x1) {
+  if (!el) return;
   const pos = L.DomUtil.getPosition(el);
   const nw = map.containerPointToLayerPoint([0, 0]), se = map.containerPointToLayerPoint(map.getSize());
-  const cx = map.containerPointToLayerPoint([x, 0]).x;
-  el.style.clip = `rect(${nw.y - pos.y}px, ${se.x - pos.x}px, ${se.y - pos.y}px, ${cx - pos.x}px)`;
+  const a = map.containerPointToLayerPoint([x0, 0]).x, b = map.containerPointToLayerPoint([x1, 0]).x;
+  el.style.clip = `rect(${nw.y - pos.y}px, ${b - pos.x}px, ${se.y - pos.y}px, ${a - pos.x}px)`;
 }
+function groundEls() { return state.g1 ? [state.g1.getElement(), state.g2.getElement()] : []; }
 function setMode(mode) {
   state.mode = mode;
   document.querySelectorAll('[data-mode]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mode === mode)));
   const showP2 = mode !== 'p1', showP1 = mode !== 'p2';
   if (showP1 && !map.hasLayer(state.img1)) state.img1.addTo(map); else if (!showP1) map.removeLayer(state.img1);
   if (showP2 && !map.hasLayer(state.img2)) state.img2.addTo(map); else if (!showP2) map.removeLayer(state.img2);
+  groundPanes();
   clipLater();
 }
 map.on('move zoomend resize viewreset', clipLater);
 // Zoomed in, swap to the 5 m display images (Lanczos + light sharpening) once both have loaded in the background.
 // Display only: the analysis uses the original 10 m pixels.
 const SHARP_ZOOM = 13.5;
-// The two image overlays show either the true-colour photo (10 m, or 5 m display pixels once loaded) or ground cover.
+// The two photo overlays: true colour, 10 m, or 5 m display pixels once loaded.
 function imageUrls() {
-  return ['2023', '2025'].map((y) => (state.ground ? `${DATA}ground_${y}.png` : `${DATA}s2_${y}${state.sharpReady ? '_x2' : ''}.jpg`));
+  return ['2023', '2025'].map((y) => `${DATA}s2_${y}${state.sharpReady ? '_x2' : ''}.jpg`);
 }
 function applyImages() { const [a, b] = imageUrls(); state.img1.setUrl(a); state.img2.setUrl(b); }
 function sharpImages() {
@@ -390,27 +409,93 @@ function sharpImages() {
   state.sharp = true;
   const urls = ['2023', '2025'].map((y) => `${DATA}s2_${y}_x2.jpg`);
   Promise.all(urls.map((u) => new Promise((ok, fail) => { const im = new Image(); im.onload = ok; im.onerror = fail; im.src = u; })))
-    .then(() => { state.sharpReady = true; if (!state.ground) applyImages(); })
+    .then(() => { state.sharpReady = true; applyImages(); })
     .catch(() => { state.sharp = false; });
 }
-// Ground cover: display only, the same surface classes and constants as the detection rule (build_web_data.py).
+// Ground cover (build_web_data.py): the detection rule's own surface classes, laid over the photo of the same date.
+// Display only: patches under the MMU merged, corners rounded. Legend shares and site figures use every 10 m pixel.
+map.createPane('ground1').style.zIndex = 262;
+map.createPane('ground2').style.zIndex = 264;
+state.gOpacity = 0.6;
+const GSHORT = { built: 'built-like surface', bare: 'bare ground', residue: 'harvested field (stubble)', green: 'dense vegetation', sparse: 'sparse vegetation', water: 'water' };
+const years = () => [state.meta.period_1.slice(0, 4), state.meta.period_2.slice(0, 4)];
+const crgb = (c) => c.rgb || (c.rgb = [1, 3, 5].map((i) => parseInt(c.hex.slice(i, i + 2), 16)));
+const rgba = (c) => `rgba(${crgb(c).join(',')},${c.alpha})`;
 function setGround(on) {
   state.ground = on;
   document.querySelectorAll('[data-img]').forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.img === 'ground') === on)));
-  $('map').classList.toggle('ground', on);
+  if (on && !state.g1) {
+    const b = state.meta.image_bounds, [y1, y2] = years();
+    state.g1 = L.imageOverlay(`${DATA}ground_${y1}.png`, b, { pane: 'ground1', opacity: state.gOpacity, interactive: false }).addTo(map);
+    state.g2 = L.imageOverlay(`${DATA}ground_${y2}.png`, b, { pane: 'ground2', opacity: state.gOpacity, interactive: false }).addTo(map);
+    state.g2.on('load', clipLater); state.g1.on('load', clipLater);
+  }
   $('groundLegend').hidden = !on;
-  applyImages();
+  groundPanes();
+  clipLater();
+  groundRead(null);
+}
+// both dates stay on the map while ground cover is on (the readout needs both); a pane is hidden when its date is not shown
+function groundPanes() {
+  map.getPane('ground1').style.display = state.ground && state.mode !== 'p2' ? '' : 'none';
+  map.getPane('ground2').style.display = state.ground && state.mode !== 'p1' ? '' : 'none';
 }
 function renderGround() {
   const g = state.meta.ground;
   if (!g) { document.querySelector('[data-img]').parentElement.hidden = true; return; }
-  const y1 = state.meta.period_1.slice(0, 4), y2 = state.meta.period_2.slice(0, 4);
+  const [y1, y2] = years();
   const share = (y, k) => (g.share[y][k] * 100).toFixed(1) + '%';
-  const rows = g.classes.map((c) => `<tr><td><span class="k" style="background:${c.hex}"></span>${esc(c.label)}</td><td class="n">${share(y1, c.key)}</td><td class="n${g.share[y2][c.key] > g.share[y1][c.key] ? ' up' : ''}">${share(y2, c.key)}</td></tr>`).join('');
-  $('groundLegend').innerHTML = `<h4>Ground cover · share of the AOI</h4>
-    <table><tr><td></td><td class="n">${y1}</td><td class="n">${y2}</td></tr>${rows}</table>
-    <p>Per 10 m pixel, with the surface classes and thresholds of the detection rule; water from the Sentinel-2 scene classification. Physical surface only: it does not show soil type, bearing capacity or whether building is allowed.</p>`;
+  const rows = g.classes.map((c) => {
+    const d = (g.share[y2][c.key] - g.share[y1][c.key]) * 100;
+    return `<tr${c.key === 'built' ? ' class="hl"' : ''}><td><span class="k" style="background:${rgba(c)}"></span>${esc(c.label)}</td><td class="n">${share(y1, c.key)}</td><td class="n">${share(y2, c.key)}</td><td class="d">${d >= 0.05 ? '+' : d <= -0.05 ? '−' : ''}${Math.abs(d).toFixed(1)}</td></tr>`;
+  }).join('');
+  $('groundLegend').innerHTML = `<h4>Ground cover · share of the area</h4>
+    <table><tr><td></td><td class="n">${y1}</td><td class="n">${y2}</td><td class="d">Δ pp</td></tr>${rows}</table>
+    <div class="read" id="groundRead"></div>
+    <label class="op">Opacity <input type="range" id="gOpacity" min="20" max="100" step="5" value="${Math.round(state.gOpacity * 100)}"></label>
+    <p>Sentinel-2, 10 m, the detection rule's own classes. Map: patches under 1,000 m² merged; figures: every pixel. Surface only, not soil type or permission to build.</p>`;
+  $('gOpacity').addEventListener('input', (e) => { state.gOpacity = e.target.value / 100; [state.g1, state.g2].forEach((l) => l && l.setOpacity(state.gOpacity)); });
+  groundRead(null);
 }
+// readout: the class under the cursor on both dates, read from the displayed images (one pixel at a time)
+const probe = document.createElement('canvas'); probe.width = probe.height = 1;
+const pctx = probe.getContext('2d', { willReadFrequently: true });
+function groundClass(r, g, b, a) {
+  let best = null, bd = Infinity;
+  for (const c of state.meta.ground.classes) {
+    const [cr, cg, cb] = crgb(c), d = (r - cr) ** 2 + (g - cg) ** 2 + (b - cb) ** 2 + (a - c.alpha * 255) ** 2;
+    if (d < bd) { bd = d; best = c; }
+  }
+  return best;
+}
+function groundAt(ll) {
+  const bnd = state.meta.image_bounds, crs = L.CRS.EPSG3857;
+  const p = crs.project(ll), sw = crs.project(L.latLng(bnd[0])), ne = crs.project(L.latLng(bnd[1]));
+  const fx = (p.x - sw.x) / (ne.x - sw.x), fy = (ne.y - p.y) / (ne.y - sw.y);
+  if (!(fx >= 0 && fx < 1 && fy >= 0 && fy < 1)) return null;
+  return groundEls().map((im) => {
+    if (!im || !im.complete || !im.naturalWidth) return null;
+    pctx.clearRect(0, 0, 1, 1);
+    pctx.drawImage(im, Math.floor(fx * im.naturalWidth), Math.floor(fy * im.naturalHeight), 1, 1, 0, 0, 1, 1);
+    const d = pctx.getImageData(0, 0, 1, 1).data;
+    return d[3] < 16 ? null : groundClass(d[0], d[1], d[2], d[3]);
+  });
+}
+function groundRead(v) {
+  const el = $('groundRead');
+  if (!el) return;
+  if (!v || (!v[0] && !v[1])) { el.innerHTML = '<span class="h">Under the cursor</span><span></span><span>Point at the map to read the surface on both dates.</span>'; return; }
+  const [y1, y2] = years(), changed = v[0] && v[1] && v[0].key !== v[1].key;
+  const k = (c) => (c ? `<span><span class="k" style="background:${rgba(c)}"></span><b>${esc(c.label)}</b></span>` : '<span>no data (cloud or shadow)</span>');
+  el.innerHTML = `<span class="h">Under the cursor${changed ? ' · <span class="chg">changed</span>' : ''}</span><span>${y1}</span>${k(v[0])}<span>${y2}</span>${k(v[1])}`;
+}
+let readAt = null;
+map.on('mousemove', (e) => {
+  if (!state.ground) return;
+  if (!readAt) requestAnimationFrame(() => { groundRead(groundAt(readAt)); readAt = null; });
+  readAt = e.latlng;
+});
+map.on('mouseout', () => { if (state.ground) groundRead(null); });
 document.querySelectorAll('[data-img]').forEach((b) => b.addEventListener('click', () => setGround(b.dataset.img === 'ground')));
 
 // ---- market view (newtashkent/market.py) and the static data API (newtashkent/build_api.py): extensions ----------
@@ -681,10 +766,27 @@ function renderCard() {
       <dt>Magnitude</dt><dd>${(Math.floor(p.mag * 1e4) / 1e4).toFixed(4)} <span class="micro">threshold 0.09 · medium from 0.126</span></dd>
       <dt>Major road</dt><dd>${fmt(p.road_m)} m <span class="micro">OSM, context only</span></dd>
     </dl>
+    ${groundBlock(p)}
     ${hiresBlock(p)}
     <div class="h3">What cannot be seen from space</div>
     <ul class="cant"><li>Whether a permit exists or what it allows.</li><li>The intended use of the site.</li><li>Who owns or occupies it. A site is a physical place only.</li><li>Structures smaller than about 1,000 m² or changes outside the two August dates.</li></ul>`;
   $('card').scrollTop = 0;
+}
+// what covered the site on each date: share of its 10 m pixels per ground-cover class (build_web_data.py, unsmoothed)
+function groundBlock(p) {
+  const g = state.meta.ground;
+  if (!g || !p.ground_2023 || !p.ground_2025) return '';
+  const [y1, y2] = years(), dates = [p.ground_2023, p.ground_2025];
+  const v = (arr, c) => arr[c.code - 1];
+  const bar = (arr) => `<div class="track">${g.classes.filter((c) => v(arr, c) > 0).map((c) => `<i style="flex:${v(arr, c)} 1 0;background:${rgba(c)}" title="${esc(c.label)} ${v(arr, c)}%"></i>`).join('')}</div>`;
+  const top = (arr) => g.classes.reduce((m, c) => (v(arr, c) > v(arr, m) ? c : m));
+  const say = (arr) => { const c = top(arr), n = v(arr, c); return `${n >= 50 ? 'mostly' : 'largest share'} ${GSHORT[c.key]} (${n}%)`; };
+  const rows = g.classes.filter((c) => v(dates[0], c) || v(dates[1], c)).map((c) =>
+    `<tr><td><span class="gk" style="background:${rgba(c)}"></span>${esc(c.label)}</td><td class="n">${v(dates[0], c)}%</td><td class="n">${v(dates[1], c)}%</td></tr>`).join('');
+  return `<div class="h3">Ground cover inside the site</div>
+    <div class="gbars"><span>${y1}</span>${bar(dates[0])}<span>${y2}</span>${bar(dates[1])}</div>
+    <div class="text">${y1}: ${say(dates[0])}. ${y2}: ${say(dates[1])}.</div>
+    <table class="t" style="margin-top:6px"><tr><th>Share of the site</th><th class="n">${y1}</th><th class="n">${y2}</th></tr>${rows}</table>`;
 }
 function zoneBlock(p) {
   if (p.scale !== 'zone') return '';
@@ -802,7 +904,7 @@ function renderMethod() {
     <h4>Data</h4>
     <p>Copernicus Sentinel-2B L2A, <b>${state.meta.period_1}</b> and <b>${state.meta.period_2}</b> (orbit R034, tile 42TWL, cloud-free), six bands on the 10 m grid, reflectance = DN / 10,000, NoData 65535. Scenes: <code>${state.meta.scenes.join('</code>, <code>')}</code>. Pixels are used only where both dates are valid and the Scene Classification Layer is vegetation, not-vegetated, dark area or unclassified (cloud, shadow, water and snow are dropped).</p>
     <p><b>Display only.</b> The map shows B04/B03/B02 with one per-band stretch for both dates (${state.meta.display.stretch_percentiles.join('–')} percentile, gamma ${state.meta.display.gamma}). When zoomed in it switches to images resampled to 5 m display pixels (Lanczos) with light sharpening; cut-outs are enlarged the same way. This makes 10 m pixels easier to read but adds no detail. Past zoom ${S2_MAX_ZOOM} the map shows the current Esri World Imagery instead, with a note. Site outlines on the map and on the sub-metre cut-outs are smoothed for display (the 10 m pixel staircase removed); a zone start cell is drawn as its 250 m square. Detection, areas and every file in <code>outputs/</code> use the exact 10 m pixel polygons.</p>
-    <p><b>Ground cover</b> (Image → Ground cover) colours every 10 m pixel of both dates with the surface classes the rule already uses, with the same thresholds: built-like (SWIR1/Red &lt; ${P.BUILT_RATIO}, NDVI &lt; ${P.BUILT_NDVI}, NDTI &lt; ${P.BUILT_NDTI}), crop residue (NDTI &gt; ${P.RESIDUE_NDTI}, NDVI &lt; ${P.RESIDUE_NDVI}), bare soil (NDVI &lt; ${P.BARE_NDVI}), green vegetation (NDVI &gt; ${P.CROP_NDVI}), sparse vegetation (the rest), and water from the scene classification. Nothing was tuned for it. It shows why fields are filtered (crop → stubble or bare soil) and where open ground grew between the dates. It is the surface only: not soil type, bearing capacity or permission to build.</p>
+    <p><b>Ground cover</b> (Image → Ground cover) lays the surface classes the rule already uses, with the same thresholds, over the photo of each date: built-like (SWIR1/Red &lt; ${P.BUILT_RATIO}, NDVI &lt; ${P.BUILT_NDVI}, NDTI &lt; ${P.BUILT_NDTI}), harvested field or stubble (crop residue: NDTI &gt; ${P.RESIDUE_NDTI}, NDVI &lt; ${P.RESIDUE_NDVI}), bare ground (NDVI &lt; ${P.BARE_NDVI}), dense vegetation (NDVI &gt; ${P.CROP_NDVI}), sparse vegetation (the rest), and water from the scene classification. Nothing was tuned for it. On the map, patches smaller than the MMU (1,000 m²) are merged into their surroundings and corners are rounded on the 5 m display grid; the legend shares and the site card's <i>Ground cover inside the site</i> use every 10 m pixel, and the readout under the cursor reads the map as drawn. It shows why fields are filtered (crop → stubble or bare ground) and what covered a site before and after. It is the surface only: not soil type, bearing capacity or permission to build.</p>
     <h4>Detection rule</h4>
     <p>A pixel changed when the change-vector magnitude over the six bands exceeds <b>${P.T_MAG}</b> and mean visible reflectance rose by more than <b>${P.T_VIS}</b>: new roofs, concrete and graded soil are brighter than what they replaced. Pixels are grouped <b>8-connected</b> without buffer merging; groups under <b>${P.MMU_PX} pixels = 1,000 m²</b> are dropped. Areas are computed in <b>EPSG:32642</b>; lat/lon is the polygon's representative point.</p>
     <h4>False-positive filter (whole patches, never silent)</h4>
