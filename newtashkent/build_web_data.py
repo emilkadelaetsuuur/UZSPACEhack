@@ -21,6 +21,7 @@ Reads the data pack and the files written by detect_changes.py, zones.py and lad
 
 Run after ladder.py:  python newtashkent/build_web_data.py [path/to/pack]
 """
+import hashlib
 import json
 import pathlib
 import sys
@@ -220,6 +221,8 @@ def run():
         inside = cls[aoi & (cls > 0)]
         ground["share"][date[:4]] = {k: round(float((inside == c).mean()), 4) for c, k, *_ in GROUND}
         ground["share"][date[:4]]["no_data"] = round(float((cls[aoi] == 0).mean()), 4)
+    # content hash for the image URLs: the host caches images for hours, a new build must not be hidden behind the old one
+    ground["v"] = hashlib.sha1(b"".join((WEB / f"ground_{d[:4]}.png").read_bytes() for d in (dc.PERIOD_1, dc.PERIOD_2))).hexdigest()[:10]
 
     queue = pd.read_csv(OUT / "review_queue.csv")
     sites = gpd.read_file(OUT / "candidate_sites.gpkg")

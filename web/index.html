@@ -425,9 +425,9 @@ function setGround(on) {
   state.ground = on;
   document.querySelectorAll('[data-img]').forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.img === 'ground') === on)));
   if (on && !state.g1) {
-    const b = state.meta.image_bounds, [y1, y2] = years();
-    state.g1 = L.imageOverlay(`${DATA}ground_${y1}.png`, b, { pane: 'ground1', opacity: state.gOpacity, interactive: false }).addTo(map);
-    state.g2 = L.imageOverlay(`${DATA}ground_${y2}.png`, b, { pane: 'ground2', opacity: state.gOpacity, interactive: false }).addTo(map);
+    const b = state.meta.image_bounds, [y1, y2] = years(), v = state.meta.ground.v ? `?v=${state.meta.ground.v}` : '';
+    state.g1 = L.imageOverlay(`${DATA}ground_${y1}.png${v}`, b, { pane: 'ground1', opacity: state.gOpacity, interactive: false }).addTo(map);
+    state.g2 = L.imageOverlay(`${DATA}ground_${y2}.png${v}`, b, { pane: 'ground2', opacity: state.gOpacity, interactive: false }).addTo(map);
     state.g2.on('load', clipLater); state.g1.on('load', clipLater);
   }
   $('groundLegend').hidden = !on;
@@ -489,11 +489,11 @@ function groundRead(v) {
   const k = (c) => (c ? `<span><span class="k" style="background:${rgba(c)}"></span><b>${esc(c.label)}</b></span>` : '<span>no data (cloud or shadow)</span>');
   el.innerHTML = `<span class="h">Under the cursor${changed ? ' · <span class="chg">changed</span>' : ''}</span><span>${y1}</span>${k(v[0])}<span>${y2}</span>${k(v[1])}`;
 }
-let readAt = null;
+let readAt = null, readTimer = 0;
 map.on('mousemove', (e) => {
   if (!state.ground) return;
-  if (!readAt) requestAnimationFrame(() => { groundRead(groundAt(readAt)); readAt = null; });
   readAt = e.latlng;
+  if (!readTimer) readTimer = setTimeout(() => { readTimer = 0; try { groundRead(groundAt(readAt)); } catch (err) { groundRead(null); } }, 40);
 });
 map.on('mouseout', () => { if (state.ground) groundRead(null); });
 document.querySelectorAll('[data-img]').forEach((b) => b.addEventListener('click', () => setGround(b.dataset.img === 'ground')));

@@ -164,7 +164,8 @@
    "mmu_px": 10,
    "display_px_m": 5.0,
    "smooth_px": 1.6
-  }
+  },
+  "v": "ae7fee1fe7"
  },
  "display": {
   "bands": "B04, B03, B02",
