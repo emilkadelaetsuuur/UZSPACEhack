@@ -66,7 +66,7 @@
   .tag.a { right: calc(100% + 9px); } .tag.b { left: 9px; }
   .solo .tag { left: 14px; right: auto; }
   .vhrnote { position: absolute; top: var(--below-dock, 52px); left: 50%; transform: translateX(-50%); max-width: calc(100% - 24px); background: rgba(0, 0, 0, .86); border: 1px solid var(--hair-2); border-radius: 6px; padding: 4px 12px; font: 500 11.5px/1.5 var(--mono); letter-spacing: .03em; color: var(--ink); text-align: center; }
-  .legends { position: absolute; left: 12px; bottom: 72px; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+  .legends { position: absolute; left: 12px; bottom: 48px; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
   .legend { background: rgba(0, 0, 0, .88); border: 1px solid var(--hair-2); border-radius: 6px; padding: 8px 10px 7px; font: 500 11.5px/1.45 var(--mono); color: var(--ink); max-width: 290px; }
   .legend h4 { margin: 0 0 4px; font: 500 10px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); }
   .legend table { border-collapse: collapse; } .legend td { padding: 1px 0 1px 10px; white-space: nowrap; } .legend td:first-child { padding-left: 0; }
@@ -116,8 +116,6 @@
   .swipe::-webkit-slider-thumb { -webkit-appearance: none; pointer-events: auto; width: 34px; height: 34px; border-radius: 50%; cursor: ew-resize; border: 1px solid #fff; box-shadow: 0 2px 12px rgba(0, 0, 0, .6);
     background: #000 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 7l-5 5 5 5M15 7l5 5-5 5'/%3E%3C/svg%3E") center / 18px no-repeat; }
   .swipe::-moz-range-thumb { pointer-events: auto; width: 32px; height: 32px; border-radius: 50%; cursor: ew-resize; border: 1px solid #fff; background: #000; }
-  .status { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); max-width: calc(100% - 24px); pointer-events: auto; background: rgba(0, 0, 0, .86); border: 1px solid var(--hair-2); border-radius: 6px; padding: 4px 12px; font: 500 11.5px/1.5 var(--mono); letter-spacing: .03em; color: var(--ink); text-align: center; }
-  .status b { color: #000; background: var(--paper); border-radius: 3px; padding: 0 5px; font-weight: 700; }
   .dock { position: absolute; top: 12px; right: 12px; left: 12px; pointer-events: none; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
   .dock .seg { pointer-events: auto; }
   .seg .lbl { align-self: center; padding: 0 6px 0 5px; font: 10px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); }
@@ -217,6 +215,15 @@
   .bar { grid-column: 1 / -1; height: 3px; background: var(--box-2); border-radius: 2px; } .bar div { height: 100%; background: var(--accent); border-radius: 2px; }
   .text { margin-top: 6px; font-size: 13px; color: var(--ink); }
   .cant { margin-top: 6px; font-size: 12.5px; color: var(--ink-2); padding-left: 16px; } .cant li { margin: 2px 0; }
+  .kv.sum { grid-template-columns: 92px 1fr; gap: 6px 10px; margin-top: 12px; font-size: 13.5px; }
+  .kv.sum dt { line-height: 20px; } .kv.sum dd { line-height: 20px; }
+  /* technical material, closed by default: the card shows the facts, this holds the numbers behind them */
+  details.dtl { margin-top: 16px; border-top: 1px solid var(--hair-2); }
+  details.dtl > summary { display: flex; justify-content: space-between; align-items: center; padding: 10px 0 4px; cursor: pointer; list-style: none; font: 600 12.5px var(--sans); color: var(--ink-2); }
+  details.dtl > summary::-webkit-details-marker { display: none; }
+  details.dtl > summary::after { content: "show"; font: 500 10.5px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); border: 1px solid var(--hair-2); border-radius: 4px; padding: 1px 7px; }
+  details.dtl[open] > summary::after { content: "hide"; }
+  details.dtl > summary:hover { color: #fff; }
 
   .pop { position: fixed; z-index: 20; top: calc(var(--fi) + 40px); bottom: calc(var(--fi) + 40px); left: calc(var(--vl) + 20px); right: calc(var(--vr) + 20px); overflow-y: auto; padding: 16px 20px 20px; background: #03060a; border: 1px solid var(--hair-2); border-radius: 10px; box-shadow: 0 18px 60px rgba(0, 0, 0, .85); }
   .pop h3 { margin: 0; font: 600 16px var(--sans); color: #fff; display: flex; justify-content: space-between; }
@@ -254,12 +261,10 @@
     .list { flex: none; max-height: 60vh; }
     .pop { top: 8px; bottom: 8px; left: 8px; right: 8px; max-width: none; }
     .counts { grid-template-columns: repeat(3, 1fr); }
-    .status { font-size: 10.5px; padding: 3px 8px; }
   }
   @media (max-width: 560px) {
     .seg .lbl { display: none; }
     .seg button { padding: 0 7px; letter-spacing: .08em; }
-    .status { font-size: 10px; max-width: calc(100% - 90px); left: 12px; transform: none; text-align: left; }
   }
 </style>
 </head>
@@ -282,8 +287,7 @@
     </div>
   </div>
   <div class="legends"><div class="legend" id="gridLegend" hidden></div><div class="legend" id="groundLegend" hidden></div></div>
-  <div class="vhrnote" id="vhrNote" hidden>Closer than Sentinel-2's 10 m pixels allow: the sharp layer is Esri World Imagery, <b>current</b>, capture date varies; where Esri has no finer tile, its 0.9 m tile is shown enlarged. It is not a before/after. Zoom out to compare 2023 and 2025. Outlines are 10 m Sentinel-2 pixels: a gap inside one is ground the rule did not flag, for example a new building's shadow.</div>
-  <div class="status">Physical change only. A detected change does not establish permit status, use or ownership. Status of every site: <b>requires_review</b></div>
+  <div class="vhrnote" id="vhrNote" hidden>Sharp layer: Esri World Imagery, <b>today</b>. Zoom out to compare 2023 and 2025.</div>
 </div>
 
 <aside class="col left">
@@ -350,7 +354,7 @@ const OUTPUTS = '../outputs/';
 const HIRES = '../data/newtashkent_hires/';       // evidence ladder, step 3: dated sub-metre pairs (newtashkent/hires.py)
 // card heading per status (hires.py): what it means, so the tag next to it is not repeated
 const HEAD = { earthworks_only: 'No roofs on the after image; the rule typed it earthworks', no_structure_visible: 'No roofs on the after image',
-  existing_structures: 'Roofs already on the before image, none new', not_checked_coarse: 'Not checked: the archive here is coarser than the 0.31–0.5 m imagery the roof model was trained on',
+  existing_structures: 'Roofs already on the before image, none new', not_checked_coarse: 'Not checked: the archive image here is too coarse for the roof model',
   not_checked: 'Not checked: no usable image pair' };
 const HSHORT = { new_structures: 'new roofs', earthworks_only: 'earthworks only', no_structure_visible: 'no structure', existing_structures: 'roofs before', not_checked_coarse: 'coarse imagery', not_checked: 'not checked' };
 const REPO = '';                                   // public repository URL, shown in the footer and in Method once it exists
@@ -821,9 +825,9 @@ function renderList() {
 function chipPair(id, cap) {
   const size = state.meta.chips[id];
   if (!size) return '';
-  return `<div class="pair"><figure><img src="${DATA}chips/${id}_2023.jpg?v=${state.meta.chips_v}" alt="${id} in 2023" loading="lazy"><figcaption>S2 · ${state.meta.period_1}</figcaption></figure>
-    <figure><img src="${DATA}chips/${id}_2025.jpg?v=${state.meta.chips_v}" alt="${id} in 2025" loading="lazy"><figcaption>S2 · ${state.meta.period_2}</figcaption></figure></div>
-    <p class="note">Sentinel-2, 10 m pixels, ${fmt(size)} m across; ${cap || 'true colour'}.</p>`;
+  return `<div class="pair"><figure><img src="${DATA}chips/${id}_2023.jpg?v=${state.meta.chips_v}" alt="${id} in 2023" loading="lazy"><figcaption>${state.meta.period_1}</figcaption></figure>
+    <figure><img src="${DATA}chips/${id}_2025.jpg?v=${state.meta.chips_v}" alt="${id} in 2025" loading="lazy"><figcaption>${state.meta.period_2}</figcaption></figure></div>
+    ${cap ? `<p class="note">Sentinel-2, 10 m pixels, ${fmt(size)} m across; ${cap}.</p>` : ''}`;
 }
 // ---- evidence ladder, step 3: dated sub-metre pairs. ladder.py writes the result into the queue (rank, confidence, reason).
 const share = (x) => x == null ? '–' : (x < 0.1 && x > 0 ? (x * 100).toFixed(1) : Math.round(x * 100)) + '%';
@@ -858,22 +862,32 @@ function bracket(r) {
 function hiresUnit(r, title) {
   const st = r.status, n = r.new_structures;
   const head = st === 'new_structures' ? `${n} new roofed structure${n === 1 ? '' : 's'}` : HEAD[st] || esc(state.hiresMeta.status_text[st]);
-  const seen = r.first_seen_before ? `<dt>Appeared</dt><dd>${r.first_seen_after ? `after ${r.first_seen_after}, ` : ''}by ${r.first_seen_before}</dd>` : '';
-  const model = r.roof_share_after != null ? `<dt>Roof cells</dt><dd>${share(r.roof_share_before)} → ${share(r.roof_share_after)} <span class="micro">of ${fmt(r.cells)} cells of 10 m, every ${r.cell_step_m} m</span></dd><dt>New-roof cells</dt><dd>${share(r.new_roof_share)}</dd>` : '';
+  const seen = r.first_seen_before ? `<p class="note">Appeared ${r.first_seen_after ? `between ${r.first_seen_after} and ${r.first_seen_before}` : `by ${r.first_seen_before}`}.</p>` : '';
   return `${title ? `<div class="micro" style="display:block;margin-top:12px;color:#fff">${title}</div>` : ''}
     <div class="text"><span class="smt" data-l="${st}">${HSHORT[st]}</span> <b style="color:#fff">${head}</b></div>
     ${r.chips.before ? `<div class="pair">${hChips(r)}</div>` : ''}
-    ${r.snapshots.length ? `<div class="bracket">${bracket(r)}</div>` : ''}
-    <dl class="kv">${seen}${model}</dl>`;
+    ${seen}`;
 }
+function hiresUnitMore(r, title) {
+  const model = r.roof_share_after != null ? `<dt>Roof cells</dt><dd>${share(r.roof_share_before)} → ${share(r.roof_share_after)} <span class="micro">of ${fmt(r.cells)} cells of 10 m, every ${r.cell_step_m} m</span></dd><dt>New-roof cells</dt><dd>${share(r.new_roof_share)}</dd>` : '';
+  return `${title ? `<div class="micro" style="display:block;margin-top:10px;color:#fff">${title}</div>` : ''}
+    ${r.snapshots.length ? `<div class="bracket">${bracket(r)}</div>` : ''}
+    ${model ? `<dl class="kv">${model}</dl>` : ''}`;
+}
+const unitTitle = (r) => (r.kind === 'zone_cell' ? `Start cell ${r.unit_id.split('-C')[1]}` : '');
 function hiresBlock(p) {
-  if (!state.hires) return '';
-  const units = state.hiresBySite.get(p.site_id) || [];
-  const head = '<div class="h3">Sub-metre archive · evidence ladder, step 3</div>';
-  if (!units.length) return `<div class="ext">${head}<p class="note">Checked for the first 40 sites of the queue and two start cells of each zone among the first 40 rows only.</p></div>`;
-  return `<div class="ext">${head}
-    ${units.map((r) => hiresUnit(r, r.kind === 'zone_cell' ? `Start cell ${r.unit_id.split('-C')[1]}` : '')).join('')}
-    <p class="note">Pair: the archive captures closest to ${state.meta.period_1} and ${state.meta.period_2}. They do not match the Sentinel-2 dates: they show what appeared, they do not replace the detection. Red = outline. Roof model: ResNet-18, trained before the hackathon on other districts, not validated in New Tashkent; a structure = a group of neighbouring 10 m cells with a new roof. Click an image to enlarge.</p></div>`;
+  const units = state.hires ? state.hiresBySite.get(p.site_id) || [] : [];
+  if (!units.length) return '';
+  return `<div class="h3">Sharp archive images</div>
+    ${units.map((r) => hiresUnit(r, unitTitle(r))).join('')}
+    <p class="note">Esri Wayback archive, sub-metre imagery. Red = outline. Click an image to enlarge.</p>`;
+}
+function hiresMore(p) {
+  const units = state.hires ? state.hiresBySite.get(p.site_id) || [] : [];
+  if (!units.length) return '';
+  return `<div class="h3">Sharp archive images · how they were read</div>
+    ${units.map((r) => hiresUnitMore(r, unitTitle(r))).join('')}
+    <p class="note">Every archive capture since 2022 at the place: filled dot = roof on the new-roof cells, empty = no roof, grey = unclear; yellow = the two Sentinel-2 dates. The pair is the archive captures closest to ${state.meta.period_1} and ${state.meta.period_2}; they show what appeared, they do not replace the detection. Roof model: ResNet-18, trained before the hackathon on other districts, not validated in New Tashkent; a structure = a group of neighbouring 10 m cells with a new roof.</p>`;
 }
 function renderUnitImg(id) {
   const r = state.hires.get(id);
@@ -914,37 +928,47 @@ function renderCard() {
     if (k === 'confirmation' && !p.hires_status) return '';
     return `<div class="term" title="${esc(how)}"><span>${name}</span><b>+${v.toFixed(2)}</b><div class="bar"><div style="width:${Math.max(0, Math.min(1, v / max)) * 100}%"></div></div></div>`;
   }).join('');
+  const area = p.area_m2 >= 1e4 ? `${fmt(p.area_m2 / 1e4, p.area_m2 >= 1e6 ? 0 : 2)} ha` : `${fmt(p.area_m2)} m²`;
+  const gs = groundSay(p);
   $('card').innerHTML = `
-    <div class="ctitle"><div><h2>${p.site_id}</h2><p>Priority rank ${p.priority_rank} of ${fmt(state.sites.length)} · score ${p.score.toFixed(2)}${p.s2_priority_rank !== p.priority_rank ? ` · Sentinel-2 alone #${p.s2_priority_rank}` : ''}</p></div><span class="badge">requires_review</span></div>
-    ${chipPair(p.site_id, 'site outlined in green, other sites in grey') || `<p class="note">Cut-outs are pre-rendered for the first ${state.meta.chip_tops} sites. Use the swipe on the map to compare the two dates here.</p>`}
-    <div class="h3">Site</div>
-    <dl class="kv">
-      <dt>Location</dt><dd>${p.lat}, ${p.lon} <span class="micro">EPSG:4326</span></dd>
-      <dt>Area</dt><dd>${fmt(p.area_m2)} m² · ${fmt(p.area_m2 / 1e4, 2)} ha${p.scale === 'zone' ? ' <span class="smt zone">ZONE</span>' : ''}</dd>
-      <dt>Periods</dt><dd>${state.meta.period_1} → ${state.meta.period_2}</dd>
-      <dt>Change type</dt><dd>${TYPES[p.change_type]} <span class="micro">from the spectra</span></dd>
-      <dt>Confidence</dt><dd><span class="conf" style="color:${CONF[p.confidence]}">${p.confidence}</span>${p.s2_confidence !== p.confidence ? ` <span class="micro">Sentinel-2 alone: ${p.s2_confidence}</span>` : ''}</dd>
-      <dt>Sensors</dt><dd>${p.sensors_used} <span class="micro">${p.sensors_used === 'S2+VHR' ? 'Sentinel-2 L2A + sub-metre archive' : 'Sentinel-2 L2A'}</span></dd>
-      <dt>Status</dt><dd><span class="badge">requires_review</span></dd>
+    <div class="ctitle"><div><h2>${p.site_id}</h2><p>Rank ${fmt(p.priority_rank)} of ${fmt(state.sites.length)}</p></div><span class="badge">requires_review</span></div>
+    ${chipPair(p.site_id)}
+    <dl class="kv sum">
+      <dt>Change</dt><dd>${TYPES[p.change_type]}${p.scale === 'zone' ? ' <span class="smt zone">ZONE</span>' : ''}</dd>
+      <dt>Area</dt><dd>${area}</dd>
+      ${gs ? gs.map(([y, t]) => `<dt>${y}</dt><dd>${t}</dd>`).join('') : ''}
+      <dt>Confidence</dt><dd><span class="conf" style="color:${CONF[p.confidence]}">${p.confidence}</span></dd>
+      <dt>Location</dt><dd>${p.lat}, ${p.lon}</dd>
     </dl>
     ${zoneBlock(p)}
-    <div class="h3">Why this rank</div>
-    <div class="text">${esc(p.priority_reason).replace(/ ha of other;/, ' ha of other change;')}</div>
-    ${terms}
-    <div class="h3">Evidence</div>
-    <div class="text">${esc(p.evidence_note)}</div>
-    <dl class="kv">
-      <dt>Built-like 2025</dt><dd>${pct(p.built_frac)} of the site</dd>
-      <dt>Green crop 2023</dt><dd>${pct(p.crop1_frac)}</dd>
-      <dt>Bare ground 2025</dt><dd>${pct(p.bare_frac)}</dd>
-      <dt>Magnitude</dt><dd>${(Math.floor(p.mag * 1e4) / 1e4).toFixed(4)} <span class="micro">threshold 0.09 · medium from 0.126</span></dd>
-      <dt>Major road</dt><dd>${fmt(p.road_m)} m <span class="micro">OSM, context only</span></dd>
-    </dl>
-    ${groundBlock(p)}
     ${hiresBlock(p)}
-    ${vlmBlock(p)}
-    <div class="h3">What cannot be seen from space</div>
-    <ul class="cant"><li>Whether a permit exists or what it allows.</li><li>The intended use of the site.</li><li>Who owns or occupies it. A site is a physical place only.</li><li>Structures smaller than about 1,000 m² or changes outside the two August dates.</li></ul>`;
+    <details class="dtl"><summary>Details</summary>
+      <div class="h3">Why this rank</div>
+      <div class="text">${esc(p.priority_reason).replace(/ ha of other;/, ' ha of other change;')}</div>
+      ${terms}
+      <dl class="kv" style="margin-top:8px">
+        <dt>Score</dt><dd>${p.score.toFixed(2)}${p.s2_priority_rank !== p.priority_rank ? ` <span class="micro">Sentinel-2 alone: #${p.s2_priority_rank}, ${p.s2_confidence}</span>` : ''}</dd>
+      </dl>
+      <div class="h3">Spectral evidence · Sentinel-2</div>
+      <div class="text">${esc(p.evidence_note.replace(/ ?Physical change only[^.]*\./, ''))}</div>
+      <dl class="kv">
+        <dt>Built-like 2025</dt><dd>${pct(p.built_frac)} of the site</dd>
+        <dt>Green crop 2023</dt><dd>${pct(p.crop1_frac)}</dd>
+        <dt>Bare ground 2025</dt><dd>${pct(p.bare_frac)}</dd>
+        <dt>Magnitude</dt><dd>${(Math.floor(p.mag * 1e4) / 1e4).toFixed(4)} <span class="micro">threshold 0.09 · medium from 0.126</span></dd>
+        <dt>Major road</dt><dd>${fmt(p.road_m)} m <span class="micro">OSM, context only</span></dd>
+        <dt>Dates</dt><dd>${state.meta.period_1} → ${state.meta.period_2}</dd>
+        <dt>Sensors</dt><dd>${p.sensors_used === 'S2+VHR' ? 'Sentinel-2 L2A + sub-metre archive' : 'Sentinel-2 L2A'}</dd>
+      </dl>
+      ${groundBlock(p)}
+      ${hiresMore(p)}
+      ${vlmBlock(p)}
+      <div class="h3">What cannot be seen from space</div>
+      <ul class="cant"><li>Whether a permit exists or what it allows.</li><li>The intended use of the site.</li><li>Who owns or occupies it.</li><li>Structures smaller than about 1,000 m² or changes outside the two August dates.</li></ul>
+    </details>`;
+  const d = $('card').querySelector('details.dtl');
+  d.open = !!state.detailsOpen;
+  d.addEventListener('toggle', () => { state.detailsOpen = d.open; });
   $('card').scrollTop = 0;
 }
 // AI note: a local vision-language model's answer on the sub-metre pair (newtashkent/run_vlm.py). Not evidence: it
@@ -996,28 +1020,34 @@ function vlmBlock(p) {
     </div>`;
 }
 // what covered the site on each date: share of its 10 m pixels per ground-cover class (build_web_data.py, unsmoothed)
+function groundSay(p) {
+  const g = state.meta.ground;
+  if (!g || !p.ground_2023 || !p.ground_2025) return null;
+  const v = (arr, c) => arr[c.code - 1];
+  const say = (arr) => { const c = g.classes.reduce((m, k) => (v(arr, k) > v(arr, m) ? k : m)), n = v(arr, c);
+    return `<span class="gk" style="background:${rgba(c)}"></span>${n >= 50 ? 'mostly' : 'largest share'} ${GSHORT[c.key]} <span class="micro">${n}%</span>`; };
+  const [y1, y2] = years();
+  return [[y1, say(p.ground_2023)], [y2, say(p.ground_2025)]];
+}
 function groundBlock(p) {
   const g = state.meta.ground;
   if (!g || !p.ground_2023 || !p.ground_2025) return '';
   const [y1, y2] = years(), dates = [p.ground_2023, p.ground_2025];
   const v = (arr, c) => arr[c.code - 1];
   const bar = (arr) => `<div class="track">${g.classes.filter((c) => v(arr, c) > 0).map((c) => `<i style="flex:${v(arr, c)} 1 0;background:${rgba(c)}" title="${esc(c.label)} ${v(arr, c)}%"></i>`).join('')}</div>`;
-  const top = (arr) => g.classes.reduce((m, c) => (v(arr, c) > v(arr, m) ? c : m));
-  const say = (arr) => { const c = top(arr), n = v(arr, c); return `${n >= 50 ? 'mostly' : 'largest share'} ${GSHORT[c.key]} (${n}%)`; };
   const rows = g.classes.filter((c) => v(dates[0], c) || v(dates[1], c)).map((c) =>
     `<tr><td><span class="gk" style="background:${rgba(c)}"></span>${esc(c.label)}</td><td class="n">${v(dates[0], c)}%</td><td class="n">${v(dates[1], c)}%</td></tr>`).join('');
   return `<div class="h3">Ground cover inside the site</div>
     <div class="gbars"><span>${y1}</span>${bar(dates[0])}<span>${y2}</span>${bar(dates[1])}</div>
-    <div class="text">${y1}: ${say(dates[0])}. ${y2}: ${say(dates[1])}.</div>
     <table class="t" style="margin-top:6px"><tr><th>Share of the site</th><th class="n">${y1}</th><th class="n">${y2}</th></tr>${rows}</table>`;
 }
 function zoneBlock(p) {
   if (p.scale !== 'zone') return '';
   const cells = state.zoneCells.filter((f) => f.properties.site_id === p.site_id);
   return `<div class="h3">Zone · where to start</div>
-    <div class="text">One connected patch of ${fmt(p.area_m2 / 1e4, 0)} ha: by the brief's rule it stays one site. Review it by parts, starting at these 250 m cells (score = area of the zone in the cell + built-like surface + change strength, the site formulas).</div>
-    <table class="t" style="margin-top:6px"><tr><th>Cell</th><th class="n">Built-like</th><th class="n">Magnitude</th><th class="n">Zone in cell, ha</th><th class="n">Score</th></tr>
-    ${cells.map((f) => { const c = f.properties; return `<tr class="gocell" data-ll="${f.geometry.coordinates[1]},${f.geometry.coordinates[0]}"><td>${c.cell_rank}</td><td class="n">${pct(c.built_frac)}</td><td class="n">${c.mag.toFixed(3)}</td><td class="n">${fmt(c.zone_area_in_cell_m2 / 1e4, 2)}</td><td class="n">${c.cell_score.toFixed(2)}</td></tr>`; }).join('')}</table>`;
+    <div class="text">One connected patch of ${fmt(p.area_m2 / 1e4, 0)} ha. Review it by parts, starting at these 250 m cells. Click a row to fly there.</div>
+    <table class="t" style="margin-top:6px"><tr><th>Cell</th><th class="n">Built-like</th><th class="n">Zone in cell, ha</th></tr>
+    ${cells.map((f) => { const c = f.properties; return `<tr class="gocell" data-ll="${f.geometry.coordinates[1]},${f.geometry.coordinates[0]}"><td>${c.cell_rank}</td><td class="n">${pct(c.built_frac)}</td><td class="n">${fmt(c.zone_area_in_cell_m2 / 1e4, 2)}</td></tr>`; }).join('')}</table>`;
 }
 function select(id, fly) {
   const prev = state.siteLayer && state.siteLayer.get(state.selected);
