@@ -15,7 +15,7 @@ Reads the data pack and the files written by detect_changes.py, zones.py and lad
                              holes under the MMU filled; the exact 10 m pixel polygons stay in outputs/candidate_sites.gpkg. Where run_vlm.py left an
                              answer (outputs/vlm_sites.json), the site gets an AI note (local VLM, not evidence) and
                              meta.json its counts and benchmark; the note never changes confidence, rank or status
-  zone_cells.geojson         start cells of the zones (outputs/zone_cells.csv) as points
+  zone_cells.geojson         start cells of the zones (outputs/zone_cells.csv) as points, each with its 250 m square
   rejected.geojson           patches removed by the farm/soil filter, with the reason
   points.geojson             26 validation points and 8 development points with their categories
   market_grid.geojson        growth per 0.01 degree cell (market.py, copied when present); its summary goes to meta.json
@@ -37,6 +37,7 @@ from affine import Affine
 from PIL import Image, ImageDraw, ImageFilter
 from rasterio import features, warp
 from rasterio.windows import Window
+from shapely.geometry import box
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import detect_changes as dc  # noqa: E402  (same constants and the same sample-check function)
@@ -44,6 +45,7 @@ import outline  # noqa: E402
 import vlm  # noqa: E402  (AI note: agrees_with_rules only; no model call)
 from ground import GROUND, ground_classes  # noqa: E402  (ground cover: the rule's surface classes, shared with market.py)
 from run_vlm import FROZEN  # noqa: E402
+from zones import CELL_M  # noqa: E402  (the start-cell grid)
 
 ROOT = dc.ROOT
 PACK = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else dc.PACK
@@ -313,10 +315,14 @@ def run():
     sites["vlm"] = vlm_notes(sites)
     write_geojson(sites, WEB / "sites.geojson", keep)
     cells = pd.read_csv(OUT / "zone_cells.csv")
+    # the 250 m cell itself (zones.py grid, EPSG:32642), so the map can draw where to start, not only a point in it
+    squares = gpd.GeoSeries([box(c.cell_x_m, c.cell_y_m, c.cell_x_m + CELL_M, c.cell_y_m + CELL_M) for c in cells.itertuples()],
+                            crs=dc.CRS).to_crs("EPSG:4326")
     (WEB / "zone_cells.geojson").write_text(json.dumps({"type": "FeatureCollection", "features": [
-        {"type": "Feature", "properties": {k: (v.item() if hasattr(v, "item") else v) for k, v in c.items() if k not in ("lat", "lon")},
-         "geometry": {"type": "Point", "coordinates": [c["lon"], c["lat"]]}} for c in cells.to_dict("records")]}, separators=(",", ":")),
-        encoding="utf-8")
+        {"type": "Feature", "properties": {**{k: (v.item() if hasattr(v, "item") else v) for k, v in c.items() if k not in ("lat", "lon")},
+                                           "square": [[round(x, 6), round(y, 6)] for x, y in sq.exterior.coords]},
+         "geometry": {"type": "Point", "coordinates": [c["lon"], c["lat"]]}} for c, sq in zip(cells.to_dict("records"), squares)]},
+        separators=(",", ":")), encoding="utf-8")
     rejected = gpd.read_file(OUT / "rejected_candidates.gpkg")
     write_geojson(rejected, WEB / "rejected.geojson", [c for c in rejected.columns if c != "geometry"])
 

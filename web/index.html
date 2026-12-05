@@ -47,8 +47,12 @@
   .leaflet-control-attribution a { color: var(--ink-2) !important; }
   .leaflet-tooltip.tip { background: rgba(0, 0, 0, .9); border: 1px solid var(--hair-2); border-radius: 3px; color: #fff; font: 500 9.5px var(--mono); letter-spacing: .06em; padding: 3px 8px; box-shadow: none; }
   .leaflet-tooltip.tip::before { display: none; }
-  .leaflet-tooltip.rank { background: #000; border: 1px solid rgba(255, 255, 255, .85); border-radius: 3px; color: #fff; font: 700 9px/13px var(--mono); padding: 0 4px; box-shadow: none; }
-  .leaflet-tooltip.rank::before { display: none; }
+  /* map marks: numbered badges for the first ten sites, diamonds for the reference points (never round like the queue dots) */
+  .mk { background: none; border: 0; }
+  .mrank { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); box-sizing: border-box; min-width: 19px; height: 19px; padding: 0 4px; border-radius: 10px; display: grid; place-items: center; white-space: nowrap; font: 700 10px/1 var(--mono); color: #000; border: 1.5px solid #000; box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .92), 0 1px 5px rgba(0, 0, 0, .7); cursor: pointer; }
+  .mrank.sel { box-shadow: 0 0 0 2.5px var(--accent), 0 1px 5px rgba(0, 0, 0, .7); }
+  .mref { position: absolute; left: 50%; top: 50%; width: 9px; height: 9px; margin: -6.5px 0 0 -6.5px; transform: rotate(45deg); border: 2px solid currentColor; background: rgba(0, 0, 0, .5); box-shadow: 0 0 0 1px rgba(0, 0, 0, .85); }
+  .mref.dev { width: 8px; height: 8px; margin: -5.5px 0 0 -5.5px; border-width: 1.5px; border-style: dashed; }
   .viewfx { z-index: 2; pointer-events: none; border: 1px solid var(--hair-2); box-shadow: inset 0 0 90px 10px rgba(0, 0, 0, .55); }
   .over { z-index: 3; pointer-events: none; overflow: hidden; }
   .divider { position: absolute; top: 0; bottom: 0; width: 1px; background: rgba(255, 255, 255, .9); box-shadow: 0 0 0 1px rgba(0, 0, 0, .45); }
@@ -284,10 +288,10 @@
     <div class="stats" id="stats"></div>
     <div class="sec">
       <span class="micro">Layers</span>
-      <button class="lay" type="button" data-layer="sites" aria-pressed="true"><span class="sw" style="color:var(--high)"></span><span><span class="t">Candidate sites</span><span class="s">top of the queue by confidence, rest faint</span></span><span class="st"></span></button>
+      <button class="lay" type="button" data-layer="sites" aria-pressed="true"><span class="sw" style="color:var(--high)"></span><span><span class="t">Candidate sites</span><span class="s">colour = confidence · numbered: first 10 of the queue</span></span><span class="st"></span></button>
       <button class="lay" type="button" data-layer="cells" aria-pressed="true"><span class="sw" style="color:#fff;border-radius:2px"></span><span><span class="t">Zone start cells</span><span class="s">zones of 100 ha+ · best 5 cells of 250 m</span></span><span class="st"></span></button>
       <button class="lay" type="button" data-layer="rejected" aria-pressed="false"><span class="sw" style="color:var(--rej);border-style:dashed"></span><span><span class="t">Rejected candidates</span><span class="s">farm / soil filter, with reason</span></span><span class="st"></span></button>
-      <button class="lay" type="button" data-layer="points" aria-pressed="true"><span class="sw" style="color:var(--ring);border-radius:50%"></span><span><span class="t">Reference points</span><span class="s">26 validation · 8 development · ring colour = result</span></span><span class="st"></span></button>
+      <button class="lay" type="button" data-layer="points" aria-pressed="true"><span class="sw" style="color:var(--ring);transform:rotate(45deg) scale(.78)"></span><span><span class="t">Reference points</span><span class="s">26 validation · 8 development (dashed) · colour = result</span></span><span class="st"></span></button>
       <button class="lay" type="button" data-layer="grid" aria-pressed="false" id="gridBtn" hidden><span class="sw" style="color:#338ced;background:rgba(51,140,237,.35)"></span><span><span class="t">Growth grid</span><span class="s">new built-like surface per 0.01° cell · market view</span></span><span class="st"></span></button>
       <button class="lay" type="button" data-layer="hires" aria-pressed="false"><span class="sw" style="color:var(--ink-2)"></span><span><span class="t">Sub-metre reference</span><span class="s">Esri World Imagery, current · date varies · context</span></span><span class="st"></span></button>
     </div>
@@ -376,6 +380,8 @@ map.createPane('hires').style.zIndex = 270;
 const canvas = L.canvas({ padding: 0.5 });
 map.createPane('halo').style.zIndex = 395;          // dark casing under the selected outline: keeps it readable over green ground cover
 const haloCanvas = L.canvas({ padding: 0.5, pane: 'halo' });
+map.createPane('refs').style.zIndex = 610;          // reference points above the queue dots
+map.createPane('badges').style.zIndex = 640;        // rank badges of the first ten sites on top of every other mark
 
 function swipeX() { return map.getSize().x * $('swipe').value / 1000; }
 function clipLater() {
@@ -635,21 +641,22 @@ function syncHalo() {
 function drawPins() {
   const pins = state.layers.pins;
   pins.clearLayers();
-  if (state.layers.points && map.hasLayer(state.layers.points)) state.layers.points.bringToFront(); // reference rings above redrawn sites
-  if (!state.focusIds || !map.hasLayer(state.layers.sites)) return;
-  const top = state.filtered.slice(0, state.focus);
-  for (let i = top.length - 1; i >= 0; i--) {
+  if (!map.hasLayer(state.layers.sites)) return;
+  const top = state.filtered.slice(0, state.focus || RANK_LABELS);   // "All": only the numbered first ten, no dots
+  for (let i = top.length - 1; i >= 0; i--) {          // last added is drawn on top: rank 1 above the rest
     const p = top[i];
-    const m = L.circleMarker([p.lat, p.lon], { renderer: canvas, radius: i < RANK_LABELS ? 5 : 3.5, color: '#000', weight: 1, fillColor: CONF_HEX[p.confidence], fillOpacity: 1 });
+    const m = i < RANK_LABELS
+      ? L.marker([p.lat, p.lon], { pane: 'badges', keyboard: false, icon: L.divIcon({ className: 'mk', iconSize: [24, 24], iconAnchor: [12, 12],
+          html: `<div class="mrank${p.site_id === state.selected ? ' sel' : ''}" style="background:${CONF_HEX[p.confidence]}">${p.priority_rank}</div>` }) })
+      : L.circleMarker([p.lat, p.lon], { renderer: canvas, radius: 3.5, color: '#000', weight: 1, fillColor: CONF_HEX[p.confidence], fillOpacity: 1 });
     m.on('click', () => select(p.site_id, true));
-    if (i < RANK_LABELS) m.bindTooltip(String(p.priority_rank), { permanent: true, direction: 'right', offset: [5, 0], className: 'rank', interactive: false });
-    else m.bindTooltip(`${p.site_id} · #${p.priority_rank} · ${TYPES[p.change_type]}`, { className: 'tip' });
+    m.bindTooltip(`${p.site_id} · #${p.priority_rank} · ${TYPES[p.change_type]}`, { className: 'tip', direction: 'top', offset: [0, -9] });
     pins.addLayer(m);
   }
   showPins();
 }
 function showPins() {
-  const on = state.focusIds && map.hasLayer(state.layers.sites) && map.getZoom() < PIN_MAX_ZOOM;
+  const on = map.hasLayer(state.layers.sites) && map.getZoom() < PIN_MAX_ZOOM;
   if (on && !map.hasLayer(state.layers.pins)) state.layers.pins.addTo(map);
   if (!on && map.hasLayer(state.layers.pins)) map.removeLayer(state.layers.pins);
 }
@@ -891,7 +898,7 @@ function select(id, fly) {
   state.selected = id;
   if (prev) prev.setStyle(siteStyle(prev.feature.properties));
   const layer = state.siteLayer && state.siteLayer.get(id);
-  syncHalo();
+  syncHalo(); drawPins();
   if (layer) { layer.setStyle(siteStyle(layer.feature.properties)); layer.bringToFront(); if (fly) map.flyToBounds(layer.getBounds(), { maxZoom: 16, padding: [60, 60], duration: 0.6 }); }
   $('queueView').style.display = 'none'; $('cardView').style.display = 'flex';
   history.replaceState(null, '', '#site=' + id);
@@ -1089,14 +1096,22 @@ async function init() {
     onEachFeature: (f, l) => { l.on('click', () => select(f.properties.site_id, false)); l.bindTooltip(`${f.properties.site_id} · #${f.properties.priority_rank} · ${TYPES[f.properties.change_type]}`, { className: 'tip', sticky: true }); },
   });
   state.layers.cells = L.geoJSON({ type: 'FeatureCollection', features: state.zoneCells }, {
-    pointToLayer: (f, ll) => L.circleMarker(ll, { renderer: canvas, radius: f.properties.cell_rank === 1 ? 5 : 3.5, color: '#000', weight: 1.5, fillColor: '#fff', fillOpacity: 1 }),
+    // the 250 m square to start in (zones.py grid), and a dot that still shows when the square is a few pixels
+    pointToLayer: (f, ll) => {
+      const c = f.properties, first = c.cell_rank === 1;
+      const dot = L.circleMarker(ll, { renderer: canvas, radius: first ? 4 : 3, color: '#000', weight: 1.2, fillColor: '#fff', fillOpacity: 1 });
+      if (!c.square) return dot;
+      const sq = L.polygon(c.square.map(([x, y]) => [y, x]), { renderer: canvas, color: '#fff', weight: first ? 2.2 : 1.3, opacity: 0.95, fillColor: '#fff', fillOpacity: first ? 0.16 : 0.07 });
+      return L.featureGroup([sq, dot]);
+    },
     onEachFeature: (f, l) => { const c = f.properties; l.bindTooltip(`${c.site_id} · start cell ${c.cell_rank} · built-like ${pct(c.built_frac)} · magnitude ${c.mag.toFixed(3)}`, { className: 'tip' }); l.on('click', () => select(c.site_id, false)); },
   });
   state.layers.rejected = L.geoJSON(rej, { style: { renderer: canvas, color: '#7fa2ff', weight: 1, dashArray: '4 3', fillOpacity: 0.04 },
     onEachFeature: (f, l) => l.bindTooltip(`Rejected · ${esc(f.properties.reason)} · ${fmt(f.properties.area_m2 / 1e4, 2)} ha`, { className: 'tip', sticky: true }) });
   state.layers.points = L.geoJSON(pts, {
-    // rings, so they never read as the solid queue dots
-    pointToLayer: (f, ll) => L.circleMarker(ll, { renderer: canvas, radius: f.properties.set === 'validation' ? 7 : 6, color: CATS[f.properties.category][2], weight: f.properties.set === 'validation' ? 2.5 : 1.5, opacity: 1, fillColor: '#000', fillOpacity: 0.35, dashArray: f.properties.set === 'validation' ? null : '3 2' }),
+    // diamonds, so they never read as the round queue dots; colour = sample-check result, dashed = development point
+    pointToLayer: (f, ll) => L.marker(ll, { pane: 'refs', keyboard: false, icon: L.divIcon({ className: 'mk', iconSize: [16, 16], iconAnchor: [8, 8],
+      html: `<div class="mref${f.properties.set === 'validation' ? '' : ' dev'}" style="color:${CATS[f.properties.category][2]}"></div>` }) }),
     onEachFeature: (f, l) => l.bindTooltip(`${f.properties.point_id} · ${f.properties.set} · reference ${f.properties.suggested_label} · ${CATS[f.properties.category][0].replace(/s$/, '').toLowerCase()}`, { className: 'tip' }),
   });
   if (meta.market) {                       // market view: growth grid above the sites while it is on
