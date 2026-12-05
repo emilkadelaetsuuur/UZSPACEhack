@@ -49,8 +49,12 @@
   .leaflet-tooltip.tip::before { display: none; }
   /* map marks: numbered badges for the first ten sites, diamonds for the reference points (never round like the queue dots) */
   .mk { background: none; border: 0; }
-  .mrank { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); box-sizing: border-box; min-width: 19px; height: 19px; padding: 0 4px; border-radius: 10px; display: grid; place-items: center; white-space: nowrap; font: 700 10px/1 var(--mono); color: #000; border: 1.5px solid #000; box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .92), 0 1px 5px rgba(0, 0, 0, .7); cursor: pointer; }
+  .leaflet-pane .mk.leaflet-interactive { pointer-events: none; }   /* only the badge and its dot take clicks, not the empty box at the site */
+  .mrank { position: absolute; left: 50%; top: 50%; transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% + var(--dy, 0px))); pointer-events: auto; box-sizing: border-box; min-width: 19px; height: 19px; padding: 0 4px; border-radius: 10px; display: grid; place-items: center; white-space: nowrap; font: 700 10px/1 var(--mono); color: #000; border: 1.5px solid #000; box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .92), 0 1px 5px rgba(0, 0, 0, .7); cursor: pointer; }
   .mrank.sel { box-shadow: 0 0 0 2.5px var(--accent), 0 1px 5px rgba(0, 0, 0, .7); }
+  /* a badge moved aside so it does not cover a neighbour: a leader line back to the site, which keeps a small dot */
+  .mlead { position: absolute; left: 50%; top: 50%; height: 1.5px; margin-top: -.75px; background: #fff; box-shadow: 0 0 0 .75px rgba(0, 0, 0, .85); transform-origin: 0 50%; pointer-events: none; }
+  .mpt { position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; margin: -4px 0 0 -4px; border-radius: 50%; border: 1px solid #000; box-shadow: 0 0 0 1px rgba(255, 255, 255, .9); pointer-events: auto; cursor: pointer; }
   .mref { position: absolute; left: 50%; top: 50%; width: 9px; height: 9px; margin: -6.5px 0 0 -6.5px; transform: rotate(45deg); border: 2px solid currentColor; background: rgba(0, 0, 0, .5); box-shadow: 0 0 0 1px rgba(0, 0, 0, .85); }
   .mref.dev { width: 8px; height: 8px; margin: -5.5px 0 0 -5.5px; border-width: 1.5px; border-style: dashed; }
   .viewfx { z-index: 2; pointer-events: none; border: 1px solid var(--hair-2); box-shadow: inset 0 0 90px 10px rgba(0, 0, 0, .55); }
@@ -423,6 +427,7 @@ function setMode(mode) {
   if (showP2 && !map.hasLayer(state.img2)) state.img2.addTo(map); else if (!showP2) map.removeLayer(state.img2);
   groundPanes();
   clipLater();
+  layoutBadgesSoon();   // the swipe knob comes and goes with the mode
 }
 map.on('move zoomend resize viewreset', clipLater);
 // Zoomed in, swap to the 5 m display images (Lanczos + light sharpening) once both have loaded in the background.
@@ -638,21 +643,75 @@ function syncHalo() {
   state.halo = L.geoJSON(layer.feature, { pane: 'halo', interactive: false, style: { renderer: haloCanvas, color: '#000', weight: 7, opacity: 0.6, fill: false } }).addTo(map);
 }
 // At overview zoom a 1,000 m² site is a pixel or two: mark the focused sites with a dot, and number the first ten.
+const BADGE_GAP = 24;   // px between badge centres: a 19 px badge, its white ring and a hair of map between
+const HANDLE_GAP = 30;  // px from the swipe handle's centre (34 px knob) to a badge centre
+// where the swipe knob sits over the map, in layer pixels; null when it is not shown
+function handlePoint() {
+  const s = $('swipe');
+  if (s.hidden || !s.offsetParent) return null;
+  const r = s.getBoundingClientRect(), c = map.getContainer().getBoundingClientRect(), knob = 34;
+  return map.containerPointToLayerPoint([r.left - c.left + knob / 2 + (r.width - knob) * s.value / 1000, r.top - c.top]);
+}
+function badgeIcon(p, dx = 0, dy = 0) {
+  const c = CONF_HEX[p.confidence], len = Math.hypot(dx, dy);
+  const lead = len > 2 ? `<div class="mpt" style="background:${c}"></div><div class="mlead" style="width:${len.toFixed(1)}px;transform:rotate(${Math.atan2(dy, dx).toFixed(3)}rad)"></div>` : '';
+  return L.divIcon({ className: 'mk', iconSize: [24, 24], iconAnchor: [12, 12],
+    html: `${lead}<div class="mrank${p.site_id === state.selected ? ' sel' : ''}" style="background:${c};--dx:${dx.toFixed(1)}px;--dy:${dy.toFixed(1)}px">${p.priority_rank}</div>` });
+}
+// Badges that would touch each other or hide under the swipe knob are pushed aside just enough to read;
+// each keeps a leader line to its site. Redone on zoom, pan and swipe; only badges whose place changed are redrawn.
+function layoutBadges() {
+  const b = state.badges || [];
+  const at = b.map(({ m }) => map.latLngToLayerPoint(m.getLatLng()));
+  const pos = at.map((q) => ({ x: q.x, y: q.y }));
+  const h = handlePoint();
+  for (let it = 0; it < 100; it++) {
+    let moved = false;
+    if (h) pos.forEach((q, k) => {
+      let dx = q.x - h.x, dy = q.y - h.y, d = Math.hypot(dx, dy);
+      if (d >= HANDLE_GAP) return;
+      if (d < 0.01) { dx = 0; dy = 1; d = 1; }
+      q.x = h.x + dx / d * (HANDLE_GAP + 0.05); q.y = h.y + dy / d * (HANDLE_GAP + 0.05);
+      moved = true;
+    });
+    for (let i = 0; i < pos.length; i++) for (let j = i + 1; j < pos.length; j++) {
+      let dx = pos[j].x - pos[i].x, dy = pos[j].y - pos[i].y, d = Math.hypot(dx, dy);
+      if (d >= BADGE_GAP) continue;
+      if (d < 0.01) { dx = Math.cos(j * 2.4); dy = Math.sin(j * 2.4); d = 1; }   // same spot: a fixed direction per badge
+      const push = (BADGE_GAP - d) / 2 + 0.05;
+      pos[i].x -= dx / d * push; pos[i].y -= dy / d * push;
+      pos[j].x += dx / d * push; pos[j].y += dy / d * push;
+      moved = true;
+    }
+    if (!moved) break;
+  }
+  b.forEach((e, k) => {
+    const dx = pos[k].x - at[k].x, dy = pos[k].y - at[k].y;
+    if (Math.abs(dx - e.dx) < 0.5 && Math.abs(dy - e.dy) < 0.5) return;
+    e.dx = dx; e.dy = dy;
+    e.m.setIcon(badgeIcon(e.p, dx, dy));
+    e.m.getTooltip().options.offset = [dx, dy - 9];
+  });
+}
+let badgeFrame = 0;
+function layoutBadgesSoon() { if (!badgeFrame) badgeFrame = requestAnimationFrame(() => { badgeFrame = 0; layoutBadges(); }); }
 function drawPins() {
   const pins = state.layers.pins;
   pins.clearLayers();
+  state.badges = [];
   if (!map.hasLayer(state.layers.sites)) return;
   const top = state.filtered.slice(0, state.focus || RANK_LABELS);   // "All": only the numbered first ten, no dots
   for (let i = top.length - 1; i >= 0; i--) {          // last added is drawn on top: rank 1 above the rest
     const p = top[i];
     const m = i < RANK_LABELS
-      ? L.marker([p.lat, p.lon], { pane: 'badges', keyboard: false, icon: L.divIcon({ className: 'mk', iconSize: [24, 24], iconAnchor: [12, 12],
-          html: `<div class="mrank${p.site_id === state.selected ? ' sel' : ''}" style="background:${CONF_HEX[p.confidence]}">${p.priority_rank}</div>` }) })
+      ? L.marker([p.lat, p.lon], { pane: 'badges', keyboard: false, icon: badgeIcon(p), zIndexOffset: (RANK_LABELS - i) * 1e5 })   // Leaflet stacks markers by y: rank wins instead
       : L.circleMarker([p.lat, p.lon], { renderer: canvas, radius: 3.5, color: '#000', weight: 1, fillColor: CONF_HEX[p.confidence], fillOpacity: 1 });
     m.on('click', () => select(p.site_id, true));
     m.bindTooltip(`${p.site_id} · #${p.priority_rank} · ${TYPES[p.change_type]}`, { className: 'tip', direction: 'top', offset: [0, -9] });
     pins.addLayer(m);
+    if (i < RANK_LABELS) state.badges.push({ m, p, dx: 0, dy: 0 });
   }
+  layoutBadges();
   showPins();
 }
 function showPins() {
@@ -676,7 +735,9 @@ $('vlmOnly').addEventListener('click', () => {
   // a handful of sites spread over the area: bring them into view
   if (state.vlmOnly && state.filtered.length) map.flyToBounds(L.latLngBounds(state.filtered.map((p) => [p.lat, p.lon])).pad(0.25), { maxZoom: 14, duration: 0.8 });
 });
-map.on('zoomend', () => state.layers.pins && showPins());
+map.on('zoomend', () => { if (!state.layers.pins) return; layoutBadges(); showPins(); layoutBadgesSoon(); });   // again after the sharp-image switch, which can hide the swipe
+map.on('move resize', layoutBadgesSoon);
+$('swipe').addEventListener('input', layoutBadgesSoon);
 function renderList() {
   const rows = state.filtered.slice(0, state.shown);
   const area = state.filtered.reduce((s, p) => s + p.area_m2, 0);
