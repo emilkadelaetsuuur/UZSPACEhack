@@ -11,8 +11,8 @@ Reads the data pack and the files written by detect_changes.py, zones.py and lad
                              (unsmoothed 10 m pixels) to sites.geojson. Physical surface only: not soil type, bearing
                              capacity or permission to build.
   meta.json                  image bounds, run summary, parameters, sample-check rows, dev-point rows
-  sites.geojson              site polygons (EPSG:4326) with queue fields; outlines smoothed for display (outline.py),
-                             the exact 10 m pixel polygons stay in outputs/candidate_sites.gpkg. Where run_vlm.py left an
+  sites.geojson              site polygons (EPSG:4326) with queue fields; outlines smoothed for display (outline.py) and
+                             holes under the MMU filled; the exact 10 m pixel polygons stay in outputs/candidate_sites.gpkg. Where run_vlm.py left an
                              answer (outputs/vlm_sites.json), the site gets an AI note (local VLM, not evidence) and
                              meta.json its counts and benchmark; the note never changes confidence, rank or status
   zone_cells.geojson         start cells of the zones (outputs/zone_cells.csv) as points
@@ -50,6 +50,7 @@ OUT = dc.OUT
 WEB = ROOT / "data" / "newtashkent"
 TOP_CHIPS = 40            # cut-outs for the first sites of the queue
 CHIP_PX = 240             # cut-out size on screen
+HOLE_M2 = dc.MMU_PX * 10 * 10   # display only: holes under the minimum mapping unit (1,000 m2) are filled in drawn outlines
 THIN_M = 1.0              # display only: drops the extra points of the smoothed outlines (file size)
 # Display only. A fixed stretch (reflectance / 0.3) clipped 5-7% of red over bright August soil and cast the image
 # yellow. Per-band limits taken from both dates together remove the cast and keep the two dates comparable.
@@ -192,7 +193,7 @@ def rounded(node):
 
 def write_geojson(frame, path, keep):
     frame = frame.copy()
-    frame["geometry"] = [outline.smooth(g).simplify(THIN_M, preserve_topology=True) for g in frame.geometry]
+    frame["geometry"] = [outline.smooth(g, HOLE_M2).simplify(THIN_M, preserve_topology=True) for g in frame.geometry]
     frame = frame.to_crs("EPSG:4326")
     feats = []
     for _, row in frame.iterrows():
@@ -334,14 +335,15 @@ def run():
     # cut-outs: native 10 m grid, no reprojection
     transform = profile["transform"]
     chips = {}
+    shown = sites.geometry.map(lambda g: outline.fill_holes(g, HOLE_M2))   # drawn outlines, as on the map
     for _, s in sites.head(TOP_CHIPS).iterrows():
         minx, miny, maxx, maxy = s.geometry.bounds
         half = max(maxx - minx, maxy - miny) * 0.65 + 60
         cx, cy = (minx + maxx) / 2, (miny + maxy) / 2
-        near = sites.geometry[sites.geometry.intersects(s.geometry.buffer(half))]
-        chips[s.site_id] = chip(rgbs, transform, (cx, cy), min(half, 2500), list(near), s.site_id, target=s.geometry)
+        near = shown[shown.intersects(s.geometry.buffer(half))]
+        chips[s.site_id] = chip(rgbs, transform, (cx, cy), min(half, 2500), list(near), s.site_id, target=shown[s.name])
     for _, p in points.iterrows():
-        near = sites.geometry[sites.geometry.distance(p.geometry) < 400]
+        near = shown[shown.distance(p.geometry) < 400]
         chips[p.point_id] = chip(rgbs, transform, (p.geometry.x, p.geometry.y), 300, list(near), p.point_id, ring_m=10)
 
     run_summary = json.loads((OUT / "run_summary.json").read_text(encoding="utf-8"))

@@ -268,7 +268,7 @@
     </div>
   </div>
   <div class="legends"><div class="legend" id="gridLegend" hidden></div><div class="legend" id="groundLegend" hidden></div></div>
-  <div class="vhrnote" id="vhrNote" hidden>Closer than Sentinel-2's 10 m pixels allow: the sharp layer is Esri World Imagery, <b>current</b>, capture date varies. It is not a before/after. Zoom out to compare 2023 and 2025.</div>
+  <div class="vhrnote" id="vhrNote" hidden>Closer than Sentinel-2's 10 m pixels allow: the sharp layer is Esri World Imagery, <b>current</b>, capture date varies. It is not a before/after. Zoom out to compare 2023 and 2025. Outlines are 10 m Sentinel-2 pixels: a gap inside one is ground the rule did not flag, for example a new building's shadow.</div>
   <div class="status">Physical change only. A detected change does not establish permit status, use or ownership. Status of every site: <b>requires_review</b></div>
 </div>
 
@@ -594,10 +594,12 @@ $('swipe').addEventListener('input', clipLater);
 document.querySelectorAll('[data-mode]').forEach((b) => b.addEventListener('click', () => setMode(b.dataset.mode)));
 
 function siteStyle(p) {
-  if (p.site_id === state.selected) return { renderer: canvas, color: '#57e77d', weight: 3, opacity: 1, fillColor: CONF_HEX[p.confidence], fillOpacity: 0.08 };
+  // over sub-metre imagery a stronger fill shows what is inside a site, so a gap reads as a cut-out, not as a find
+  const sharp = state.layers.hires && map.hasLayer(state.layers.hires);
+  if (p.site_id === state.selected) return { renderer: canvas, color: '#57e77d', weight: 3, opacity: 1, fillColor: sharp ? '#57e77d' : CONF_HEX[p.confidence], fillOpacity: sharp ? 0.2 : 0.08 };
   const dash = p.scale === 'zone' ? '6 4' : null;     // zones of 100 ha+ are outlined dashed
   if (state.focusIds && !state.focusIds.has(p.site_id)) return { renderer: canvas, color: '#8d99a6', weight: 0.7, opacity: 0.45, fillOpacity: 0, dashArray: dash };
-  return { renderer: canvas, color: CONF_HEX[p.confidence], weight: 1.4, opacity: 0.95, fillColor: CONF_HEX[p.confidence], fillOpacity: 0.14, dashArray: dash };
+  return { renderer: canvas, color: CONF_HEX[p.confidence], weight: 1.4, opacity: 0.95, fillColor: CONF_HEX[p.confidence], fillOpacity: sharp ? 0.28 : 0.14, dashArray: dash };
 }
 function visibleSites() {
   return state.sites.filter((p) => (!state.types.size || state.types.has(p.change_type)) && (!state.confs.size || state.confs.has(p.confidence))
@@ -918,6 +920,7 @@ function toggleLayer(name, on) {
   const layer = state.layers[name];
   on ? layer.addTo(map) : map.removeLayer(layer);
   if (name === 'sites') { syncHalo(); drawPins(); }
+  if (name === 'hires' && state.layers.sites) state.layers.sites.setStyle((f) => siteStyle(f.properties));
   if (name === 'grid') $('gridLegend').hidden = !on;
   document.querySelector(`[data-layer="${name}"]`).setAttribute('aria-pressed', String(on));
   document.querySelector(`[data-layer="${name}"] .st`).textContent = on ? 'ON' : 'OFF';
@@ -985,7 +988,7 @@ function renderMethod() {
     <h3>Method and parameters<button class="x" type="button" aria-label="Close">×</button></h3>
     <h4>Data</h4>
     <p>Copernicus Sentinel-2B L2A, <b>${state.meta.period_1}</b> and <b>${state.meta.period_2}</b> (orbit R034, tile 42TWL, cloud-free), six bands on the 10 m grid, reflectance = DN / 10,000, NoData 65535. Scenes: <code>${state.meta.scenes.join('</code>, <code>')}</code>. Pixels are used only where both dates are valid and the Scene Classification Layer is vegetation, not-vegetated, dark area or unclassified (cloud, shadow, water and snow are dropped).</p>
-    <p><b>Display only.</b> The map shows B04/B03/B02 with one per-band stretch for both dates (${state.meta.display.stretch_percentiles.join('–')} percentile, gamma ${state.meta.display.gamma}). When zoomed in it switches to images resampled to 5 m display pixels (Lanczos) with light sharpening; cut-outs are enlarged the same way. This makes 10 m pixels easier to read but adds no detail. Past zoom ${S2_MAX_ZOOM} the map shows the current Esri World Imagery instead, with a note. Site outlines on the map and on the sub-metre cut-outs are smoothed for display (the 10 m pixel staircase removed); a zone start cell is drawn as its 250 m square. Detection, areas and every file in <code>outputs/</code> use the exact 10 m pixel polygons.</p>
+    <p><b>Display only.</b> The map shows B04/B03/B02 with one per-band stretch for both dates (${state.meta.display.stretch_percentiles.join('–')} percentile, gamma ${state.meta.display.gamma}). When zoomed in it switches to images resampled to 5 m display pixels (Lanczos) with light sharpening; cut-outs are enlarged the same way. This makes 10 m pixels easier to read but adds no detail. Past zoom ${S2_MAX_ZOOM} the map shows the current Esri World Imagery instead, with a note. Site outlines on the map and on the sub-metre cut-outs are smoothed for display (the 10 m pixel staircase removed); a zone start cell is drawn as its 250 m square. Holes smaller than the 1,000&nbsp;m² minimum mapping unit are filled in drawn outlines: they are a few pixels the change rule did not flag, for example the shadow of a new building, which is darker in 2025. Detection, areas and every file in <code>outputs/</code> use the exact 10 m pixel polygons.</p>
     <p><b>Ground cover</b> (Image → Ground cover) lays the surface classes the rule already uses, with the same thresholds, over the photo of each date: built-like (SWIR1/Red &lt; ${P.BUILT_RATIO}, NDVI &lt; ${P.BUILT_NDVI}, NDTI &lt; ${P.BUILT_NDTI}), harvested field or stubble (crop residue: NDTI &gt; ${P.RESIDUE_NDTI}, NDVI &lt; ${P.RESIDUE_NDVI}), bare ground (NDVI &lt; ${P.BARE_NDVI}), dense vegetation (NDVI &gt; ${P.CROP_NDVI}), sparse vegetation (the rest), and water from the scene classification. Nothing was tuned for it. On the map, patches smaller than the MMU (1,000 m²) are merged into their surroundings and corners are rounded on the 5 m display grid; the legend shares and the site card's <i>Ground cover inside the site</i> use every 10 m pixel, and the readout under the cursor reads the map as drawn. It shows why fields are filtered (crop → stubble or bare ground) and what covered a site before and after. It is the surface only: not soil type, bearing capacity or permission to build.</p>
     <h4>Detection rule</h4>
     <p>A pixel changed when the change-vector magnitude over the six bands exceeds <b>${P.T_MAG}</b> and mean visible reflectance rose by more than <b>${P.T_VIS}</b>: new roofs, concrete and graded soil are brighter than what they replaced. Pixels are grouped <b>8-connected</b> without buffer merging; groups under <b>${P.MMU_PX} pixels = 1,000 m²</b> are dropped. Areas are computed in <b>EPSG:32642</b>; lat/lon is the polygon's representative point.</p>

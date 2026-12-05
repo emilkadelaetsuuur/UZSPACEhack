@@ -3,6 +3,9 @@
 Display only. The analysis, the areas and the files in outputs/ keep the exact pixel polygons.
 Steps, in metres: Douglas-Peucker with SIMPLIFY_M turns the 10 m stairs into straight runs, then CHAIKIN_ITER rounds of
 Chaikin corner cutting round the corners. A part that would lose more than half its area keeps its exact outline.
+Optionally, holes smaller than a given area (the map passes the 1,000 m2 minimum mapping unit) are filled first: they are
+a few 10 m pixels that missed the change rule, for example the shadow of a new building, and on sub-metre imagery
+their outlines look like detections.
 """
 import numpy as np
 import shapely
@@ -35,8 +38,17 @@ def smooth_polygon(poly):
     return smooth
 
 
-def smooth(geom):
-    """Smoothed copy of a polygon or multipolygon given in metres."""
+def fill_holes(geom, min_area):
+    """Copy of a polygon or multipolygon (metres) without the holes smaller than min_area m2."""
+    parts = [Polygon(p.exterior, [r for r in p.interiors if Polygon(r).area >= min_area])
+             for p in shapely.get_parts(geom) if p.geom_type == "Polygon"]
+    return shapely.union_all(parts) if parts else geom
+
+
+def smooth(geom, min_hole_m2=0.0):
+    """Smoothed copy of a polygon or multipolygon given in metres; holes under min_hole_m2 filled first."""
+    if min_hole_m2:
+        geom = fill_holes(geom, min_hole_m2)
     parts = [smooth_polygon(p) for p in shapely.get_parts(geom) if p.geom_type == "Polygon"]
     polys = [q for part in parts for q in shapely.get_parts(part) if q.geom_type == "Polygon"]
     if not polys:
