@@ -63,6 +63,15 @@ Also: [What existed before the start](#what-existed-before-the-start) · [Reposi
   - the sample check on 26 points;
   - export of the same files.
 
+**What is different.** GOD EYE is a review layer on top of change detection and of state monitoring, not a replacement for either:
+
+- **A work list, not a mask.** Every site has a rank and a printed reason. Nothing is dropped silently: patches the field filter moves out stay on the map, with the reason.
+- **Evidence in steps.** Sentinel-2 at 10 m covers all 527 km²; dated sub-metre archive pairs are added where the queue starts. A roof model counts new roofed structures and brackets when they appeared. The ladder can move a site up or down, but never removes it and never touches the sample check.
+- **It says what it did not check.** Coarse archive imagery and missing pairs have their own statuses (`not_checked_coarse`, `not_checked`) instead of passing silently. The AI note is labelled "not evidence", its benchmark against the rule is published (section 6.2), and it never moves a site.
+- **Large zones can be visited.** A 1,483 ha zone stays one site, as the brief asks, but gets ranked 250 m start cells.
+- **Auditable.** A deterministic rule, a frozen script with a saved hash, detection thresholds from the 8 development points and a single pass on the 26 validation points. On 2026-12-05 the steps of section 6 were rerun on a clean clone with the official pack: the CSV and JSON files in `outputs/` came out with the same content, and the GeoPackages with the same polygons and attributes.
+- **Safe by construction.** One status, `requires_review`; physical terms only; no names, addresses, cadastral numbers or owners.
+
 **Results of the submitted run** (numbers from [`outputs/run_summary.json`](outputs/run_summary.json), [`outputs/summary_metrics.csv`](outputs/summary_metrics.csv) and [`outputs/ladder_summary.json`](outputs/ladder_summary.json)):
 
 | | |
