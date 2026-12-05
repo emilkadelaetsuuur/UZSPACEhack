@@ -344,6 +344,36 @@ python -m venv .venv-hires                                                      
    ```
 
    The page loads Leaflet and the fonts from public CDNs, and the optional reference layer from Esri. The sub-metre cut-outs are not committed: locally the card shows the statuses and dates without the images, unless `hires.py` was run.
+8. **Market view and data API** (extensions, section 6.1; after step 4, about 15 seconds each):
+
+   ```bash
+   python newtashkent/market.py           # outputs/market_grid.csv, market_grid.geojson, market_sites.csv, market_summary.json
+   python newtashkent/build_web_data.py   # copies the grid to the map and the summary to meta.json
+   python newtashkent/build_api.py        # api/v1/ (generated, not committed)
+   ```
+
+### 6.1 Extensions: market view and data API
+
+These two are built on top of the core task for developers, investors, GIS companies and insurers. They are not part of the brief's deliverables, they never change the queue, the sites or the sample check, and every site keeps `status = requires_review`.
+
+**Market view** ([`newtashkent/market.py`](newtashkent/market.py), map: *Growth grid* layer and *Market view* panel):
+- **Grid.** 0.01° cells (about 1.11 × 0.84 km, 93 ha). The cell id is `floor(lat × 100)_floor(lon × 100)`, so any client can compute it without a projection library. Areas are counted on the 10 m pixels in EPSG:32642, inside the AOI, where both dates are valid.
+- **Growth figure.** `new_built_ha` = pixels that are built-like surface in 2025 and not in 2023, **inside candidate sites** (change rule, MMU and farm filter), so built-like noise outside the sites is left out. Built-like surface is the rule's own class (roofs, concrete, asphalt; [`ground.py`](newtashkent/ground.py)).
+- **Leading indicator.** `earthworks_ha` = area of sites typed `earthworks`: ground being prepared.
+- **Result.** 680 ha of new built-like surface in candidate sites between 2023-08-17 and 2025-08-16 (340 ha per year); built-like surface in the AOI 3,029 → 3,724 ha; 4,968 ha of earthworks sites. Growth is concentrated: the first 10 of 657 cells hold 19% of it; the first cell, `4129_6942`, gained 21.3 ha (built-like share 21% → 42%). Among the zones, CHG-0005 (1,483 ha) gained 102.2 ha.
+- **Limits.** Two dates, so each rate is an average over the period. Built-like surface is a spectral class: not buildings, floor area or flats. Where the sub-metre archive disagrees (CHG-0001: open ground and excavation, no roofs), the spectral figure stays as computed. Nothing here is a statement about permits, ownership or value.
+
+**Data API v1** ([`newtashkent/build_api.py`](newtashkent/build_api.py), map: *Data API* panel). Static JSON and GeoJSON files, no server code and no keys, so the site stays static:
+
+| Path under `api/v1/` | Content |
+|---|---|
+| `index.json`, `openapi.json` | catalogue (endpoints, fields, rules, licences) and an OpenAPI 3.0 description |
+| `sites.geojson` | all sites, exact 10 m pixel polygons in EPSG:4326, core fields |
+| `sites/{site_id}.json` | one site: polygon, every queue field, growth inside the site |
+| `cells/{cell_id}.json` | one cell: growth figures and the sites touching it, with bounding boxes (point lookup without a database) |
+| `market/summary.json`, `market/grid.geojson`, `ground/summary.json` | market view and ground-cover shares |
+
+[`newtashkent/api_client.py`](newtashkent/api_client.py) (standard library only) answers the insurer's question "which candidate sites lie within R metres of this point?": `python newtashkent/api_client.py 41.3244 69.4289 500`. On that example it returns 19 sites within 500 m, nearest first; the point lies inside CHG-0006. The `hires_*` fields derive from Esri World Imagery Wayback, whose terms apply to their use.
 
 ## 7. Use of AI
 
@@ -381,13 +411,15 @@ The hackathon platform opened on 2026-12-05 at 12:00 (UTC+5). Everything in the 
 | Core task: `newtashkent/detect_changes.py` and the files it writes in `outputs/` | data pack downloaded 14:00, validation run 14:12 |
 | Web map for the core task: `newtashkent/build_web_data.py`, `web/index.html`, `data/newtashkent/` | |
 | Evidence ladder: `zones.py`, `hires.py`, `ladder.py`, `filter_trial.py` and their files in `outputs/` and `data/newtashkent_hires/` | 2026-12-05 evening |
+| Ground cover, market view and data API: `ground.py`, `market.py`, `build_api.py`, `api_client.py`, `outputs/market_*` | 2026-12-05 evening |
 | This README, `.gitignore`, `newtashkent/requirements*.txt` | |
 
 ## Repository layout
 
 ```
-newtashkent/             core task and evidence ladder: scripts and requirements
-outputs/                 required files, run summaries and ladder files (written by the scripts)
+newtashkent/             core task, evidence ladder, market view and data API: scripts and requirements
+outputs/                 required files, run summaries, ladder and market files (written by the scripts)
+api/v1/                  static data API, generated by build_api.py (not committed)
 web/index.html           review queue map
 data/newtashkent/        web-map data generated from the pack and outputs/
 data/newtashkent_hires/  sub-metre results: results.json, per-place records (units/), the checked places; cut-outs are not committed

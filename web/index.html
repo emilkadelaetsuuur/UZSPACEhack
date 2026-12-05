@@ -56,14 +56,21 @@
   .tag.a { right: calc(100% + 9px); } .tag.b { left: 9px; }
   .solo .tag { left: 14px; right: auto; }
   .vhrnote { position: absolute; top: 52px; left: 50%; transform: translateX(-50%); max-width: calc(100% - 24px); background: rgba(0, 0, 0, .86); border: 1px solid var(--hair-2); border-radius: 6px; padding: 4px 12px; font: 500 10px/1.5 var(--mono); letter-spacing: .03em; color: var(--ink); text-align: center; }
-  .legend { position: absolute; left: 12px; bottom: 72px; background: rgba(0, 0, 0, .88); border: 1px solid var(--hair-2); border-radius: 6px; padding: 8px 10px 7px; font: 500 10px/1.45 var(--mono); color: var(--ink); max-width: 290px; }
+  .legends { position: absolute; left: 12px; bottom: 72px; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+  .legend { background: rgba(0, 0, 0, .88); border: 1px solid var(--hair-2); border-radius: 6px; padding: 8px 10px 7px; font: 500 10px/1.45 var(--mono); color: var(--ink); max-width: 290px; }
   .legend h4 { margin: 0 0 4px; font: 500 8.5px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); }
   .legend table { border-collapse: collapse; } .legend td { padding: 1px 0 1px 10px; white-space: nowrap; } .legend td:first-child { padding-left: 0; }
   .legend .k { display: inline-block; width: 10px; height: 10px; border-radius: 2px; vertical-align: -1px; margin-right: 7px; }
   .legend .n { text-align: right; color: var(--ink-2); } .legend .up { color: var(--ink); }
   .legend p { margin: 6px 0 0; color: var(--ink-2); font-size: 9px; white-space: normal; }
   #map.ground .leaflet-image-layer { image-rendering: pixelated; }
-  .over.vhr .legend { display: none; }
+  .over.vhr .legends { display: none; }
+  .legend .bins { display: flex; gap: 2px; margin: 2px 0 1px; } .legend .bins span { flex: 1; min-width: 34px; text-align: center; }
+  .legend .bins i { display: block; height: 8px; border-radius: 2px; margin-bottom: 2px; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin: 12px 0 4px; }
+  .kpis div { border: 1px solid var(--hair-2); border-radius: 8px; padding: 8px 10px; } .kpis b { display: block; font: 600 18px var(--sans); color: #fff; }
+  .kpis span { font: 9.5px var(--mono); color: var(--ink-3); letter-spacing: .04em; }
+  pre.code { background: var(--box-2); border-radius: 6px; padding: 8px 10px; font: 11px/1.5 var(--mono); color: var(--ink); overflow-x: auto; white-space: pre; }
   .over.vhr .divider, .over.vhr .swipe { display: none; }
   .over.vhr .seg.s2 { opacity: .35; pointer-events: none; }
   .swipe { position: absolute; top: 50%; left: 0; width: 100%; height: 0; margin: 0; appearance: none; -webkit-appearance: none; background: transparent; pointer-events: none; }
@@ -235,7 +242,7 @@
       <span class="lbl">Image</span><button type="button" data-img="photo" aria-pressed="true">Photo</button><button type="button" data-img="ground" aria-pressed="false">Ground cover</button>
     </div>
   </div>
-  <div class="legend" id="groundLegend" hidden></div>
+  <div class="legends"><div class="legend" id="gridLegend" hidden></div><div class="legend" id="groundLegend" hidden></div></div>
   <div class="vhrnote" id="vhrNote" hidden>Closer than Sentinel-2's 10 m pixels allow: the sharp layer is Esri World Imagery, <b>current</b>, capture date varies. It is not a before/after. Zoom out to compare 2023 and 2025.</div>
   <div class="status">Physical change only. A detected change does not establish permit status, use or ownership. Status of every site: <b>requires_review</b></div>
 </div>
@@ -255,6 +262,7 @@
       <button class="lay" type="button" data-layer="cells" aria-pressed="true"><span class="sw" style="color:#fff;border-radius:2px"></span><span><span class="t">Zone start cells</span><span class="s">zones of 100 ha+ · best 5 cells of 250 m</span></span><span class="st"></span></button>
       <button class="lay" type="button" data-layer="rejected" aria-pressed="false"><span class="sw" style="color:var(--rej);border-style:dashed"></span><span><span class="t">Rejected candidates</span><span class="s">farm / soil filter, with reason</span></span><span class="st"></span></button>
       <button class="lay" type="button" data-layer="points" aria-pressed="true"><span class="sw" style="color:var(--ring);border-radius:50%"></span><span><span class="t">Reference points</span><span class="s">26 validation · 8 development · ring colour = result</span></span><span class="st"></span></button>
+      <button class="lay" type="button" data-layer="grid" aria-pressed="false" id="gridBtn" hidden><span class="sw" style="color:#338ced;background:rgba(51,140,237,.35)"></span><span><span class="t">Growth grid</span><span class="s">new built-like surface per 0.01° cell · market view</span></span><span class="st"></span></button>
       <button class="lay" type="button" data-layer="hires" aria-pressed="false"><span class="sw" style="color:var(--ink-2)"></span><span><span class="t">Sub-metre reference</span><span class="s">Esri World Imagery, current · date varies · context</span></span><span class="st"></span></button>
     </div>
     <div class="sec"><span class="micro">Change type</span><div class="chips" id="ftype"></div></div>
@@ -265,6 +273,11 @@
       <button class="btn" type="button" data-pop="method">Method <span>rule · MMU · priority</span></button>
       <button class="btn" type="button" data-pop="exports">Export outputs/ <span>CSV · GPKG</span></button>
       <button class="btn" type="button" data-pop="submetre" id="subBtn" hidden>Evidence ladder <span id="subSum">sub-metre</span></button>
+    </div>
+    <div class="sec">
+      <span class="micro">For developers, GIS and insurers</span>
+      <button class="btn" type="button" data-pop="market" id="marketBtn" hidden>Market view <span id="marketSum">growth 2023 → 2025</span></button>
+      <button class="btn" type="button" data-pop="api" id="apiBtn" hidden>Data API <span>static JSON · GeoJSON · v1</span></button>
     </div>
     <div class="foot" id="foot">Contains modified Copernicus Sentinel data [2023, 2025]. Sentinel-2B L2A, 2023-08-17 and 2025-08-16, orbit R034, tile 42TWL. Roads: © OpenStreetMap contributors, ODbL (context only). Sub-metre pairs: Esri World Imagery Wayback (Maxar, Vantor, Earthstar Geographics). <span id="repo"></span></div>
   </div>
@@ -286,6 +299,8 @@
 <section class="pop" id="pop-check" hidden></section>
 <section class="pop" id="pop-method" hidden></section>
 <section class="pop" id="pop-exports" hidden></section>
+<section class="pop" id="pop-market" hidden></section>
+<section class="pop" id="pop-api" hidden></section>
 <section class="pop" id="pop-submetre" hidden></section>
 <section class="pop" id="pop-subimg" hidden></section>
 
@@ -397,6 +412,69 @@ function renderGround() {
     <p>Per 10 m pixel, with the surface classes and thresholds of the detection rule; water from the Sentinel-2 scene classification. Physical surface only: it does not show soil type, bearing capacity or whether building is allowed.</p>`;
 }
 document.querySelectorAll('[data-img]').forEach((b) => b.addEventListener('click', () => setGround(b.dataset.img === 'ground')));
+
+// ---- market view (newtashkent/market.py) and the static data API (newtashkent/build_api.py): extensions ----------
+const API = '../api/v1/';
+// one-hue sequential ramp (blue) over the dark imagery: little growth dark and faint (recedes), most growth light and
+// opaque; a cell with no growth has no fill. Half the growing cells gain under 0.5 ha, hence the first bin.
+const GRID_BINS = [[0.5, '#0f4a96', '< 0.5', 0.2], [2, '#2370cd', '0.5–2', 0.42], [5, '#338ced', '2–5', 0.6], [10, '#6aabf1', '5–10', 0.74], [Infinity, '#b6d5f8', '≥ 10', 0.85]];
+const gridBin = (ha) => GRID_BINS.find(([max]) => ha < max);
+function gridStyle(p) {
+  if (!(p.new_built_ha > 0)) return { color: '#5b6773', weight: 0.5, opacity: 0.35, fillOpacity: 0, interactive: false };
+  const [, c, , a] = gridBin(p.new_built_ha);
+  return { color: '#04070a', weight: 1, opacity: 0.7, fillColor: c, fillOpacity: a };
+}
+function gridTip(p) {
+  return `Cell ${p.cell_id} · growth #${p.growth_rank} · new built-like ${fmt(p.new_built_ha, 2)} ha (${fmt(p.new_built_ha_per_year, 2)} ha/yr) · earthworks ${fmt(p.earthworks_ha, 1)} ha · ${p.sites} sites · built-like ${pct(p.built_share_2023)} → ${pct(p.built_share_2025)}`;
+}
+function renderMarket() {
+  const m = state.meta.market, y1 = m.period_1, y2 = m.period_2;
+  $('marketSum').textContent = `+${fmt(m.new_built_ha)} ha built-like · ${fmt(m.new_built_ha_per_year)} ha/yr`;
+  $('gridLegend').innerHTML = `<h4>Growth grid · new built-like ha per cell</h4>
+    <div class="bins">${GRID_BINS.map(([, c, l]) => `<span><i style="background:${c}"></i>${l}</span>`).join('')}</div>
+    <p>0.01° cells (about 93 ha). Built-like surface new in ${y2.slice(0, 4)} inside candidate sites. Not buildings, flats or value. Outlined cells: no growth.</p>`;
+  const cellRow = (c) => `<tr class="gogrid" data-ll="${c.lat},${c.lon}"><td>#${c.growth_rank}</td><td><code>${c.cell_id}</code></td><td>${c.lat.toFixed(3)}, ${c.lon.toFixed(3)}</td>
+    <td class="n">${fmt(c.new_built_ha, 2)}</td><td class="n">${fmt(c.new_built_ha_per_year, 2)}</td><td class="n">${fmt(c.earthworks_ha, 1)}</td>
+    <td class="n">${pct(c.built_share_2023)} → ${pct(c.built_share_2025)}</td><td class="n">${c.sites}</td></tr>`;
+  const zoneRow = (z) => `<tr class="gosite" data-site="${z.site_id}" style="cursor:pointer"><td>${z.site_id}</td><td class="n">#${z.priority_rank}</td><td class="n">${fmt(z.area_ha, 0)}</td>
+    <td>${esc(TYPES[z.change_type] || z.change_type)}</td><td class="n">${fmt(z.new_built_ha, 1)}</td><td class="n">${fmt(z.new_built_ha_per_year, 1)}</td>
+    <td class="n">${pct(z.built_share_2023)} → ${pct(z.built_share_2025)}</td></tr>`;
+  $('pop-market').innerHTML = `<h3>Market view · where New Tashkent grows<button class="x" type="button" aria-label="Close">×</button></h3>
+    <p>For developers and investors: where built-like surface (roofs, concrete, asphalt) appeared between <b>${y1}</b> and <b>${y2}</b>, and how fast. Physical change from Sentinel-2 at 10 m: it does not count buildings or flats and says nothing about permits, ownership or value.</p>
+    <div class="kpis">
+      <div><b>+${fmt(m.new_built_ha)} ha</b><span>new built-like surface in candidate sites</span></div>
+      <div><b>${fmt(m.new_built_ha_per_year)} ha/yr</b><span>average over ${m.years.toFixed(2)} years</span></div>
+      <div><b>${(100 * m.built_2023_ha / m.aoi_valid_ha).toFixed(1)}% → ${(100 * m.built_2025_ha / m.aoi_valid_ha).toFixed(1)}%</b><span>built-like share of the AOI (${fmt(m.built_2023_ha)} → ${fmt(m.built_2025_ha)} ha)</span></div>
+      <div><b>${fmt(m.earthworks_ha)} ha</b><span>ground being prepared (earthworks sites)</span></div>
+      <div><b>${pct(m.top_cells_share_of_new_built)}</b><span>of the growth is in the first ${m.top_cells.length} of ${m.grid.cells} cells</span></div>
+    </div>
+    <h4>Where it grows · first ${m.top_cells.length} cells (click to show on the map)</h4>
+    <table class="t"><tr><th>Rank</th><th>Cell</th><th>Centre</th><th class="n">New built-like, ha</th><th class="n">ha / yr</th><th class="n">Earthworks, ha</th><th class="n">Built-like share</th><th class="n">Sites</th></tr>${m.top_cells.map(cellRow).join('')}</table>
+    <h4>Large construction areas · zones of 100 ha or more (click to open)</h4>
+    <table class="t"><tr><th>Zone</th><th class="n">Queue</th><th class="n">ha</th><th>Type</th><th class="n">New built-like, ha</th><th class="n">ha / yr</th><th class="n">Built-like share</th></tr>${m.zones.map(zoneRow).join('')}</table>
+    <h4>How to read it</h4>
+    <ul>${m.notes.map((n) => `<li>${esc(n)}</li>`).join('')}<li>Earthworks are a leading indicator: ground prepared now is where built surface can appear next. It can also be a quarry or a cleared field.</li></ul>
+    <h4>Data</h4>
+    <p><a href="${OUTPUTS}market_grid.csv" download>market_grid.csv</a> (every cell) · <a href="${OUTPUTS}market_sites.csv" download>market_sites.csv</a> (growth inside each site) · <a href="${OUTPUTS}market_summary.json" download>market_summary.json</a> · the same through the Data API. Script: <code>newtashkent/market.py</code>.</p>`;
+}
+function renderApi() {
+  const a = state.api, base = new URL(API, location.href).href, ex = (e) => e.example || e.path;
+  const cell = a.endpoints.find((e) => e.path.startsWith('cells/')).example.replace('cells/', '').replace('.json', '');
+  $('pop-api').innerHTML = `<h3>Data API v1 · ${esc(a.name)}<button class="x" type="button" aria-label="Close">×</button></h3>
+    <p>For GIS companies and insurers. Plain JSON and GeoJSON files: no key, no server code, the same data as the map. Base URL: <code>${esc(base)}</code>. Works from curl, Python, QGIS and any HTTP client. ${fmt(a.counts.sites)} sites, ${a.counts.cells} cells, periods ${a.periods.join(' → ')}.</p>
+    <h4>Endpoints</h4>
+    <table class="t">${a.endpoints.map((e) => `<tr><td><a href="${API}${ex(e)}" target="_blank" rel="noopener"><code>${esc(e.path)}</code></a></td><td>${esc(e.what)}${e.size_mb ? ` · ${e.size_mb} MB` : ''}</td></tr>`).join('')}</table>
+    <h4>Point lookup: is there construction change near an address point?</h4>
+    <p>Cell id = <code>floor(lat × 100)_floor(lon × 100)</code>. Read the cells around the point, keep the sites whose box reaches the radius, then measure the distance to their polygons. A missing cell means the point is outside the monitored area.</p>
+    <pre class="code">curl -s ${esc(base)}cells/${cell}.json
+python newtashkent/api_client.py 41.3244 69.4289 500        # sites within 500 m, nearest first
+python newtashkent/api_client.py 41.3244 69.4289 500 --json # the same as JSON</pre>
+    <p>QGIS: Layer → Add Layer → Add Vector Layer → Protocol: HTTP(S) → <code>${esc(base)}sites.geojson</code>. The OpenAPI description is <a href="${API}openapi.json" target="_blank" rel="noopener">openapi.json</a>.</p>
+    <h4>Fields</h4>
+    <table class="t">${Object.entries(a.fields).map(([k, v]) => `<tr><td><code>${esc(k)}</code></td><td>${esc(v)}</td></tr>`).join('')}</table>
+    <h4>Rules</h4><ul>${a.rules.map((r) => `<li>${esc(r)}</li>`).join('')}</ul>
+    <h4>Licences</h4><ul>${a.licences.map((r) => `<li>${esc(r)}</li>`).join('')}</ul>`;
+}
 // Past S2_MAX_ZOOM a 10 m pixel covers more than about 6 screen pixels and the image is only blur: show the sharp
 // reference layer instead (switched off again on zooming out, unless the reviewer turned it on).
 const S2_MAX_ZOOM = 16;
@@ -656,6 +734,7 @@ function toggleLayer(name, on) {
   const layer = state.layers[name];
   on ? layer.addTo(map) : map.removeLayer(layer);
   if (name === 'sites') drawPins();
+  if (name === 'grid') $('gridLegend').hidden = !on;
   document.querySelector(`[data-layer="${name}"]`).setAttribute('aria-pressed', String(on));
   document.querySelector(`[data-layer="${name}"] .st`).textContent = on ? 'ON' : 'OFF';
 }
@@ -672,6 +751,7 @@ document.addEventListener('click', (e) => {
   if (e.target.closest('.pop .x')) e.target.closest('.pop').hidden = true;
   const img = e.target.closest('img[data-unit]'); if (img) { renderUnitImg(img.dataset.unit); openPop('subimg'); }
   const gc = e.target.closest('tr.gocell'); if (gc) { const [la, lo] = gc.dataset.ll.split(',').map(Number); map.flyTo([la, lo], 17, { duration: 0.6 }); if (matchMedia(STACKED).matches) window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  const gg = e.target.closest('tr.gogrid'); if (gg) { const [la, lo] = gg.dataset.ll.split(',').map(Number); document.querySelectorAll('.pop').forEach((p) => p.hidden = true); toggleLayer('grid', true); map.flyTo([la, lo], 14, { duration: 0.6 }); }
   const gs = e.target.closest('tr.gosite'); if (gs) { document.querySelectorAll('.pop').forEach((p) => p.hidden = true); select(gs.dataset.site, true); }
   const go = e.target.closest('tr.go'); if (go) { const f = state.points.find((x) => x.properties.point_id === go.dataset.id); document.querySelectorAll('.pop').forEach((p) => p.hidden = true); map.flyTo([f.geometry.coordinates[1], f.geometry.coordinates[0]], 16, { duration: 0.6 }); }
 });
@@ -760,6 +840,9 @@ function renderExports() {
     ['ladder_summary.json', 'What the evidence ladder changed: zones, statuses, ranks, confidence'],
     ['filter_trial.json', 'DEV-03 filter trial: criterion written first, result, decision'],
     ['site_scale.csv', 'scale (site or zone) and the 6-decimal change magnitude per site'],
+    ['market_grid.csv', 'Market view (extension): growth of built-like surface per 0.01° cell'],
+    ['market_sites.csv', 'Market view: new built-like surface and built-like share inside each site'],
+    ['market_summary.json', 'Market view: totals, first cells by growth, zones'],
   ];
   $('pop-exports').innerHTML = `<h3>Export outputs/<button class="x" type="button" aria-label="Close">×</button></h3>
     <p>These are the files the scripts write to <code>outputs/</code>, served unchanged. The first five are the files the brief requires.</p>
@@ -816,6 +899,17 @@ async function init() {
     pointToLayer: (f, ll) => L.circleMarker(ll, { renderer: canvas, radius: f.properties.set === 'validation' ? 7 : 6, color: CATS[f.properties.category][2], weight: f.properties.set === 'validation' ? 2.5 : 1.5, opacity: 1, fillColor: '#000', fillOpacity: 0.35, dashArray: f.properties.set === 'validation' ? null : '3 2' }),
     onEachFeature: (f, l) => l.bindTooltip(`${f.properties.point_id} · ${f.properties.set} · reference ${f.properties.suggested_label} · ${CATS[f.properties.category][0].replace(/s$/, '').toLowerCase()}`, { className: 'tip' }),
   });
+  if (meta.market) {                       // market view: growth grid above the sites while it is on
+    const grid = await get('market_grid.geojson').catch(() => null);
+    if (grid) {
+      map.createPane('grid').style.zIndex = 450;
+      state.layers.grid = L.geoJSON(grid, { renderer: L.svg({ pane: 'grid' }), pane: 'grid', style: (f) => gridStyle(f.properties),
+        onEachFeature: (f, l) => { if (f.properties.new_built_ha > 0) l.bindTooltip(gridTip(f.properties), { className: 'tip', sticky: true }); } });
+      $('gridBtn').hidden = false; $('marketBtn').hidden = false; renderMarket(); toggleLayer('grid', false);
+    }
+  }
+  const api = await fetch(API + 'index.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  if (api) { state.api = api; $('apiBtn').hidden = false; renderApi(); }
   setMode('swipe');
   toggleLayer('sites', true); toggleLayer('cells', true); toggleLayer('points', true); toggleLayer('rejected', false); toggleLayer('hires', false);
   map.on('zoomend', autoSharp); autoSharp();

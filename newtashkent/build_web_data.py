@@ -14,6 +14,7 @@ Reads the data pack and the files written by detect_changes.py, zones.py and lad
   zone_cells.geojson         start cells of the zones (outputs/zone_cells.csv) as points
   rejected.geojson           patches removed by the farm/soil filter, with the reason
   points.geojson             26 validation points and 8 development points with their categories
+  market_grid.geojson        growth per 0.01 degree cell (market.py, copied when present); its summary goes to meta.json
   chips/<id>_2023.jpg, chips/<id>_2025.jpg   before/after cut-outs for the top sites and every reference point
 
 Run after ladder.py:  python newtashkent/build_web_data.py [path/to/pack]
@@ -34,6 +35,7 @@ from rasterio.windows import Window
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import detect_changes as dc  # noqa: E402  (same constants and the same sample-check function)
 import outline  # noqa: E402
+from ground import GROUND, ground_classes  # noqa: E402  (ground cover: the rule's surface classes, shared with market.py)
 
 ROOT = dc.ROOT
 PACK = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else dc.PACK
@@ -48,14 +50,6 @@ STRETCH_PCT = (0.5, 99.8)
 GAMMA = 0.7
 UPSCALE = 2               # zoomed-in images get 5 m display pixels (Lanczos) instead of the browser's bilinear blur
 SHARPEN = ImageFilter.UnsharpMask(radius=1.2, percent=60, threshold=2)
-# Ground cover layer: (code, key, label, colour) in legend order; 0 = no data (cloud, shadow, NoData), drawn transparent.
-GROUND = [(1, "bare", "Bare soil", (156, 90, 46)),
-          (2, "residue", "Crop residue, stubble", (217, 194, 138)),
-          (3, "sparse", "Sparse vegetation", (138, 166, 90)),
-          (4, "green", "Green vegetation", (31, 107, 58)),
-          (5, "built", "Built-like surface", (142, 124, 195)),
-          (6, "water", "Water (SCL)", (43, 108, 176))]
-SCL_WATER = 6
 
 
 def stretch_limits(scenes, valid):
@@ -100,25 +94,6 @@ def web_image(rgb, profile, path, upscale=1):
     west, south, east, north = warp.transform_bounds("EPSG:3857", "EPSG:4326",
                                                      *rasterio.transform.array_bounds(dh, dw, dst_transform))
     return [[round(south, 6), round(west, 6)], [round(north, 6), round(east, 6)]]
-
-
-def ground_classes(date):
-    """Ground cover per pixel with the classes and constants of detect_changes.run() (period-2 rules applied to each
-    date). Order of precedence: water, built-like, crop residue, bare soil, green, sparse vegetation."""
-    refl, nodata, scl_ok, _ = dc.load_scene(date)
-    with rasterio.open(PACK / "02_sentinel2" / f"s2_{date.replace('-', '')}_scl.tif") as src:
-        water = src.read(1) == SCL_WATER
-    i = dc.indices(refl)
-    built = (i["swir_red"] < dc.BUILT_RATIO) & (i["ndvi"] < dc.BUILT_NDVI) & (i["ndti"] < dc.BUILT_NDTI)
-    residue = (i["ndti"] > dc.RESIDUE_NDTI) & (i["ndvi"] < dc.RESIDUE_NDVI)
-    cls = np.full(nodata.shape, 3, dtype="uint8")                     # sparse vegetation: everything in between
-    cls[i["ndvi"] > dc.CROP_NDVI] = 4                                 # green crop canopy or trees
-    cls[(i["ndvi"] < dc.BARE_NDVI) & ~built] = 1                      # bare or harvested ground (bare2)
-    cls[residue] = 2                                                  # crop residue (residue2), never built-like
-    cls[built] = 5                                                    # built-like (built2)
-    cls[water] = 6
-    cls[nodata | ~(scl_ok | water)] = 0
-    return cls
 
 
 def web_classes(cls, profile, path):
@@ -223,7 +198,7 @@ def run():
     ground = {"classes": [{"code": c, "key": k, "label": lab, "hex": "#%02x%02x%02x" % rgb} for c, k, lab, rgb in GROUND],
               "share": {}}
     for date in (dc.PERIOD_1, dc.PERIOD_2):
-        cls = ground_classes(date)
+        cls = ground_classes(date, PACK)
         if web_classes(cls, profile, WEB / f"ground_{date[:4]}.png") != bounds:
             raise RuntimeError("the ground-cover image must cover exactly the same bounds")
         inside = cls[aoi & (cls > 0)]
@@ -295,6 +270,10 @@ def run():
         "filter_trial": json.loads((OUT / "filter_trial.json").read_text(encoding="utf-8")) if (OUT / "filter_trial.json").exists() else None,
         "metrics": pd.read_csv(OUT / "summary_metrics.csv").fillna("").to_dict(orient="records"),
     }
+    # market view (market.py, an extension): the grid for the map layer, the summary for the Market panel
+    if (OUT / "market_summary.json").exists():
+        (WEB / "market_grid.geojson").write_text((OUT / "market_grid.geojson").read_text(encoding="utf-8"), encoding="utf-8")
+        meta["market"] = json.loads((OUT / "market_summary.json").read_text(encoding="utf-8"))
     (WEB / "meta.json").write_text(json.dumps(meta, indent=1), encoding="utf-8")
     sizes = {p.name: round(p.stat().st_size / 1e6, 2) for p in WEB.glob("*.*")}
     print(json.dumps(sizes), len(list((WEB / "chips").glob("*.jpg"))), "chips")
