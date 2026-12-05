@@ -103,42 +103,54 @@
     "key": "built",
     "label": "Built-like surface",
     "hex": "#d070c8",
-    "alpha": 1.0
+    "alpha": 1.0,
+    "edge_hex": "#723e6e",
+    "edge_alpha": 1.0
    },
    {
     "code": 1,
     "key": "bare",
     "label": "Bare ground",
     "hex": "#c07038",
-    "alpha": 1.0
+    "alpha": 1.0,
+    "edge_hex": "#6a3e1f",
+    "edge_alpha": 1.0
    },
    {
     "code": 2,
     "key": "residue",
     "label": "Harvested field, stubble",
     "hex": "#cfae3a",
-    "alpha": 1.0
+    "alpha": 1.0,
+    "edge_hex": "#726020",
+    "edge_alpha": 1.0
    },
    {
     "code": 4,
     "key": "green",
     "label": "Vegetation, dense",
     "hex": "#33a070",
-    "alpha": 1.0
+    "alpha": 1.0,
+    "edge_hex": "#1c583e",
+    "edge_alpha": 1.0
    },
    {
     "code": 3,
     "key": "sparse",
     "label": "Vegetation, sparse",
     "hex": "#33a070",
-    "alpha": 0.43
+    "alpha": 0.43,
+    "edge_hex": "#1c583e",
+    "edge_alpha": 0.67
    },
    {
     "code": 6,
     "key": "water",
     "label": "Water",
     "hex": "#3c80f0",
-    "alpha": 1.0
+    "alpha": 1.0,
+    "edge_hex": "#214684",
+    "edge_alpha": 1.0
    }
   ],
   "share": {
@@ -166,7 +178,7 @@
    "display_px_m": 5.0,
    "smooth_px": 1.6
   },
-  "v": "ae7fee1fe7"
+  "v": "e94fd5ff73"
  },
  "vlm": {
   "model": "Qwen3-VL-2B 8-bit",

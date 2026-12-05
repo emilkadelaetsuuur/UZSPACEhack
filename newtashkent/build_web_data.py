@@ -62,6 +62,9 @@ GAMMA = 0.7
 UPSCALE = 2               # zoomed-in images get 5 m display pixels (Lanczos) instead of the browser's bilinear blur
 SHARPEN = ImageFilter.UnsharpMask(radius=1.2, percent=60, threshold=2)
 GROUND_SMOOTH_PX = 1.6    # display only: blur radius, in 5 m display pixels, that rounds the corners of the ground-cover patches
+GROUND_EDGE = 8           # display only: palette code + GROUND_EDGE = the boundary pixel of a patch, a darker shade of its class
+GROUND_EDGE_SHADE = 0.55  # ... colour factor of that shade
+GROUND_EDGE_ALPHA = 170   # ... at least this opaque, so the line also shows around sparse vegetation
 
 
 def stretch_limits(scenes, valid):
@@ -126,12 +129,20 @@ def web_classes(cls, profile, path, upscale=UPSCALE):
         mask = np.asarray(Image.fromarray(np.where(out == code, 255, 0).astype("uint8")).filter(ImageFilter.GaussianBlur(GROUND_SMOOTH_PX)))
         take = mask > best
         smooth[take], best[take] = code, mask[take]
+    # a thin line between neighbouring patches: the last display pixel of a patch before another class (to its right or
+    # below, or no data) takes a darker shade of its own class, so the class stays readable under the cursor
+    edge = np.zeros(smooth.shape, bool)
+    edge[:, :-1] |= smooth[:, :-1] != smooth[:, 1:]
+    edge[:-1, :] |= smooth[:-1, :] != smooth[1:, :]
+    smooth = np.where(edge & (smooth > 0), smooth + GROUND_EDGE, smooth).astype("uint8")
     palette, alpha = [0] * 768, [0] * 256
     for code, _, _, rgb, a in GROUND:
         palette[3 * code:3 * code + 3], alpha[code] = rgb, a
+        e = code + GROUND_EDGE
+        palette[3 * e:3 * e + 3], alpha[e] = [round(v * GROUND_EDGE_SHADE) for v in rgb], max(a, GROUND_EDGE_ALPHA)
     im = Image.fromarray(smooth, mode="P")
     im.putpalette(palette)
-    im.save(path, optimize=True, transparency=bytes(alpha[:1 + max(c for c, *_ in GROUND)]))
+    im.save(path, optimize=True, transparency=bytes(alpha[:1 + GROUND_EDGE + max(c for c, *_ in GROUND)]))
     west, south, east, north = warp.transform_bounds("EPSG:3857", "EPSG:4326",
                                                      *rasterio.transform.array_bounds(dh, dw, dst_transform))
     return [[round(south, 6), round(west, 6)], [round(north, 6), round(east, 6)]]
@@ -277,7 +288,9 @@ def run():
 
     # ground cover for both dates; shares among the valid pixels inside the AOI
     aoi = dc.aoi_mask(A.shape[1:], profile["transform"])
-    ground = {"classes": [{"code": c, "key": k, "label": lab, "hex": "#%02x%02x%02x" % rgb, "alpha": round(a / 255, 2)}
+    ground = {"classes": [{"code": c, "key": k, "label": lab, "hex": "#%02x%02x%02x" % rgb, "alpha": round(a / 255, 2),
+                           "edge_hex": "#%02x%02x%02x" % tuple(round(v * GROUND_EDGE_SHADE) for v in rgb),
+                           "edge_alpha": round(max(a, GROUND_EDGE_ALPHA) / 255, 2)}
                           for c, k, lab, rgb, a in GROUND],
               "share": {}, "display": {"mmu_px": dc.MMU_PX, "display_px_m": 10 / UPSCALE, "smooth_px": GROUND_SMOOTH_PX}}
     classes = {}
