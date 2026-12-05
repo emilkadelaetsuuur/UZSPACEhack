@@ -344,7 +344,7 @@ def run():
     # cut-outs: native 10 m grid, no reprojection
     transform = profile["transform"]
     chips = {}
-    shown = sites.geometry.map(lambda g: outline.fill_holes(g, HOLE_M2))   # drawn outlines, as on the map
+    shown = sites.geometry.map(lambda g: outline.smooth(g, HOLE_M2))   # drawn outlines, as on the map
     for _, s in sites.head(TOP_CHIPS).iterrows():
         minx, miny, maxx, maxy = s.geometry.bounds
         half = max(maxx - minx, maxy - miny) * 0.65 + 60
@@ -360,7 +360,9 @@ def run():
         "aoi": "New Tashkent (Yangi Toshkent), Eastern Perimeter of Tashkent", "aoi_km2": 527.0, "crs": dc.CRS,
         "period_1": dc.PERIOD_1, "period_2": dc.PERIOD_2,
         "scenes": ["S2B_MSIL2A_20230817T061639_R034_T42TWL_20241023T145543", "S2B_MSIL2A_20250816T061629_R034_T42TWL_20250816T083133"],
-        "image_bounds": bounds, "chips": chips, "chip_tops": TOP_CHIPS, "ground": ground, "vlm": vlm_summary(sites),
+        "image_bounds": bounds, "chips": chips, "chip_tops": TOP_CHIPS,
+        # version in the cut-out URLs: the server and browsers cache images, a rebuilt cut-out must not show the old one
+        "chips_v": hashlib.sha1(b"".join(f.read_bytes() for f in sorted((WEB / "chips").glob("*.jpg")))).hexdigest()[:10], "ground": ground, "vlm": vlm_summary(sites),
         "display": {"bands": "B04, B03, B02", "stretch_percentiles": STRETCH_PCT, "gamma": GAMMA, "upscale": UPSCALE,
                     "stretch_limits": [[round(lo, 4), round(hi, 4)] for lo, hi in limits]},
         "summary": run_summary,

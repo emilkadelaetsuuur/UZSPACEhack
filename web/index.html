@@ -194,6 +194,7 @@
   .pair figure { margin: 0; } .pair img { width: 100%; display: block; border-radius: 4px; border: 1px solid var(--hair); }
   .pair figcaption { font: 8.5px var(--mono); letter-spacing: .1em; color: var(--ink-3); margin-top: 3px; text-transform: uppercase; }
   .note { font-size: 11px; color: var(--ink-3); margin-top: 6px; }
+  .nu { text-transform: none; }                 /* units inside upper-case captions: 0.5 m, not 0.5 M */
   .kv { display: grid; grid-template-columns: 108px 1fr; gap: 3px 10px; margin-top: 4px; font-size: 12px; }
   .kv dt { color: var(--ink-3); font: 9px/18px var(--mono); letter-spacing: .08em; text-transform: uppercase; } .kv dd { margin: 0; color: var(--ink); font-variant-numeric: tabular-nums; }
   .h3 { margin-top: 14px; font: 9px var(--mono); letter-spacing: .22em; text-transform: uppercase; color: var(--ink-3); border-bottom: 1px solid var(--hair); padding-bottom: 4px; }
@@ -334,6 +335,10 @@
 const DATA = '../data/newtashkent/';
 const OUTPUTS = '../outputs/';
 const HIRES = '../data/newtashkent_hires/';       // evidence ladder, step 3: dated sub-metre pairs (newtashkent/hires.py)
+// card heading per status (hires.py): what it means, so the tag next to it is not repeated
+const HEAD = { earthworks_only: 'No roofs on the after image; the rule typed it earthworks', no_structure_visible: 'No roofs on the after image',
+  existing_structures: 'Roofs already on the before image, none new', not_checked_coarse: 'Not checked: the archive here is coarser than the 0.31–0.5 m imagery the roof model was trained on',
+  not_checked: 'Not checked: no usable image pair' };
 const HSHORT = { new_structures: 'new roofs', earthworks_only: 'earthworks only', no_structure_visible: 'no structure', existing_structures: 'roofs before', not_checked_coarse: 'coarse imagery', not_checked: 'not checked' };
 const REPO = '';                                   // public repository URL, shown in the footer and in Method once it exists
 const $ = (id) => document.getElementById(id);
@@ -683,8 +688,9 @@ function renderList() {
 function chipPair(id, cap) {
   const size = state.meta.chips[id];
   if (!size) return '';
-  return `<div class="pair"><figure><img src="${DATA}chips/${id}_2023.jpg" alt="${id} in 2023" loading="lazy"><figcaption>2023-08-17 · ${fmt(size)} m</figcaption></figure>
-    <figure><img src="${DATA}chips/${id}_2025.jpg" alt="${id} in 2025" loading="lazy"><figcaption>2025-08-16 · ${cap || 'Sentinel-2 true colour'}</figcaption></figure></div>`;
+  return `<div class="pair"><figure><img src="${DATA}chips/${id}_2023.jpg?v=${state.meta.chips_v}" alt="${id} in 2023" loading="lazy"><figcaption>S2 · ${state.meta.period_1}</figcaption></figure>
+    <figure><img src="${DATA}chips/${id}_2025.jpg?v=${state.meta.chips_v}" alt="${id} in 2025" loading="lazy"><figcaption>S2 · ${state.meta.period_2}</figcaption></figure></div>
+    <p class="note">Sentinel-2, 10 m pixels, ${fmt(size)} m across; ${cap || 'true colour'}.</p>`;
 }
 // ---- evidence ladder, step 3: dated sub-metre pairs. ladder.py writes the result into the queue (rank, confidence, reason).
 const share = (x) => x == null ? '–' : (x < 0.1 && x > 0 ? (x * 100).toFixed(1) : Math.round(x * 100)) + '%';
@@ -694,7 +700,7 @@ function hTag(p) {
   return `<span class="smt" data-l="${p.hires_status}" title="Sub-metre archive: ${esc(state.hiresMeta?.status_text[p.hires_status] || '')}">${text}</span>`;
 }
 function hChips(r) {
-  return ['before', 'after'].filter((w) => r.chips[w]).map((w) => `<figure><img src="${HIRES}${r.chips[w].file}" alt="${r.unit_id} ${w}, ${r.chips[w].date}" loading="lazy" data-unit="${r.unit_id}"><figcaption>${w} · ${r.chips[w].date} · ${r[w]?.resolution_m ?? '?'} m</figcaption></figure>`).join('');
+  return ['before', 'after'].filter((w) => r.chips[w]).map((w) => `<figure><img src="${HIRES}${r.chips[w].file}" alt="${r.unit_id} ${w}, ${r.chips[w].date}" loading="lazy" data-unit="${r.unit_id}"><figcaption>${w} · ${r.chips[w].date} · ${r[w]?.resolution_m ?? '?'}<span class="nu"> m</span></figcaption></figure>`).join('');
 }
 // Date bracket: every archive capture since 2022 at the place. Empty dot = no roof on the new-roof cells, filled = roof,
 // grey = unclear or not checked. Yellow ticks = the two Sentinel-2 dates; green band = the appearance interval.
@@ -718,7 +724,7 @@ function bracket(r) {
 }
 function hiresUnit(r, title) {
   const st = r.status, n = r.new_structures;
-  const head = st === 'new_structures' ? `${n} new roofed structure${n === 1 ? '' : 's'}` : esc(state.hiresMeta.status_text[st]);
+  const head = st === 'new_structures' ? `${n} new roofed structure${n === 1 ? '' : 's'}` : HEAD[st] || esc(state.hiresMeta.status_text[st]);
   const seen = r.first_seen_before ? `<dt>Appeared</dt><dd>${r.first_seen_after ? `after ${r.first_seen_after}, ` : ''}by ${r.first_seen_before}</dd>` : '';
   const model = r.roof_share_after != null ? `<dt>Roof cells</dt><dd>${share(r.roof_share_before)} → ${share(r.roof_share_after)} <span class="micro">of ${fmt(r.cells)} cells of 10 m, every ${r.cell_step_m} m</span></dd><dt>New-roof cells</dt><dd>${share(r.new_roof_share)}</dd>` : '';
   return `${title ? `<div class="micro" style="display:block;margin-top:12px;color:#fff">${title}</div>` : ''}
@@ -777,7 +783,7 @@ function renderCard() {
   }).join('');
   $('card').innerHTML = `
     <div class="ctitle"><div><h2>${p.site_id}</h2><p>Priority rank ${p.priority_rank} of ${fmt(state.sites.length)} · score ${p.score.toFixed(2)}${p.s2_priority_rank !== p.priority_rank ? ` · Sentinel-2 alone #${p.s2_priority_rank}` : ''}</p></div><span class="badge">requires_review</span></div>
-    ${chipPair(p.site_id, 'site outlined in green') || `<p class="note">Cut-outs are pre-rendered for the first ${state.meta.chip_tops} sites. Use the swipe on the map to compare the two dates here.</p>`}
+    ${chipPair(p.site_id, 'site outlined in green, other sites in grey') || `<p class="note">Cut-outs are pre-rendered for the first ${state.meta.chip_tops} sites. Use the swipe on the map to compare the two dates here.</p>`}
     <div class="h3">Site</div>
     <dl class="kv">
       <dt>Location</dt><dd>${p.lat}, ${p.lon} <span class="micro">EPSG:4326</span></dd>
@@ -790,7 +796,7 @@ function renderCard() {
     </dl>
     ${zoneBlock(p)}
     <div class="h3">Why this rank</div>
-    <div class="text">${esc(p.priority_reason)}</div>
+    <div class="text">${esc(p.priority_reason).replace(/ ha of other;/, ' ha of other change;')}</div>
     ${terms}
     <div class="h3">Evidence</div>
     <div class="text">${esc(p.evidence_note)}</div>
@@ -965,7 +971,7 @@ function renderCheck() {
       <tr><td><b style="color:#fff">Final rule</b> (magnitude + brightening, farm/soil filter)</td>${Object.keys(CATS).map((c) => `<td class="n">${count(val, 'category', c)}</td>`).join('')}<td class="n">${fmt(s.sites)}</td></tr>
       <tr><td>Baseline: NDVI drop &gt; 0.15, same MMU</td>${Object.keys(CATS).map((c) => `<td class="n">${count(val, 'baseline_category', c)}</td>`).join('')}<td class="n">${fmt(s.baseline_sites)}</td></tr></table>
     <h4>Examples</h4>
-    <div class="ex">${pick.map((r) => `<div><b style="color:#fff">${r.point_id}</b> · ${cat(r.category)}${chipPair(r.point_id, 'yellow ring = 10 m')}<p>${typeof exText[r.category] === 'function' ? exText[r.category](r) : exText[r.category]}</p></div>`).join('')}</div>
+    <div class="ex">${pick.map((r) => `<div><b style="color:#fff">${r.point_id}</b> · ${cat(r.category)}${chipPair(r.point_id, 'yellow ring of 10 m around the point')}<p>${typeof exText[r.category] === 'function' ? exText[r.category](r) : exText[r.category]}</p></div>`).join('')}</div>
     <h4>All validation points</h4>
     <table class="t"><tr><th>Point</th><th>Stratum</th><th>Reference</th><th>Output</th><th>Category</th><th>Baseline</th><th class="n">To site, m</th></tr>
       ${val.map((r) => `<tr class="go" data-id="${r.point_id}"><td>${r.point_id}</td><td>${esc(r.stratum)}</td><td>${esc(r.suggested_label)}</td><td>${esc(r.model_output)}</td><td>${cat(r.category)}</td><td>${cat(r.baseline_category)}</td><td class="n">${fmt(r.distance_m, 0)}</td></tr>`).join('')}</table>
@@ -989,7 +995,7 @@ function renderMethod() {
     <h3>Method and parameters<button class="x" type="button" aria-label="Close">×</button></h3>
     <h4>Data</h4>
     <p>Copernicus Sentinel-2B L2A, <b>${state.meta.period_1}</b> and <b>${state.meta.period_2}</b> (orbit R034, tile 42TWL, cloud-free), six bands on the 10 m grid, reflectance = DN / 10,000, NoData 65535. Scenes: <code>${state.meta.scenes.join('</code>, <code>')}</code>. Pixels are used only where both dates are valid and the Scene Classification Layer is vegetation, not-vegetated, dark area or unclassified (cloud, shadow, water and snow are dropped).</p>
-    <p><b>Display only.</b> The map shows B04/B03/B02 with one per-band stretch for both dates (${state.meta.display.stretch_percentiles.join('–')} percentile, gamma ${state.meta.display.gamma}). When zoomed in it switches to images resampled to 5 m display pixels (Lanczos) with light sharpening; cut-outs are enlarged the same way. This makes 10 m pixels easier to read but adds no detail. Past zoom ${S2_MAX_ZOOM} the map shows the current Esri World Imagery instead, with a note. Site outlines on the map and on the sub-metre cut-outs are smoothed for display (the 10 m pixel staircase removed); a zone start cell is drawn as its 250 m square. Holes smaller than the 1,000&nbsp;m² minimum mapping unit are filled in drawn outlines: they are a few pixels the change rule did not flag, for example the shadow of a new building, which is darker in 2025. Detection, areas and every file in <code>outputs/</code> use the exact 10 m pixel polygons.</p>
+    <p><b>Display only.</b> The map shows B04/B03/B02 with one per-band stretch for both dates (${state.meta.display.stretch_percentiles.join('–')} percentile, gamma ${state.meta.display.gamma}). When zoomed in it switches to images resampled to 5 m display pixels (Lanczos) with light sharpening; cut-outs are enlarged the same way. This makes 10 m pixels easier to read but adds no detail. Past zoom ${S2_MAX_ZOOM} the map shows the current Esri World Imagery instead, with a note. Site outlines on the map and on all cut-outs are smoothed for display (the 10 m pixel staircase removed); a zone start cell is drawn as its 250 m square. Holes smaller than the 1,000&nbsp;m² minimum mapping unit are filled in drawn outlines: they are a few pixels the change rule did not flag, for example the shadow of a new building, which is darker in 2025. Detection, areas and every file in <code>outputs/</code> use the exact 10 m pixel polygons.</p>
     <p><b>Ground cover</b> (Image → Ground cover) lays the surface classes the rule already uses, with the same thresholds, over the photo of each date: built-like (SWIR1/Red &lt; ${P.BUILT_RATIO}, NDVI &lt; ${P.BUILT_NDVI}, NDTI &lt; ${P.BUILT_NDTI}), harvested field or stubble (crop residue: NDTI &gt; ${P.RESIDUE_NDTI}, NDVI &lt; ${P.RESIDUE_NDVI}), bare ground (NDVI &lt; ${P.BARE_NDVI}), dense vegetation (NDVI &gt; ${P.CROP_NDVI}), sparse vegetation (the rest), and water from the scene classification. Nothing was tuned for it. On the map, patches smaller than the MMU (1,000 m²) are merged into their surroundings and corners are rounded on the 5 m display grid; the legend shares and the site card's <i>Ground cover inside the site</i> use every 10 m pixel, and the readout under the cursor reads the map as drawn. It shows why fields are filtered (crop → stubble or bare ground) and what covered a site before and after. It is the surface only: not soil type, bearing capacity or permission to build.</p>
     <h4>Detection rule</h4>
     <p>A pixel changed when the change-vector magnitude over the six bands exceeds <b>${P.T_MAG}</b> and mean visible reflectance rose by more than <b>${P.T_VIS}</b>: new roofs, concrete and graded soil are brighter than what they replaced. Pixels are grouped <b>8-connected</b> without buffer merging; groups under <b>${P.MMU_PX} pixels = 1,000 m²</b> are dropped. Areas are computed in <b>EPSG:32642</b>; lat/lon is the polygon's representative point.</p>

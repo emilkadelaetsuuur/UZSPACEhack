@@ -95,6 +95,7 @@
   "DEV-08": 600
  },
  "chip_tops": 40,
+ "chips_v": "d54fffad9b",
  "ground": {
   "classes": [
    {
