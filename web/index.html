@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>GOD EYE · Construction Change Review Queue</title>
+<link rel="icon" type="image/svg+xml" href="logo-mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+  :root {
+    color-scheme: dark;
+    --ink: #eef2f6; --ink-2: #94a1ae; --ink-3: #5b6773; --paper: #dfe6ec; --paper-ink: #06090c;
+    --hair: rgba(150, 178, 205, .2); --hair-2: rgba(150, 178, 205, .4);
+    --box: rgba(120, 150, 180, .06); --box-2: rgba(120, 150, 180, .14);
+    --accent: #57e77d; --high: #ff5a4f; --mid: #ffab2e; --unc: #a7b3bf; --rej: #7fa2ff; --ring: #ffd60a;
+    --ok: #57e77d; --fp: #ff5a4f; --miss: #ff7ae0; --tn: #dfe6ec; --unk: #ffd60a;
+    --fi: 22px; --pad: 22px; --lw: 268px; --rw: 372px; --gap: 20px;
+    --vl: calc(var(--fi) + var(--pad) + var(--lw) + var(--gap)); --vr: calc(var(--fi) + var(--pad) + var(--rw) + var(--gap));
+    --mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+    --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { height: 100%; margin: 0; }
+  body { font: 12.5px/1.45 var(--sans); color: var(--ink); overflow: hidden; -webkit-font-smoothing: antialiased; background: #000;
+    background-image: linear-gradient(rgba(255, 255, 255, .05) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .05) 1px, transparent 1px); background-size: 64px 64px; }
+  button, select, input { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  a { color: var(--ink); }
+  :focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
+  code { font: 11px var(--mono); background: var(--box-2); border-radius: 3px; padding: 1px 5px; }
+  ::-webkit-scrollbar { width: 5px; } ::-webkit-scrollbar-thumb { background: rgba(150, 178, 205, .3); border-radius: 3px; }
+  .micro { font: 8.5px/1.5 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--ink-3); }
+
+  .frame { position: fixed; inset: var(--fi); z-index: 0; background: #000; border: 1px solid var(--hair-2); border-radius: 16px; }
+  .frame::before, .frame::after { content: ""; position: absolute; top: 22%; bottom: 22%; width: 5px; background: repeating-linear-gradient(0deg, rgba(255, 255, 255, .28) 0 1px, transparent 1px 11px); }
+  .frame::before { left: -13px; } .frame::after { right: -13px; }
+
+  .view { position: fixed; top: calc(var(--fi) + 18px); bottom: calc(var(--fi) + 18px); left: var(--vl); right: var(--vr); border-radius: 16px; }
+  #map { z-index: 1; background: #04070a; overflow: hidden; }
+  .leaflet-container { font: inherit; background: #04070a; outline: none !important; }
+  .leaflet-control-attribution { background: rgba(0, 0, 0, .6) !important; color: var(--ink-3) !important; font: 8px var(--mono); padding: 1px 8px !important; margin: 0 0 30px 12px !important; border-radius: 3px; }
+  .leaflet-control-attribution a { color: var(--ink-2) !important; }
+  .leaflet-tooltip.tip { background: rgba(0, 0, 0, .9); border: 1px solid var(--hair-2); border-radius: 3px; color: #fff; font: 500 9.5px var(--mono); letter-spacing: .06em; padding: 3px 8px; box-shadow: none; }
+  .leaflet-tooltip.tip::before { display: none; }
+  .leaflet-tooltip.rank { background: #000; border: 1px solid rgba(255, 255, 255, .85); border-radius: 3px; color: #fff; font: 700 9px/13px var(--mono); padding: 0 4px; box-shadow: none; }
+  .leaflet-tooltip.rank::before { display: none; }
+  .viewfx { z-index: 2; pointer-events: none; border: 1px solid var(--hair-2); box-shadow: inset 0 0 90px 10px rgba(0, 0, 0, .55); }
+  .over { z-index: 3; pointer-events: none; overflow: hidden; }
+  .divider { position: absolute; top: 0; bottom: 0; width: 1px; background: rgba(255, 255, 255, .9); box-shadow: 0 0 0 1px rgba(0, 0, 0, .45); }
+  .tag { position: absolute; top: 52px; white-space: nowrap; background: rgba(0, 0, 0, .82); border: 1px solid var(--hair-2); border-radius: 3px; padding: 1px 8px; font: 500 9.5px/16px var(--mono); letter-spacing: .12em; color: #fff; }
+  .tag.a { right: calc(100% + 9px); } .tag.b { left: 9px; }
+  .solo .tag { left: 14px; right: auto; }
+  .swipe { position: absolute; top: 50%; left: 0; width: 100%; height: 0; margin: 0; appearance: none; -webkit-appearance: none; background: transparent; pointer-events: none; }
+  .swipe::-webkit-slider-thumb { -webkit-appearance: none; pointer-events: auto; width: 34px; height: 34px; border-radius: 50%; cursor: ew-resize; border: 1px solid #fff; box-shadow: 0 2px 12px rgba(0, 0, 0, .6);
+    background: #000 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 7l-5 5 5 5M15 7l5 5-5 5'/%3E%3C/svg%3E") center / 18px no-repeat; }
+  .swipe::-moz-range-thumb { pointer-events: auto; width: 32px; height: 32px; border-radius: 50%; cursor: ew-resize; border: 1px solid #fff; background: #000; }
+  .status { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); max-width: calc(100% - 24px); pointer-events: auto; background: rgba(0, 0, 0, .86); border: 1px solid var(--hair-2); border-radius: 6px; padding: 4px 12px; font: 500 10px/1.5 var(--mono); letter-spacing: .03em; color: var(--ink); text-align: center; }
+  .status b { color: #000; background: var(--paper); border-radius: 3px; padding: 0 5px; font-weight: 700; }
+  .dock { position: absolute; top: 12px; right: 12px; left: 12px; pointer-events: none; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+  .dock .seg { pointer-events: auto; }
+  .seg .lbl { align-self: center; padding: 0 6px 0 5px; font: 8.5px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); }
+  .seg { display: flex; border: 1px solid var(--hair-2); border-radius: 7px; background: rgba(0, 0, 0, .82); padding: 3px; gap: 2px; }
+  .seg button { height: 24px; padding: 0 10px; border: 0; border-radius: 4px; background: none; color: var(--ink-2); font: 500 9px var(--mono); letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; }
+  .seg button:hover { color: #fff; }
+  .seg button[aria-pressed="true"] { background: var(--paper); color: var(--paper-ink); font-weight: 700; }
+
+  .col { position: fixed; z-index: 5; top: calc(var(--fi) + 18px); bottom: calc(var(--fi) + 18px); display: flex; flex-direction: column; min-height: 0; }
+  .col.left { left: calc(var(--fi) + var(--pad)); width: var(--lw); }
+  .col.right { right: calc(var(--fi) + var(--pad)); width: var(--rw); }
+  .brand { display: flex; align-items: center; gap: 11px; margin-top: 6px; }
+  .brand img { width: 38px; height: 38px; flex: none; }
+  .brand b { font: 500 20px/1 var(--mono); letter-spacing: .3em; color: #fff; white-space: nowrap; }
+  .brand b span { color: var(--accent); }
+  h1 { margin: 14px 0 0; font: 600 15px/1.25 var(--sans); color: #fff; }
+  .aoi { margin-top: 5px; font: 9px/1.6 var(--mono); letter-spacing: .08em; color: var(--ink-2); text-transform: uppercase; }
+  .views { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; margin-top: 12px; padding: 3px; border: 1px solid var(--hair-2); border-radius: 7px; background: rgba(0, 0, 0, .6); }
+  .views a { display: block; padding: 5px 7px; border-radius: 4px; text-decoration: none; color: var(--ink-2); font: 500 9px/1.35 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+  .views a:hover { color: #fff; background: var(--box-2); }
+  .views a[aria-current="page"] { background: var(--paper); color: var(--paper-ink); font-weight: 700; }
+  .views a span { display: block; font-weight: 400; letter-spacing: .03em; text-transform: none; opacity: .75; }
+  .scroll { flex: 1; min-height: 0; overflow-y: auto; margin-right: -10px; padding-right: 10px; }
+  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 14px; }
+  .stat { border: 1px solid var(--hair); border-radius: 6px; padding: 7px 9px; background: var(--box); }
+  .stat b { display: block; font: 600 17px/1.1 var(--mono); color: #fff; }
+  .stat span { font: 8.5px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+  .sec { margin-top: 16px; }
+  .sec > .micro { display: block; margin-bottom: 5px; }
+  .lay { width: 100%; display: grid; grid-template-columns: 14px 1fr auto; column-gap: 9px; align-items: center; padding: 6px 0; border: 0; border-bottom: 1px solid var(--hair); background: none; text-align: left; }
+  .lay .sw { width: 12px; height: 12px; border-radius: 2px; border: 1.5px solid currentColor; }
+  .lay .t { font-size: 12px; color: var(--ink); } .lay .s { display: block; font: 8.5px var(--mono); letter-spacing: .06em; color: var(--ink-3); }
+  .lay .st { font: 8.5px var(--mono); letter-spacing: .12em; color: var(--ink-3); }
+  .lay[aria-pressed="true"] .st { color: var(--accent); }
+  .lay[aria-pressed="false"] .t { color: var(--ink-2); }
+  .chips { display: flex; flex-wrap: wrap; gap: 4px; }
+  .chip { border: 1px solid var(--hair-2); border-radius: 12px; background: none; padding: 2px 9px; font: 500 10px var(--mono); color: var(--ink-2); }
+  .chip[aria-pressed="true"] { background: var(--paper); color: var(--paper-ink); border-color: var(--paper); }
+  .chip i { font-style: normal; opacity: .6; margin-left: 4px; }
+  .btn { width: 100%; display: flex; justify-content: space-between; align-items: center; margin-top: 6px; padding: 8px 10px; border: 1px solid var(--hair-2); border-radius: 6px; background: var(--box); text-align: left; font-size: 12px; }
+  .btn:hover { background: var(--box-2); }
+  .btn span { font: 9px var(--mono); color: var(--ink-3); letter-spacing: .08em; }
+  .foot { margin-top: 14px; font: 8.5px/1.6 var(--mono); color: var(--ink-3); letter-spacing: .03em; }
+  .foot a { color: var(--ink-2); }
+
+  .qhead { display: flex; justify-content: space-between; align-items: baseline; margin-top: 8px; }
+  .qhead b { font: 600 13px var(--sans); color: #fff; }
+  .formula { margin-top: 6px; font: 9px/1.55 var(--mono); color: var(--ink-3); border: 1px dashed var(--hair); border-radius: 6px; padding: 6px 8px; }
+  .list { flex: 1; min-height: 0; overflow-y: auto; margin-top: 8px; margin-right: -8px; padding-right: 8px; }
+  .row { width: 100%; display: grid; grid-template-columns: 38px 1fr auto; gap: 8px; align-items: center; padding: 7px 6px; border: 0; border-bottom: 1px solid var(--hair); background: none; text-align: left; }
+  .row:hover { background: var(--box); }
+  .row .rk { font: 600 12px var(--mono); color: var(--ink-2); }
+  .row .id { font: 600 11.5px var(--mono); color: #fff; }
+  .row .ds { font-size: 11px; color: var(--ink-2); }
+  .row .sc { text-align: right; font: 600 12px var(--mono); color: #fff; }
+  .row .sc i { display: block; font: 8.5px var(--mono); font-style: normal; letter-spacing: .08em; text-transform: uppercase; }
+  .cut { margin: 6px 0 2px; padding: 5px 6px; border-top: 1px dashed var(--hair-2); font: 8.5px/1.5 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+  .more { margin: 8px 0; width: 100%; padding: 6px; border: 1px dashed var(--hair-2); border-radius: 6px; background: none; color: var(--ink-2); font: 10px var(--mono); }
+
+  .card { flex: 1; min-height: 0; overflow-y: auto; margin-top: 8px; margin-right: -8px; padding-right: 8px; }
+  .cnav { display: flex; gap: 6px; align-items: center; }
+  .cnav button { border: 1px solid var(--hair-2); border-radius: 5px; background: none; padding: 3px 9px; font: 10px var(--mono); color: var(--ink-2); }
+  .cnav button:hover { color: #fff; }
+  .cnav .sp { flex: 1; }
+  .ctitle { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-top: 10px; }
+  .ctitle h2 { margin: 0; font: 600 18px var(--mono); color: #fff; }
+  .ctitle p { margin: 2px 0 0; color: var(--ink-2); font-size: 12px; }
+  .badge { display: inline-block; font: 700 9.5px/18px var(--mono); letter-spacing: .08em; padding: 0 7px; border-radius: 3px; background: var(--paper); color: var(--paper-ink); white-space: nowrap; }
+  .conf { font: 600 9px/16px var(--mono); letter-spacing: .1em; text-transform: uppercase; padding: 0 6px; border-radius: 3px; border: 1px solid currentColor; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 10px; }
+  .pair figure { margin: 0; } .pair img { width: 100%; display: block; border-radius: 4px; border: 1px solid var(--hair); image-rendering: pixelated; }
+  .pair figcaption { font: 8.5px var(--mono); letter-spacing: .1em; color: var(--ink-3); margin-top: 3px; text-transform: uppercase; }
+  .note { font-size: 11px; color: var(--ink-3); margin-top: 6px; }
+  .kv { display: grid; grid-template-columns: 108px 1fr; gap: 3px 10px; margin-top: 4px; font-size: 12px; }
+  .kv dt { color: var(--ink-3); font: 9px/18px var(--mono); letter-spacing: .08em; text-transform: uppercase; } .kv dd { margin: 0; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .h3 { margin-top: 14px; font: 9px var(--mono); letter-spacing: .22em; text-transform: uppercase; color: var(--ink-3); border-bottom: 1px solid var(--hair); padding-bottom: 4px; }
+  .term { display: grid; grid-template-columns: 1fr 46px; gap: 2px 8px; margin-top: 6px; font-size: 11.5px; color: var(--ink-2); }
+  .term b { text-align: right; font: 600 11px var(--mono); color: #fff; }
+  .bar { grid-column: 1 / -1; height: 3px; background: var(--box-2); border-radius: 2px; } .bar div { height: 100%; background: var(--accent); border-radius: 2px; }
+  .text { margin-top: 6px; font-size: 12px; color: var(--ink); }
+  .cant { margin-top: 6px; font-size: 11.5px; color: var(--ink-2); padding-left: 16px; } .cant li { margin: 2px 0; }
+
+  .pop { position: fixed; z-index: 20; top: calc(var(--fi) + 40px); bottom: calc(var(--fi) + 40px); left: calc(var(--vl) + 20px); right: calc(var(--vr) + 20px); overflow-y: auto; padding: 16px 20px 20px; background: #03060a; border: 1px solid var(--hair-2); border-radius: 10px; box-shadow: 0 18px 60px rgba(0, 0, 0, .85); }
+  .pop h3 { margin: 0; font: 600 16px var(--sans); color: #fff; display: flex; justify-content: space-between; }
+  .pop h3 button { border: 0; background: none; color: var(--ink-2); font: 18px var(--mono); line-height: 1; }
+  .pop h4 { margin: 18px 0 6px; font: 9px var(--mono); letter-spacing: .22em; text-transform: uppercase; color: var(--ink-3); }
+  .pop p, .pop li { color: var(--ink-2); font-size: 12.5px; } .pop p b, .pop li b { color: #fff; font-weight: 600; }
+  .counts { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 10px; }
+  .counts div { border: 1px solid var(--hair); border-radius: 6px; padding: 8px; border-top: 3px solid var(--c); }
+  .counts b { display: block; font: 600 24px/1.1 var(--mono); color: #fff; } .counts span { font: 8.5px/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
+  table.t { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+  table.t th { text-align: left; font: 400 8.5px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); padding: 4px 6px 4px 0; border-bottom: 1px solid var(--hair); }
+  table.t td { padding: 4px 6px 4px 0; border-bottom: 1px solid var(--hair); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+  table.t td.n, table.t th.n { text-align: right; }
+  table.t tr.go { cursor: pointer; } table.t tr.go:hover td { background: var(--box); }
+  .cat { display: inline-flex; align-items: center; gap: 5px; color: var(--ink); } .cat::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
+  .ex { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
+  .ex .pair { margin-top: 4px; } .ex p { margin: 2px 0 0; font-size: 11.5px; }
+
+  /* Laptops and projectors (1280–1440 px): tighter frame and columns, so the map keeps ~630 px or more. */
+  @media (max-width: 1440px) {
+    :root { --fi: 10px; --pad: 12px; --lw: 244px; --rw: 330px; --gap: 12px; }
+    .frame::before, .frame::after { display: none; }
+    .brand b { font-size: 18px; } .brand img { width: 34px; height: 34px; }
+    .pop { left: calc(var(--fi) + var(--pad)); right: calc(var(--fi) + var(--pad)); max-width: 1040px; margin: 0 auto; }
+  }
+  /* Tablets and phones: map on top, queue and controls below, the page scrolls. */
+  @media (max-width: 1100px) {
+    html, body { height: auto; min-height: 100%; }
+    body { overflow: auto; display: flex; flex-direction: column; padding-top: 58vh; }
+    .frame { display: none; }
+    .view { position: absolute; top: 8px; left: 8px; right: 8px; bottom: auto; height: calc(58vh - 16px); border-radius: 10px; }
+    .col, .col.left, .col.right { position: static; width: auto; padding: 12px 12px 0; }
+    .col.right { order: 1; } .col.left { order: 2; padding-bottom: 24px; }
+    .scroll, .card { flex: none; overflow: visible; margin-right: 0; padding-right: 0; }
+    .list { flex: none; max-height: 60vh; }
+    .pop { top: 8px; bottom: 8px; left: 8px; right: 8px; max-width: none; }
+    .counts { grid-template-columns: repeat(3, 1fr); }
+    .status { font-size: 9px; padding: 3px 8px; }
+  }
+  @media (max-width: 560px) {
+    .seg .lbl { display: none; }
+    .seg button { padding: 0 7px; letter-spacing: .08em; }
+    .tag { top: 88px; }
+    .status { font-size: 8.5px; max-width: calc(100% - 90px); left: 12px; transform: none; text-align: left; }
+  }
+</style>
+</head>
+<body>
+<div class="frame"></div>
+<div id="map" class="view"></div>
+<div class="view viewfx"></div>
+<div class="view over" id="over">
+  <div class="divider" id="divider"><span class="tag a" id="tagA">2023-08-17</span><span class="tag b" id="tagB">2025-08-16</span></div>
+  <input class="swipe" id="swipe" type="range" min="0" max="1000" value="500" aria-label="Swipe between 2023 and 2025">
+  <div class="dock">
+    <div class="seg" role="group" aria-label="Sites drawn in full" title="Sites drawn in full colour; the rest of the queue is drawn faint">
+      <span class="lbl">Queue</span><button type="button" data-focus="100" aria-pressed="true">Top 100</button><button type="button" data-focus="500">Top 500</button><button type="button" data-focus="0">All</button>
+    </div>
+    <div class="seg" role="group" aria-label="Sentinel-2 image">
+      <button type="button" data-mode="p1">2023</button><button type="button" data-mode="swipe" aria-pressed="true">Swipe</button><button type="button" data-mode="p2">2025</button>
+    </div>
+  </div>
+  <div class="status">Physical change only. A detected change does not establish permit status, use or ownership. Status of every site: <b>requires_review</b></div>
+</div>
+
+<aside class="col left">
+  <div class="brand"><img src="logo-mark.svg" alt=""><b>GOD <span>EYE</span></b></div>
+  <nav class="views" aria-label="Interface">
+    <a href="index.html" aria-current="page">New Tashkent<span>Sentinel-2 · 527 km²</span></a>
+    <a href="https://godeye.moddai.uz/web/submetre.html" title="Extension built before the hackathon (Russian UI)">4 sectors<span>Yunusabad · Kibray · Yashnabad · Samarkand</span></a>
+  </nav>
+  <h1>Construction Change Review Queue</h1>
+  <div class="aoi" id="aoi">New Tashkent · 527 km² · EPSG:32642</div>
+  <div class="scroll">
+    <div class="stats" id="stats"></div>
+    <div class="sec">
+      <span class="micro">Layers</span>
+      <button class="lay" type="button" data-layer="sites" aria-pressed="true"><span class="sw" style="color:var(--high)"></span><span><span class="t">Candidate sites</span><span class="s">top of the queue by confidence, rest faint</span></span><span class="st"></span></button>
+      <button class="lay" type="button" data-layer="rejected" aria-pressed="false"><span class="sw" style="color:var(--rej);border-style:dashed"></span><span><span class="t">Rejected candidates</span><span class="s">farm / soil filter, with reason</span></span><span class="st"></span></button>
+      <button class="lay" type="button" data-layer="points" aria-pressed="true"><span class="sw" style="color:var(--ring);border-radius:50%"></span><span><span class="t">Reference points</span><span class="s">26 validation · 8 development · ring colour = result</span></span><span class="st"></span></button>
+      <button class="lay" type="button" data-layer="hires" aria-pressed="false"><span class="sw" style="color:var(--ink-2)"></span><span><span class="t">Sub-metre reference</span><span class="s">Esri World Imagery · date varies · context</span></span><span class="st"></span></button>
+    </div>
+    <div class="sec"><span class="micro">Change type</span><div class="chips" id="ftype"></div></div>
+    <div class="sec"><span class="micro">Confidence</span><div class="chips" id="fconf"></div></div>
+    <div class="sec">
+      <span class="micro">Results</span>
+      <button class="btn" type="button" data-pop="check">Sample check <span id="checkSum">26 points</span></button>
+      <button class="btn" type="button" data-pop="method">Method <span>rule · MMU · priority</span></button>
+      <button class="btn" type="button" data-pop="exports">Export outputs/ <span>CSV · GPKG</span></button>
+    </div>
+    <div class="foot" id="foot">Contains modified Copernicus Sentinel data [2023, 2025]. Sentinel-2B L2A, 2023-08-17 and 2025-08-16, orbit R034, tile 42TWL. Roads: © OpenStreetMap contributors, ODbL (context only).</div>
+  </div>
+</aside>
+
+<aside class="col right">
+  <div id="queueView" style="display:flex;flex-direction:column;min-height:0;flex:1">
+    <div class="qhead"><b>Review queue</b><span class="micro" id="qcount"></span></div>
+    <div class="formula">priority = area + built-like surface + change strength + former cropland + major road · <a href="#" data-pop="method">formula</a></div>
+    <div class="list" id="list"></div>
+  </div>
+  <div id="cardView" style="display:none;flex-direction:column;min-height:0;flex:1">
+    <div class="cnav" style="margin-top:8px"><button type="button" id="back">← Queue</button><span class="sp"></span><button type="button" id="prev" title="Previous (K)">↑ prev</button><button type="button" id="next" title="Next (J)">next ↓</button></div>
+    <div class="card" id="card"></div>
+  </div>
+</aside>
+
+<section class="pop" id="pop-check" hidden></section>
+<section class="pop" id="pop-method" hidden></section>
+<section class="pop" id="pop-exports" hidden></section>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const DATA = '../data/newtashkent/';
+const OUTPUTS = '../outputs/';
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const fmt = (n, d = 0) => Number(n).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+const pct = (x) => Math.round(x * 100) + '%';
+const TYPES = { building_footprint: 'Building footprint', paved_surface: 'Paved surface', earthworks: 'Earthworks', road: 'Road', other: 'Other change' };
+const CONF = { high: 'var(--high)', medium: 'var(--mid)', uncertain: 'var(--unc)' };
+const CONF_HEX = { high: '#ff5a4f', medium: '#ffab2e', uncertain: '#a7b3bf' };
+const CATS = {
+  supported_detection: ['Supported detections', 'var(--ok)', '#57e77d'],
+  false_positive: ['False positives', 'var(--fp)', '#ff5a4f'],
+  missed_change: ['Missed changes', 'var(--miss)', '#ff7ae0'],
+  correctly_unchanged: ['Correctly unchanged', 'var(--tn)', '#dfe6ec'],
+  uncertain_case: ['Uncertain cases', 'var(--unk)', '#ffd60a'],
+};
+const TERMS = {
+  area: ['Area', 'log10(area / 1,000 m²), max 3', 3],
+  built_surface: ['Built-like surface', '3 × share of pixels with SWIR1/Red < 1.35, NDVI < 0.30, NDTI < 0.08', 3],
+  change_strength: ['Change strength', 'magnitude / 0.09 − 1, max 2', 2],
+  expansion_into_cropland: ['Former cropland', '+1 if ≥ 50% was green crop (NDVI > 0.45) in 2023', 1],
+  near_major_road: ['Near a major road', '+0.5 within 300 m of an OSM motorway, trunk, primary or secondary road (context)', 0.5],
+};
+// focus: how many sites from the top of the (filtered) queue are drawn in full; 0 = all. Display only, the queue itself is unchanged.
+const state = { sites: [], byId: new Map(), filtered: [], shown: 150, selected: null, mode: 'swipe', types: new Set(), confs: new Set(), layers: {}, focus: 100, focusIds: null };
+const PIN_MAX_ZOOM = 15, RANK_LABELS = 10, STACKED = '(max-width: 1100px)';
+
+const map = L.map('map', { zoomControl: false, preferCanvas: true, zoomSnap: 0.25, minZoom: 10, maxZoom: 18, attributionControl: true });
+L.control.zoom({ position: 'bottomright' }).addTo(map);
+map.attributionControl.setPrefix(false);
+map.createPane('images').style.zIndex = 250;
+map.createPane('img2').style.zIndex = 260;
+map.createPane('hires').style.zIndex = 270;
+const canvas = L.canvas({ padding: 0.5 });
+
+function swipeX() { return map.getSize().x * $('swipe').value / 1000; }
+function clipLater() {
+  const el = state.img2 && state.img2.getElement();
+  if (!el) return;
+  const over = $('over');
+  over.classList.toggle('solo', state.mode !== 'swipe');
+  $('swipe').hidden = state.mode !== 'swipe';
+  if (state.mode !== 'swipe') {
+    el.style.clip = '';
+    $('divider').style.left = '0px';
+    $('tagA').hidden = state.mode !== 'p1'; $('tagB').hidden = state.mode !== 'p2';
+    $('divider').style.background = 'transparent';
+    return;
+  }
+  $('tagA').hidden = false; $('tagB').hidden = false; $('divider').style.background = '';
+  const x = swipeX();
+  $('divider').style.left = x + 'px';
+  // clip the 2025 image to the right of the divider; coordinates are relative to the image element
+  const pos = L.DomUtil.getPosition(el);
+  const nw = map.containerPointToLayerPoint([0, 0]), se = map.containerPointToLayerPoint(map.getSize());
+  const cx = map.containerPointToLayerPoint([x, 0]).x;
+  el.style.clip = `rect(${nw.y - pos.y}px, ${se.x - pos.x}px, ${se.y - pos.y}px, ${cx - pos.x}px)`;
+}
+function setMode(mode) {
+  state.mode = mode;
+  document.querySelectorAll('[data-mode]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mode === mode)));
+  const showP2 = mode !== 'p1', showP1 = mode !== 'p2';
+  if (showP1 && !map.hasLayer(state.img1)) state.img1.addTo(map); else if (!showP1) map.removeLayer(state.img1);
+  if (showP2 && !map.hasLayer(state.img2)) state.img2.addTo(map); else if (!showP2) map.removeLayer(state.img2);
+  clipLater();
+}
+map.on('move zoomend resize viewreset', clipLater);
+$('swipe').addEventListener('input', clipLater);
+document.querySelectorAll('[data-mode]').forEach((b) => b.addEventListener('click', () => setMode(b.dataset.mode)));
+
+function siteStyle(p) {
+  if (p.site_id === state.selected) return { renderer: canvas, color: '#57e77d', weight: 3, opacity: 1, fillColor: CONF_HEX[p.confidence], fillOpacity: 0.08 };
+  if (state.focusIds && !state.focusIds.has(p.site_id)) return { renderer: canvas, color: '#8d99a6', weight: 0.7, opacity: 0.45, fillOpacity: 0 };
+  return { renderer: canvas, color: CONF_HEX[p.confidence], weight: 1.4, opacity: 0.95, fillColor: CONF_HEX[p.confidence], fillOpacity: 0.14 };
+}
+function visibleSites() {
+  return state.sites.filter((p) => (!state.types.size || state.types.has(p.change_type)) && (!state.confs.size || state.confs.has(p.confidence)));
+}
+function drawSites() {
+  state.filtered = visibleSites();
+  const order = new Map(state.filtered.map((p, i) => [p.site_id, i]));
+  state.focusIds = state.focus ? new Set(state.filtered.slice(0, state.focus).map((p) => p.site_id)) : null;
+  state.layers.sites.clearLayers();
+  // canvas draws in insertion order: faint tail first, rank 1 last so the top of the queue stays on top
+  const features = state.geo.features.filter((f) => order.has(f.properties.site_id)).sort((a, b) => order.get(b.properties.site_id) - order.get(a.properties.site_id));
+  state.layers.sites.addData({ type: 'FeatureCollection', features });
+  state.siteLayer = new Map();
+  state.layers.sites.eachLayer((l) => state.siteLayer.set(l.feature.properties.site_id, l));
+  const sel = state.siteLayer.get(state.selected); if (sel) sel.bringToFront();
+  drawPins();
+  renderList();
+}
+// At overview zoom a 1,000 m² site is a pixel or two: mark the focused sites with a dot, and number the first ten.
+function drawPins() {
+  const pins = state.layers.pins;
+  pins.clearLayers();
+  if (state.layers.points && map.hasLayer(state.layers.points)) state.layers.points.bringToFront(); // reference rings above redrawn sites
+  if (!state.focusIds || !map.hasLayer(state.layers.sites)) return;
+  const top = state.filtered.slice(0, state.focus);
+  for (let i = top.length - 1; i >= 0; i--) {
+    const p = top[i];
+    const m = L.circleMarker([p.lat, p.lon], { renderer: canvas, radius: i < RANK_LABELS ? 5 : 3.5, color: '#000', weight: 1, fillColor: CONF_HEX[p.confidence], fillOpacity: 1 });
+    m.on('click', () => select(p.site_id, true));
+    if (i < RANK_LABELS) m.bindTooltip(String(p.priority_rank), { permanent: true, direction: 'right', offset: [5, 0], className: 'rank', interactive: false });
+    else m.bindTooltip(`${p.site_id} · #${p.priority_rank} · ${TYPES[p.change_type]}`, { className: 'tip' });
+    pins.addLayer(m);
+  }
+  showPins();
+}
+function showPins() {
+  const on = state.focusIds && map.hasLayer(state.layers.sites) && map.getZoom() < PIN_MAX_ZOOM;
+  if (on && !map.hasLayer(state.layers.pins)) state.layers.pins.addTo(map);
+  if (!on && map.hasLayer(state.layers.pins)) map.removeLayer(state.layers.pins);
+}
+function setFocus(n) {
+  state.focus = n;
+  document.querySelectorAll('[data-focus]').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.focus) === n)));
+  drawSites();
+}
+document.querySelectorAll('[data-focus]').forEach((b) => b.addEventListener('click', () => setFocus(Number(b.dataset.focus))));
+map.on('zoomend', () => state.layers.pins && showPins());
+function renderList() {
+  const rows = state.filtered.slice(0, state.shown);
+  const area = state.filtered.reduce((s, p) => s + p.area_m2, 0);
+  const cut = state.focus && state.filtered.length > state.focus ? state.focus : 0;
+  $('qcount').textContent = `${fmt(state.filtered.length)} sites · ${fmt(area / 1e4, 0)} ha`;
+  $('list').innerHTML = rows.map((p, i) => (cut && i === cut ? `<div class="cut">Top ${cut} ends here · the rest is drawn faint on the map</div>` : '') + `
+    <button class="row" type="button" data-id="${p.site_id}">
+      <span class="rk">#${p.priority_rank}</span>
+      <span><span class="id">${p.site_id}</span> <span class="ds">· ${TYPES[p.change_type]}</span><br><span class="ds">${fmt(p.area_m2 / 1e4, 2)} ha · lat ${p.lat}, lon ${p.lon}</span></span>
+      <span class="sc">${p.score.toFixed(2)}<i style="color:${CONF[p.confidence]}">${p.confidence}</i></span>
+    </button>`).join('') + (state.filtered.length > state.shown ? `<button class="more" type="button" id="more">Show ${fmt(Math.min(150, state.filtered.length - state.shown))} more of ${fmt(state.filtered.length - state.shown)}</button>` : '');
+  $('list').querySelectorAll('.row').forEach((b) => b.addEventListener('click', () => select(b.dataset.id, true)));
+  const more = $('more'); if (more) more.onclick = () => { state.shown += 150; renderList(); };
+}
+
+function chipPair(id, cap) {
+  const size = state.meta.chips[id];
+  if (!size) return '';
+  return `<div class="pair"><figure><img src="${DATA}chips/${id}_2023.jpg" alt="${id} in 2023" loading="lazy"><figcaption>2023-08-17 · ${fmt(size)} m</figcaption></figure>
+    <figure><img src="${DATA}chips/${id}_2025.jpg" alt="${id} in 2025" loading="lazy"><figcaption>2025-08-16 · ${cap || 'Sentinel-2 true colour'}</figcaption></figure></div>`;
+}
+function renderCard() {
+  const p = state.byId.get(state.selected);
+  if (!p) return;
+  const terms = Object.entries(TERMS).map(([k, [name, how, max]]) => {
+    const v = p.priority_terms[k] ?? 0;
+    return `<div class="term" title="${esc(how)}"><span>${name}</span><b>+${v.toFixed(2)}</b><div class="bar"><div style="width:${Math.max(0, Math.min(1, v / max)) * 100}%"></div></div></div>`;
+  }).join('');
+  $('card').innerHTML = `
+    <div class="ctitle"><div><h2>${p.site_id}</h2><p>Priority rank ${p.priority_rank} of ${fmt(state.sites.length)} · score ${p.score.toFixed(2)}</p></div><span class="badge">requires_review</span></div>
+    ${chipPair(p.site_id, 'site outlined in green') || `<p class="note">Cut-outs are pre-rendered for the first ${state.meta.chip_tops} sites. Use the swipe on the map to compare the two dates here.</p>`}
+    <div class="h3">Site</div>
+    <dl class="kv">
+      <dt>Location</dt><dd>${p.lat}, ${p.lon} <span class="micro">EPSG:4326</span></dd>
+      <dt>Area</dt><dd>${fmt(p.area_m2)} m² · ${fmt(p.area_m2 / 1e4, 2)} ha</dd>
+      <dt>Periods</dt><dd>${state.meta.period_1} → ${state.meta.period_2}</dd>
+      <dt>Change type</dt><dd>${TYPES[p.change_type]} <span class="micro">from the spectra</span></dd>
+      <dt>Confidence</dt><dd><span class="conf" style="color:${CONF[p.confidence]}">${p.confidence}</span></dd>
+      <dt>Sensors</dt><dd>${p.sensors_used} (Sentinel-2 L2A)</dd>
+      <dt>Status</dt><dd><span class="badge">requires_review</span></dd>
+    </dl>
+    <div class="h3">Why this rank</div>
+    <div class="text">${esc(p.priority_reason)}</div>
+    ${terms}
+    <div class="h3">Evidence</div>
+    <div class="text">${esc(p.evidence_note)}</div>
+    <dl class="kv">
+      <dt>Built-like 2025</dt><dd>${pct(p.built_frac)} of the site</dd>
+      <dt>Green crop 2023</dt><dd>${pct(p.crop1_frac)}</dd>
+      <dt>Bare ground 2025</dt><dd>${pct(p.bare_frac)}</dd>
+      <dt>Magnitude</dt><dd>${p.mag.toFixed(3)} <span class="micro">threshold 0.09</span></dd>
+      <dt>Major road</dt><dd>${fmt(p.road_m)} m <span class="micro">OSM, context only</span></dd>
+    </dl>
+    <div class="h3">What cannot be seen from space</div>
+    <ul class="cant"><li>Whether a permit exists or what it allows.</li><li>The intended use of the site.</li><li>Who owns or occupies it. A site is a physical place only.</li><li>Structures smaller than about 1,000 m² or changes outside the two August dates.</li></ul>`;
+  $('card').scrollTop = 0;
+}
+function select(id, fly) {
+  const prev = state.siteLayer && state.siteLayer.get(state.selected);
+  state.selected = id;
+  if (prev) prev.setStyle(siteStyle(prev.feature.properties));
+  const layer = state.siteLayer && state.siteLayer.get(id);
+  if (layer) { layer.setStyle(siteStyle(layer.feature.properties)); layer.bringToFront(); if (fly) map.flyToBounds(layer.getBounds(), { maxZoom: 16, padding: [60, 60], duration: 0.6 }); }
+  $('queueView').style.display = 'none'; $('cardView').style.display = 'flex';
+  history.replaceState(null, '', '#site=' + id);
+  renderCard();
+  // stacked layout: the map sits above the queue, bring it back into view
+  if (fly && matchMedia(STACKED).matches) window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function step(d) {
+  const i = state.filtered.findIndex((p) => p.site_id === state.selected);
+  const next = state.filtered[Math.max(0, Math.min(state.filtered.length - 1, i + d))];
+  if (next) select(next.site_id, true);
+}
+$('back').onclick = () => { $('cardView').style.display = 'none'; $('queueView').style.display = 'flex'; history.replaceState(null, '', '#'); };
+$('prev').onclick = () => step(-1); $('next').onclick = () => step(1);
+document.addEventListener('keydown', (e) => {
+  if (e.target.matches('input, select, textarea')) return;
+  if (e.key === 'Escape') { document.querySelectorAll('.pop').forEach((p) => p.hidden = true); }
+  if (e.key === 'j') step(1); if (e.key === 'k') step(-1);
+});
+
+function chipFilters() {
+  const count = (k, v) => state.sites.filter((p) => p[k] === v).length;
+  $('ftype').innerHTML = Object.keys(TYPES).map((t) => `<button class="chip" type="button" data-k="types" data-v="${t}" aria-pressed="false">${TYPES[t]}<i>${fmt(count('change_type', t))}</i></button>`).join('');
+  $('fconf').innerHTML = Object.keys(CONF).map((c) => `<button class="chip" type="button" data-k="confs" data-v="${c}" aria-pressed="false" style="border-color:${CONF[c]}">${c}<i>${fmt(count('confidence', c))}</i></button>`).join('');
+  document.querySelectorAll('.chip').forEach((b) => b.addEventListener('click', () => {
+    const set = state[b.dataset.k];
+    set.has(b.dataset.v) ? set.delete(b.dataset.v) : set.add(b.dataset.v);
+    b.setAttribute('aria-pressed', String(set.has(b.dataset.v)));
+    state.shown = 150; drawSites();
+  }));
+}
+function toggleLayer(name, on) {
+  const layer = state.layers[name];
+  on ? layer.addTo(map) : map.removeLayer(layer);
+  if (name === 'sites') drawPins();
+  document.querySelector(`[data-layer="${name}"]`).setAttribute('aria-pressed', String(on));
+  document.querySelector(`[data-layer="${name}"] .st`).textContent = on ? 'ON' : 'OFF';
+}
+document.querySelectorAll('[data-layer]').forEach((b) => b.addEventListener('click', () => toggleLayer(b.dataset.layer, b.getAttribute('aria-pressed') !== 'true')));
+
+function openPop(name) {
+  document.querySelectorAll('.pop').forEach((p) => p.hidden = p.id !== 'pop-' + name || !p.hidden);
+}
+document.addEventListener('click', (e) => {
+  const t = e.target.closest('[data-pop]'); if (t) { e.preventDefault(); openPop(t.dataset.pop); }
+  if (e.target.closest('.pop .x')) e.target.closest('.pop').hidden = true;
+  const go = e.target.closest('tr.go'); if (go) { const f = state.points.find((x) => x.properties.point_id === go.dataset.id); document.querySelectorAll('.pop').forEach((p) => p.hidden = true); map.flyTo([f.geometry.coordinates[1], f.geometry.coordinates[0]], 16, { duration: 0.6 }); }
+});
+
+function renderCheck() {
+  const s = state.meta.summary, val = state.points.filter((f) => f.properties.set === 'validation').map((f) => f.properties);
+  const dev = state.points.filter((f) => f.properties.set === 'development').map((f) => f.properties);
+  const count = (rows, key, c) => rows.filter((r) => r[key] === c).length;
+  const cat = (c) => c ? `<span class="cat" style="--c:${CATS[c][1]}">${CATS[c][0].replace(/s$/, '').replace('Correctly unchanged', 'correctly unchanged')}</span>` : '';
+  const pick = [val.find((r) => r.category === 'supported_detection'), ...val.filter((r) => r.category === 'false_positive'), ...val.filter((r) => r.category === 'missed_change'), val.find((r) => r.category === 'uncertain_case' && r.model_output === 'requires_review')].filter(Boolean);
+  const exText = {
+    supported_detection: 'Reference: construction change. Inside a candidate site.',
+    false_positive: (r) => `Reference: unchanged. ${r.distance_m} m from a candidate site, inside the 10 m rule: a method error, shown on purpose.`,
+    missed_change: (r) => r.rejected_reason ? `Reference: construction change. Not flagged: the patch was moved to rejected candidates (${r.rejected_reason}). At 10 m it reads like a harvested field.` : 'Reference: construction change. Not flagged: the change stayed below the detection rule.',
+    uncertain_case: 'Reference label itself is uncertain; counted as uncertain whatever the output.',
+  };
+  $('pop-check').innerHTML = `
+    <h3>Sample check · 26 validation points<button class="x" type="button" aria-label="Close">×</button></h3>
+    <p>A point counts as flagged when it lies inside a site polygon or within 10 m of one. Five mutually exclusive categories, total ${val.length}.</p>
+    <div class="counts">${Object.entries(CATS).map(([c, [name, color]]) => `<div style="--c:${color}"><b>${count(val, 'category', c)}</b><span>${name}</span></div>`).join('')}</div>
+    <h4>Comparison with a simple method</h4>
+    <table class="t"><tr><th>Method</th>${Object.values(CATS).map(([n]) => `<th class="n">${n}</th>`).join('')}<th class="n">Sites</th></tr>
+      <tr><td><b style="color:#fff">Final rule</b> (magnitude + brightening, farm/soil filter)</td>${Object.keys(CATS).map((c) => `<td class="n">${count(val, 'category', c)}</td>`).join('')}<td class="n">${fmt(s.sites)}</td></tr>
+      <tr><td>Baseline: NDVI drop &gt; 0.15, same MMU</td>${Object.keys(CATS).map((c) => `<td class="n">${count(val, 'baseline_category', c)}</td>`).join('')}<td class="n">${fmt(s.baseline_sites)}</td></tr></table>
+    <h4>Examples</h4>
+    <div class="ex">${pick.map((r) => `<div><b style="color:#fff">${r.point_id}</b> · ${cat(r.category)}${chipPair(r.point_id, 'yellow ring = 10 m')}<p>${typeof exText[r.category] === 'function' ? exText[r.category](r) : exText[r.category]}</p></div>`).join('')}</div>
+    <h4>All validation points</h4>
+    <table class="t"><tr><th>Point</th><th>Stratum</th><th>Reference</th><th>Output</th><th>Category</th><th>Baseline</th><th class="n">To site, m</th></tr>
+      ${val.map((r) => `<tr class="go" data-id="${r.point_id}"><td>${r.point_id}</td><td>${esc(r.stratum)}</td><td>${esc(r.suggested_label)}</td><td>${esc(r.model_output)}</td><td>${cat(r.category)}</td><td>${cat(r.baseline_category)}</td><td class="n">${fmt(r.distance_m, 0)}</td></tr>`).join('')}</table>
+    <h4>Development points (used to set thresholds)</h4>
+    <table class="t"><tr><th>Point</th><th>Stratum</th><th>Reference</th><th>Output</th><th>Category</th></tr>
+      ${dev.map((r) => `<tr class="go" data-id="${r.point_id}"><td>${r.point_id}</td><td>${esc(r.stratum)}</td><td>${esc(r.suggested_label)}</td><td>${esc(r.model_output)}</td><td>${cat(r.category)}</td></tr>`).join('')}</table>
+    <h4>Limitations</h4>
+    <ul>
+      <li>Reference labels come from the same Sentinel-2 pair with a Sentinel-1A check. This is <b>agreement with image-based labels, not field verification</b>.</li>
+      <li>The counts describe these 26 points only. They are <b>not an accuracy estimate</b> for the 527 km² territory.</li>
+      <li>Thresholds were set on the 8 development points and by inspecting the map, then frozen before a single run on the 26 points. The validation table was opened once before tuning to read its column names.</li>
+      <li>The queue is long (${fmt(s.sites)} sites, ${fmt(s.area_ha)} ha): some harvested or ploughed fields remain. The largest site, ${fmt(s.largest_site_ha)} ha, is one connected earthworks zone; it is not merged with buffers.</li>
+    </ul>`;
+  $('checkSum').textContent = `${count(val, 'category', 'supported_detection')} / ${count(val, 'category', 'false_positive')} / ${count(val, 'category', 'missed_change')} / ${count(val, 'category', 'correctly_unchanged')} / ${count(val, 'category', 'uncertain_case')}`;
+}
+function renderMethod() {
+  const s = state.meta.summary, P = s.params;
+  const rej = Object.entries(s.rejected_by_reason).map(([r, n]) => `<li>${esc(r)}: <b>${fmt(n)}</b></li>`).join('');
+  $('pop-method').innerHTML = `
+    <h3>Method and parameters<button class="x" type="button" aria-label="Close">×</button></h3>
+    <h4>Data</h4>
+    <p>Copernicus Sentinel-2B L2A, <b>${state.meta.period_1}</b> and <b>${state.meta.period_2}</b> (orbit R034, tile 42TWL, cloud-free), six bands on the 10 m grid, reflectance = DN / 10,000, NoData 65535. Scenes: <code>${state.meta.scenes.join('</code>, <code>')}</code>. Pixels are used only where both dates are valid and the Scene Classification Layer is vegetation, not-vegetated, dark area or unclassified (cloud, shadow, water and snow are dropped).</p>
+    <h4>Detection rule</h4>
+    <p>A pixel changed when the change-vector magnitude over the six bands exceeds <b>${P.T_MAG}</b> and mean visible reflectance rose by more than <b>${P.T_VIS}</b>: new roofs, concrete and graded soil are brighter than what they replaced. Pixels are grouped <b>8-connected</b> without buffer merging; groups under <b>${P.MMU_PX} pixels = 1,000 m²</b> are dropped. Areas are computed in <b>EPSG:32642</b>; lat/lon is the polygon's representative point.</p>
+    <h4>False-positive filter (whole patches, never silent)</h4>
+    <p>Harvested and ploughed fields are the main source of false alarms. A patch with at least ${pct(P.FARM_BUILT_FRAC)} built-like pixels is always kept. Otherwise it is moved to <b>Rejected candidates</b> when:</p>
+    <ul><li>${pct(P.FARM_RESIDUE_FRAC)}+ of it is crop residue in 2025 (tillage index NDTI = (B11 − B12)/(B11 + B12) above ${P.RESIDUE_NDTI}, NDVI below ${P.RESIDUE_NDVI}). Straw is as bright in red as concrete; NDTI separates them.</li>
+    <li>it was ${pct(P.FARM_CROP_FRAC)}+ green crop in 2023 and is a uniform (brightness std ≤ ${P.FARM_STD}), field-shaped (rectangularity ≥ ${P.FARM_RECT}) bare patch in 2025;</li>
+    <li>it is soil in both periods (SWIR1/Red above ${P.TILL_SOIL_RATIO}) and uniform and field-shaped: ploughing or soil moisture.</li></ul>
+    <p>Rejected: ${fmt(s.rejected)} patches, ${fmt(s.rejected_area_ha)} ha.</p><ul>${rej}</ul>
+    <h4>Priority</h4>
+    <table class="t"><tr><th>Term</th><th>How it is computed</th><th class="n">Max</th></tr>${Object.values(TERMS).map(([n, how, max]) => `<tr><td>${n}</td><td>${esc(how)}</td><td class="n">${max}</td></tr>`).join('')}</table>
+    <p>Score is the plain sum; the queue is sorted by score, then by area. <code>priority_reason</code> is assembled from the same fields by template, never written by hand.</p>
+    <h4>Change type and confidence</h4>
+    <p><b>Road</b>: elongated (≥ 8:1) and under 6 ha. <b>Building footprint / paved surface</b>: ≥ 35% built-like pixels and NDBI not falling; brighter surfaces are paved. <b>Earthworks</b>: ≥ 50% bare ground. Otherwise <b>other</b>. Confidence <b>high</b>: magnitude ≥ 2 × threshold and ≥ 20% built-like; <b>medium</b>: magnitude ≥ 1.4 × threshold; otherwise <b>uncertain</b>. These are physical classes only.</p>
+    <h4>Not used as evidence</h4>
+    <p>OpenStreetMap roads and buildings are context only: a missing OSM building never raises a site. No permit records are used; status is always <code>requires_review</code>.</p>
+    <h4>All parameters</h4>
+    <table class="t">${Object.entries(P).map(([k, v]) => `<tr><td><code>${k}</code></td><td class="n">${v}</td></tr>`).join('')}</table>
+    <p>Reproduce: <code>python newtashkent/detect_changes.py</code> with the official data pack, then <code>python newtashkent/build_web_data.py</code>.</p>`;
+}
+function renderExports() {
+  const files = [
+    ['summary_metrics.csv', 'Template metrics and sample-check counters'],
+    ['review_queue.csv', 'Every site after the MMU, ranked, with priority_reason and evidence_note'],
+    ['review_queue.geojson', 'The same rows as points, EPSG:4326'],
+    ['candidate_sites.gpkg', 'Site polygons, EPSG:32642, same site_id'],
+    ['validation_results.csv', '26 points: point_id, suggested_label, model_output, category'],
+    ['rejected_candidates.gpkg', 'Patches removed by the farm/soil filter, with reason'],
+    ['baseline_validation.csv', 'Sample check of the NDVI-drop baseline'],
+    ['run_summary.json', 'Counts and every parameter of this run'],
+  ];
+  $('pop-exports').innerHTML = `<h3>Export outputs/<button class="x" type="button" aria-label="Close">×</button></h3>
+    <p>These are the files the script writes to <code>outputs/</code>, served unchanged.</p>
+    <table class="t">${files.map(([f, d]) => `<tr><td><a href="${OUTPUTS}${f}" download>${f}</a></td><td>${d}</td></tr>`).join('')}</table>`;
+}
+
+async function init() {
+  const get = (f) => fetch(DATA + f).then((r) => { if (!r.ok) throw new Error(f); return r.json(); });
+  const [meta, geo, rej, pts] = await Promise.all([get('meta.json'), get('sites.geojson'), get('rejected.geojson'), get('points.geojson')]);
+  state.meta = meta; state.geo = geo; state.points = pts.features;
+  state.sites = geo.features.map((f) => f.properties).sort((a, b) => a.priority_rank - b.priority_rank);
+  state.sites.forEach((p) => state.byId.set(p.site_id, p));
+  const s = meta.summary;
+  $('stats').innerHTML = `
+    <div class="stat"><b>${fmt(s.sites)}</b><span>candidate sites</span></div>
+    <div class="stat"><b>${fmt(s.area_ha)}</b><span>ha · ${fmt(s.area_m2)} m²</span></div>
+    <div class="stat"><b>1,000 m²</b><span>MMU · 10 px · 8-conn.</span></div>
+    <div class="stat"><b>${fmt(s.rejected)}</b><span>rejected · ${fmt(s.rejected_area_ha)} ha</span></div>`;
+
+  const b = meta.image_bounds;
+  state.img1 = L.imageOverlay(DATA + 's2_2023.jpg', b, { pane: 'images', attribution: 'Contains modified Copernicus Sentinel data [2023, 2025]' });
+  state.img2 = L.imageOverlay(DATA + 's2_2025.jpg', b, { pane: 'img2' });
+  state.img2.on('load', clipLater);
+  map.fitBounds(b, { padding: [10, 10] });
+  map.setMaxBounds(L.latLngBounds(b).pad(0.3));
+
+  state.layers.pins = L.layerGroup();
+  state.layers.hires = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { pane: 'hires', maxZoom: 18, attribution: 'Sub-metre reference: Esri World Imagery (capture date varies)' });
+  state.layers.sites = L.geoJSON(null, {
+    style: (f) => siteStyle(f.properties),
+    onEachFeature: (f, l) => { l.on('click', () => select(f.properties.site_id, false)); l.bindTooltip(`${f.properties.site_id} · #${f.properties.priority_rank} · ${TYPES[f.properties.change_type]}`, { className: 'tip', sticky: true }); },
+  });
+  state.layers.rejected = L.geoJSON(rej, { style: { renderer: canvas, color: '#7fa2ff', weight: 1, dashArray: '4 3', fillOpacity: 0.04 },
+    onEachFeature: (f, l) => l.bindTooltip(`Rejected · ${esc(f.properties.reason)} · ${fmt(f.properties.area_m2 / 1e4, 2)} ha`, { className: 'tip', sticky: true }) });
+  state.layers.points = L.geoJSON(pts, {
+    // rings, so they never read as the solid queue dots
+    pointToLayer: (f, ll) => L.circleMarker(ll, { renderer: canvas, radius: f.properties.set === 'validation' ? 7 : 6, color: CATS[f.properties.category][2], weight: f.properties.set === 'validation' ? 2.5 : 1.5, opacity: 1, fillColor: '#000', fillOpacity: 0.35, dashArray: f.properties.set === 'validation' ? null : '3 2' }),
+    onEachFeature: (f, l) => l.bindTooltip(`${f.properties.point_id} · ${f.properties.set} · reference ${f.properties.suggested_label} · ${CATS[f.properties.category][0].replace(/s$/, '').toLowerCase()}`, { className: 'tip' }),
+  });
+  setMode('swipe');
+  toggleLayer('sites', true); toggleLayer('points', true); toggleLayer('rejected', false); toggleLayer('hires', false);
+  chipFilters(); drawSites(); renderCheck(); renderMethod(); renderExports();
+  const m = location.hash.match(/site=(CHG-\d+)/); if (m && state.byId.has(m[1])) select(m[1], true);
+}
+init().catch((e) => { $('list').innerHTML = `<p class="note">Data failed to load: ${esc(e.message)}</p>`; });
+</script>
+</body>
+</html>

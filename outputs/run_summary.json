@@ -1,0 +1,64 @@
+{
+  "sites": 5587,
+  "area_m2": 93670100,
+  "area_ha": 9367.01,
+  "rejected": 1486,
+  "rejected_area_ha": 4605.41,
+  "rejected_by_reason": {
+    "agriculture: harvested field, crop residue in 2025 and no built-like surface": 1323,
+    "agriculture: crop in 2023, uniform bare field in 2025 (fallow or ploughed)": 162,
+    "bare soil transition: ploughing or soil moisture, soil in both periods": 1
+  },
+  "by_change_type": {
+    "other": 3115,
+    "earthworks": 1438,
+    "building_footprint": 630,
+    "paved_surface": 385,
+    "road": 19
+  },
+  "by_confidence": {
+    "medium": 3120,
+    "uncertain": 1966,
+    "high": 501
+  },
+  "sample_check": {
+    "supported_detection": 9,
+    "correctly_unchanged": 9,
+    "uncertain_case": 6,
+    "missed_change": 1,
+    "false_positive": 1
+  },
+  "baseline_sample_check": {
+    "supported_detection": 9,
+    "correctly_unchanged": 8,
+    "uncertain_case": 6,
+    "false_positive": 2,
+    "missed_change": 1
+  },
+  "baseline_sites": 7221,
+  "baseline_area_ha": 11012.65,
+  "largest_site_ha": 1483.04,
+  "params": {
+    "DEV_MODE": false,
+    "PIXEL_M2": 100.0,
+    "T_MAG": 0.09,
+    "T_VIS": 0.025,
+    "MMU_PX": 10,
+    "T_NDVI_BASELINE": 0.15,
+    "BUILT_RATIO": 1.35,
+    "BUILT_NDVI": 0.3,
+    "BUILT_NDTI": 0.08,
+    "RESIDUE_NDTI": 0.12,
+    "RESIDUE_NDVI": 0.35,
+    "CROP_NDVI": 0.45,
+    "BARE_NDVI": 0.25,
+    "FARM_RESIDUE_FRAC": 0.5,
+    "FARM_CROP_FRAC": 0.6,
+    "FARM_BUILT_FRAC": 0.1,
+    "FARM_RECT": 0.75,
+    "FARM_STD": 0.02,
+    "TILL_SOIL_RATIO": 1.7,
+    "TILL_SOIL_FRAC": 0.6,
+    "ROAD_NEAR_M": 300
+  }
+}

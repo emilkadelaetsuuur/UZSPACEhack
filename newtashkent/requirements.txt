@@ -1,0 +1,10 @@
+# Core task (New Tashkent review queue). Versions used for the submitted run; newer releases should work.
+numpy==2.5.5
+scipy==1.18.1
+pandas==3.1.2
+shapely==2.2.0
+rasterio==1.5.2
+pyogrio==0.13.0
+pyproj==3.8.0
+geopandas==1.2.1
+pillow==13.0.0

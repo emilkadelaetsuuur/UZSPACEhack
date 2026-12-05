@@ -1,0 +1,23 @@
+# Whitelist: only the hackathon core task is committed.
+# Everything else in the working folder stays local: the official data pack
+# (download it, see README section 6), environments, build output, and the
+# sub-metre prototype built before the hackathon (pipeline/, config/, models/,
+# deploy/, its sector data and web/submetre.html).
+/*
+!/.gitignore
+!/README.md
+!/newtashkent/
+!/outputs/
+!/web/
+!/data/
+
+/data/*
+!/data/newtashkent/
+
+/web/*
+!/web/index.html
+!/web/logo-mark.svg
+
+# Tuning by-products and caches
+outputs/dev_quicklook.png
+__pycache__/

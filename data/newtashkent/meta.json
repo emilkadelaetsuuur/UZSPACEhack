@@ -1,0 +1,213 @@
+{
+ "aoi": "New Tashkent (Yangi Toshkent), Eastern Perimeter of Tashkent",
+ "aoi_km2": 527.0,
+ "crs": "EPSG:32642",
+ "period_1": "2023-08-17",
+ "period_2": "2025-08-16",
+ "scenes": [
+  "S2B_MSIL2A_20230817T061639_R034_T42TWL_20241023T145543",
+  "S2B_MSIL2A_20250816T061629_R034_T42TWL_20250816T083133"
+ ],
+ "image_bounds": [
+  [
+   41.158833,
+   69.338864
+  ],
+  [
+   41.361194,
+   69.621933
+  ]
+ ],
+ "stretch": 0.3,
+ "chips": {
+  "CHG-0001": 1400,
+  "CHG-0002": 240,
+  "CHG-0003": 3460,
+  "CHG-0004": 1140,
+  "CHG-0005": 5000,
+  "CHG-0006": 300,
+  "CHG-0007": 420,
+  "CHG-0008": 300,
+  "CHG-0009": 3760,
+  "CHG-0010": 3420,
+  "CHG-0011": 4840,
+  "CHG-0012": 400,
+  "CHG-0013": 1620,
+  "CHG-0014": 840,
+  "CHG-0015": 380,
+  "CHG-0016": 2180,
+  "CHG-0017": 1520,
+  "CHG-0018": 340,
+  "CHG-0019": 1480,
+  "CHG-0020": 1420,
+  "CHG-0021": 1480,
+  "CHG-0022": 300,
+  "CHG-0023": 920,
+  "CHG-0024": 1300,
+  "CHG-0025": 1480,
+  "CHG-0026": 2820,
+  "CHG-0027": 2100,
+  "CHG-0028": 5000,
+  "CHG-0029": 1220,
+  "CHG-0030": 1500,
+  "CHG-0031": 5000,
+  "CHG-0032": 2200,
+  "CHG-0033": 1680,
+  "CHG-0034": 1300,
+  "CHG-0035": 360,
+  "CHG-0036": 520,
+  "CHG-0037": 860,
+  "CHG-0038": 1060,
+  "CHG-0039": 240,
+  "CHG-0040": 380,
+  "VAL-01": 600,
+  "VAL-02": 600,
+  "VAL-03": 600,
+  "VAL-04": 600,
+  "VAL-05": 600,
+  "VAL-06": 600,
+  "VAL-07": 600,
+  "VAL-08": 600,
+  "VAL-09": 600,
+  "VAL-10": 600,
+  "VAL-11": 600,
+  "VAL-12": 600,
+  "VAL-13": 600,
+  "VAL-14": 600,
+  "VAL-15": 600,
+  "VAL-16": 600,
+  "VAL-17": 600,
+  "VAL-18": 600,
+  "VAL-19": 600,
+  "VAL-20": 600,
+  "VAL-21": 600,
+  "VAL-22": 600,
+  "VAL-23": 600,
+  "VAL-24": 600,
+  "VAL-25": 600,
+  "VAL-26": 600,
+  "DEV-01": 600,
+  "DEV-02": 600,
+  "DEV-03": 600,
+  "DEV-04": 600,
+  "DEV-05": 600,
+  "DEV-06": 600,
+  "DEV-07": 600,
+  "DEV-08": 600
+ },
+ "chip_tops": 40,
+ "summary": {
+  "sites": 5587,
+  "area_m2": 93670100,
+  "area_ha": 9367.01,
+  "rejected": 1486,
+  "rejected_area_ha": 4605.41,
+  "rejected_by_reason": {
+   "agriculture: harvested field, crop residue in 2025 and no built-like surface": 1323,
+   "agriculture: crop in 2023, uniform bare field in 2025 (fallow or ploughed)": 162,
+   "bare soil transition: ploughing or soil moisture, soil in both periods": 1
+  },
+  "by_change_type": {
+   "other": 3115,
+   "earthworks": 1438,
+   "building_footprint": 630,
+   "paved_surface": 385,
+   "road": 19
+  },
+  "by_confidence": {
+   "medium": 3120,
+   "uncertain": 1966,
+   "high": 501
+  },
+  "sample_check": {
+   "supported_detection": 9,
+   "correctly_unchanged": 9,
+   "uncertain_case": 6,
+   "missed_change": 1,
+   "false_positive": 1
+  },
+  "baseline_sample_check": {
+   "supported_detection": 9,
+   "correctly_unchanged": 8,
+   "uncertain_case": 6,
+   "false_positive": 2,
+   "missed_change": 1
+  },
+  "baseline_sites": 7221,
+  "baseline_area_ha": 11012.65,
+  "largest_site_ha": 1483.04,
+  "params": {
+   "DEV_MODE": false,
+   "PIXEL_M2": 100.0,
+   "T_MAG": 0.09,
+   "T_VIS": 0.025,
+   "MMU_PX": 10,
+   "T_NDVI_BASELINE": 0.15,
+   "BUILT_RATIO": 1.35,
+   "BUILT_NDVI": 0.3,
+   "BUILT_NDTI": 0.08,
+   "RESIDUE_NDTI": 0.12,
+   "RESIDUE_NDVI": 0.35,
+   "CROP_NDVI": 0.45,
+   "BARE_NDVI": 0.25,
+   "FARM_RESIDUE_FRAC": 0.5,
+   "FARM_CROP_FRAC": 0.6,
+   "FARM_BUILT_FRAC": 0.1,
+   "FARM_RECT": 0.75,
+   "FARM_STD": 0.02,
+   "TILL_SOIL_RATIO": 1.7,
+   "TILL_SOIL_FRAC": 0.6,
+   "ROAD_NEAR_M": 300
+  }
+ },
+ "metrics": [
+  {
+   "metric": "candidate_change_sites_count",
+   "value": 5587.0,
+   "unit": "count",
+   "notes": "Minimum Mapping Unit >= 1000 m2 recommended"
+  },
+  {
+   "metric": "candidate_change_total_area_m2",
+   "value": 93670100.0,
+   "unit": "m2",
+   "notes": "Computed in EPSG:32642"
+  },
+  {
+   "metric": "candidate_change_total_area_ha",
+   "value": 9367.01,
+   "unit": "ha",
+   "notes": "Total area divided by 10000"
+  },
+  {
+   "metric": "diag_supported_detections",
+   "value": 9.0,
+   "unit": "count",
+   "notes": "Reference=construction_change / Queue=requires_review"
+  },
+  {
+   "metric": "diag_false_positives",
+   "value": 1.0,
+   "unit": "count",
+   "notes": "Reference=unchanged / Queue=requires_review"
+  },
+  {
+   "metric": "diag_missed_changes",
+   "value": 1.0,
+   "unit": "count",
+   "notes": "Reference=construction_change / Not flagged"
+  },
+  {
+   "metric": "diag_correctly_unchanged",
+   "value": 9.0,
+   "unit": "count",
+   "notes": "Reference=unchanged / Not flagged"
+  },
+  {
+   "metric": "diag_uncertain_cases",
+   "value": 6.0,
+   "unit": "count",
+   "notes": "Reference=uncertain or ambiguous"
+  }
+ ]
+}

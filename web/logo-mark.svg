@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 -92.5 800 800" color="#57E77D" role="img" aria-label="GOD EYE"><rect x="-20" y="-92.5" width="800" height="800" rx="110" fill="#030907"/>
+<g id="faceted-frame" fill="none" stroke="currentColor" stroke-width="13" stroke-linejoin="miter" stroke-miterlimit="5" stroke-linecap="butt">
+  <path d="M33 307 L164 120 L379 22 L514 80 L535 149 L385 105 L375 123 L251 172 L201 166 L170 209 Z"/>
+  <path stroke-width="9" d="M164 120 L170 209 M379 22 L201 166 L170 209 M379 22 L391 90 L437 47 M391 90 L385 105"/>
+  <path d="M251 172 L189 252"/>
+  <path d="M518 28 L622 69 L565 94 Z"/>
+  <path d="M556 197 L605 116 L653 150 L563 217 Z M563 217 L631 205 L728 329 M556 197 L576 257"/>
+  <path d="M72 355 L149 471 L208 453 L219 431 M208 453 L176 490 M176 490 L143 505 L193 538 Z"/>
+  <path d="M328 520 L216 482 L211 506 L361 595 L525 491 L540 416 M530 468 L574 521 L587 463 L728 329"/>
+  <path d="M383 487 L362 538 L361 595 M362 538 L323 572" stroke-width="9"/>
+</g>
+<g id="frame-accents" fill="currentColor">
+  <path d="M535 149 L554 157 L529 150 Z M556 195 L525 169 L560 192 Z M361 595 L484 549 L388 588 Z M583 461 L592 454 L574 524 Z"/>
+</g>
+<g id="eye-outline" fill="currentColor" stroke="currentColor" stroke-width="8" stroke-linejoin="round">
+  <path d="M27 333 C116 283 184 257 251 216 C303 185 341 173 378 173 C431 173 475 205 535 235 C603 269 663 298 733 329 C651 302 595 271 528 242 C462 209 427 187 378 187 C336 187 304 200 257 226 C182 266 110 292 40 333 C111 383 181 415 251 446 C298 464 338 476 379 476 C430 476 484 448 541 414 C612 370 665 346 719 329 L733 329 C672 350 615 380 546 421 C483 459 432 479 383 490 C333 479 289 467 245 449 C170 420 94 381 27 333 Z"/>
+  <path d="M27 333 L106 316 L134 338 L166 280 L136 342 C169 373 201 401 241 428 C200 405 162 373 131 345 L104 320 L43 335 Z"/>
+  <path d="M567 398 Q601 357 627 309 L603 285 L632 306 L663 319 L630 312 Q601 367 567 398 Z"/>
+  <path d="M241 255 C226 280 220 305 220 330 C220 409 284 472 379 472 C474 472 537 409 537 330 C537 304 531 279 518 255 C534 278 541 305 541 330 C541 414 470 481 379 481 C288 481 216 414 216 330 C216 304 224 277 241 255 Z"/>
+</g><g id="iris"><path d="M379.00 271.00 L379.00 212.00" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round"/><path d="M417.18 286.82 L466.68 237.32" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round"/><path d="M433.00 325.00 L509.00 325.00" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round"/><path d="M417.18 363.18 L466.68 412.68" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round"/><path d="M379.00 379.00 L379.00 446.00" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round"/><path d="M340.82 363.18 L291.32 412.68" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round"/><path d="M325.00 325.00 L248.00 325.00" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round"/><path d="M340.82 286.82 L291.32 237.32" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round"/><circle cx="379.00" cy="206.00" r="10" fill="currentColor"/><circle cx="470.92" cy="233.08" r="10" fill="currentColor"/><circle cx="515.00" cy="325.00" r="10" fill="currentColor"/><circle cx="470.92" cy="416.92" r="10" fill="currentColor"/><circle cx="379.00" cy="452.00" r="10" fill="currentColor"/><circle cx="287.08" cy="416.92" r="10" fill="currentColor"/><circle cx="242.00" cy="325.00" r="10" fill="currentColor"/><circle cx="287.08" cy="233.08" r="10" fill="currentColor"/><circle cx="379" cy="325" r="54" fill="#030907" stroke="currentColor" stroke-width="16"/></g></svg>
