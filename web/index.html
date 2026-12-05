@@ -160,6 +160,7 @@
   .flbl { margin: 9px 0 5px; font-size: 12px; color: var(--ink-2); } .flbl:first-of-type { margin-top: 2px; }
   .cd { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 3px; vertical-align: 0; }
   .gl { display: block; margin-top: 1px; font-size: 11.5px; line-height: 1.4; color: var(--ink-3); }
+  .formula { margin-top: 6px; font: 10.5px/1.55 var(--mono); color: var(--ink-3); border: 1px dashed var(--hair); border-radius: 6px; padding: 6px 8px; }
   .qsub { margin-top: 4px; font-size: 12px; line-height: 1.45; color: var(--ink-2); } .qsub a { color: var(--ink); }
   .foot { margin-top: 14px; font: 10px/1.6 var(--mono); color: var(--ink-3); letter-spacing: .03em; }
   .foot a { color: var(--ink-2); }
@@ -304,22 +305,22 @@
     <div class="stats" id="stats"></div>
     <div class="sec">
       <span class="micro">Map layers</span>
-      <button class="lay" type="button" data-layer="sites" aria-pressed="true"><span class="sw" style="color:var(--high)"></span><span><span class="t">Changed places</span><span class="s"><i class="cd" style="background:var(--high)"></i>high <i class="cd" style="background:var(--mid)"></i>medium <i class="cd" style="background:var(--unc)"></i>uncertain · dashed = big zone</span></span><span class="st"></span></button>
-      <button class="lay" type="button" data-layer="cells" aria-pressed="true"><span class="sw" style="color:#fff;border-radius:2px"></span><span><span class="t">Where to start in big zones</span><span class="s">250 m squares inside zones of 100 ha+</span></span><span class="st"></span></button>
-      <button class="lay" type="button" data-layer="rejected" aria-pressed="false"><span class="sw" style="color:var(--rej);border-style:dashed"></span><span><span class="t">Set aside: fields and soil</span><span class="s">changes the farm filter took out</span></span><span class="st"></span></button>
-      <button class="lay" type="button" data-layer="points" aria-pressed="true"><span class="sw" style="color:var(--ring);transform:rotate(45deg) scale(.78)"></span><span><span class="t">Test points</span><span class="s">known places used to check the method</span></span><span class="st"></span></button>
-      <button class="lay" type="button" data-layer="grid" aria-pressed="false" id="gridBtn" hidden><span class="sw" style="color:#338ced;background:rgba(51,140,237,.35)"></span><span><span class="t">Growth heat map</span><span class="s">new built-like surface per 0.01° cell</span></span><span class="st"></span></button>
-      <button class="lay" type="button" data-layer="hires" aria-pressed="false"><span class="sw" style="color:var(--ink-2)"></span><span><span class="t">Sharp photo, recent</span><span class="s">Esri World Imagery · for context</span></span><span class="st"></span></button>
+      <button class="lay" type="button" data-layer="sites" aria-pressed="true"><span class="sw" style="color:var(--high)"></span><span><span class="t">Candidate sites</span><span class="s">places where the ground changed · <i class="cd" style="background:var(--high)"></i>high <i class="cd" style="background:var(--mid)"></i>medium <i class="cd" style="background:var(--unc)"></i>uncertain · dashed = zone</span></span><span class="st"></span></button>
+      <button class="lay" type="button" data-layer="cells" aria-pressed="true"><span class="sw" style="color:#fff;border-radius:2px"></span><span><span class="t">Zone start cells</span><span class="s">where to start in zones of 100 ha+ · best 250 m squares</span></span><span class="st"></span></button>
+      <button class="lay" type="button" data-layer="rejected" aria-pressed="false"><span class="sw" style="color:var(--rej);border-style:dashed"></span><span><span class="t">Rejected candidates</span><span class="s">changes the farm / soil filter took out, with reason</span></span><span class="st"></span></button>
+      <button class="lay" type="button" data-layer="points" aria-pressed="true"><span class="sw" style="color:var(--ring);transform:rotate(45deg) scale(.78)"></span><span><span class="t">Reference points</span><span class="s">known places that test the method · 26 validation, 8 development (dashed)</span></span><span class="st"></span></button>
+      <button class="lay" type="button" data-layer="grid" aria-pressed="false" id="gridBtn" hidden><span class="sw" style="color:#338ced;background:rgba(51,140,237,.35)"></span><span><span class="t">Growth grid</span><span class="s">new built-like surface per 0.01° cell · market view</span></span><span class="st"></span></button>
+      <button class="lay" type="button" data-layer="hires" aria-pressed="false"><span class="sw" style="color:var(--ink-2)"></span><span><span class="t">Sub-metre reference</span><span class="s">sharp Esri World Imagery, current · capture date varies</span></span><span class="st"></span></button>
     </div>
     <div class="sec"><span class="micro">Filter the queue</span>
       <div class="flbl">Change type</div><div class="chips" id="ftype"></div>
       <div class="flbl">Confidence</div><div class="chips" id="fconf"></div></div>
     <div class="sec">
-      <span class="micro">How reliable is it?</span>
-      <button class="btn" type="button" data-pop="check">Test on known places <span id="checkSum">26 points</span></button>
-      <button class="btn" type="button" data-pop="submetre" id="subBtn" hidden>Sharp-photo check <span id="subSum">sub-metre</span></button>
-      <button class="btn" type="button" data-pop="method">How it works <span>rules · priority</span></button>
-      <button class="btn" type="button" data-pop="exports">Download the data <span>CSV · GeoPackage</span></button>
+      <span class="micro">Results and method</span>
+      <button class="btn" type="button" data-pop="check">Sample check · 26 points <span id="checkSum"></span></button>
+      <button class="btn" type="button" data-pop="submetre" id="subBtn" hidden>Sub-metre check <span id="subSum">sub-metre</span></button>
+      <button class="btn" type="button" data-pop="method">Method <span>rules · MMU · priority score</span></button>
+      <button class="btn" type="button" data-pop="exports">Export outputs <span>CSV · GeoPackage</span></button>
     </div>
     <div class="sec">
       <span class="micro">For developers, GIS and insurers</span>
@@ -333,7 +334,8 @@
 <aside class="col right">
   <div id="queueView" style="display:flex;flex-direction:column;min-height:0;flex:1">
     <div class="qhead"><b>Review queue</b><span class="micro" id="qcount"></span></div>
-    <div class="qsub">Most likely construction first: larger, more built-up and stronger changes rank higher. <a href="#" data-pop="method">How</a></div>
+    <div class="qsub">Most likely construction first: larger, more built-like and stronger changes score higher.</div>
+    <div class="formula">score = area + built-like surface + change strength + former cropland + major road + confirmation · <a href="#" data-pop="method">formula</a></div>
     <div class="qtools"><button class="chip" type="button" id="sitesOnly" aria-pressed="false" title="Hide zones of 100 ha and more from the list; their start squares stay on the map">Hide big zones</button><button class="chip vlm" type="button" id="vlmOnly" aria-pressed="false" hidden title="A local AI model looked at the sharp photos and sees a field or no change where the rule sees construction. A second opinion, not evidence">AI disagrees</button></div>
     <div class="list" id="list"></div>
   </div>
@@ -827,7 +829,7 @@ function renderList() {
     <button class="row" type="button" data-id="${p.site_id}">
       <span class="rk">#${p.priority_rank}</span>
       <span><span class="id">${p.site_id}</span> <span class="ds">· ${TYPES[p.change_type]}</span>${p.scale === 'zone' ? '<span class="smt zone" title="100 ha or more: review it by parts, starting at the white squares">ZONE</span>' : ''}${hTag(p)}<br><span class="ds">${areaText(p.area_m2)}</span>${p.vlm && p.vlm.agrees === false ? `<span class="smt vd" title="AI note (local VLM, not evidence): the model calls it ${esc(VLM_CHANGE[p.vlm.change])}">AI disagrees</span>` : ''}</span>
-      <span class="sc" title="Score ${p.score.toFixed(2)}"><i style="color:${CONF[p.confidence]}">${p.confidence}</i></span>
+      <span class="sc" title="Priority score and confidence">${p.score.toFixed(2)}<i style="color:${CONF[p.confidence]}">${p.confidence}</i></span>
     </button>`).join('') + (state.filtered.length > state.shown ? `<button class="more" type="button" id="more">Show ${fmt(Math.min(150, state.filtered.length - state.shown))} more of ${fmt(state.filtered.length - state.shown)}</button>` : '');
   $('list').querySelectorAll('.row').forEach((b) => b.addEventListener('click', () => select(b.dataset.id, true)));
   const more = $('more'); if (more) more.onclick = () => { state.shown += 150; renderList(); };
@@ -941,7 +943,7 @@ function renderCard() {
   }).join('');
   const gs = groundSay(p);
   $('card').innerHTML = `
-    <div class="ctitle"><div><h2>${p.site_id}</h2><p>Rank ${fmt(p.priority_rank)} of ${fmt(state.sites.length)}</p></div><span class="badge">requires_review</span></div>
+    <div class="ctitle"><div><h2>${p.site_id}</h2><p>Rank ${fmt(p.priority_rank)} of ${fmt(state.sites.length)} · score ${p.score.toFixed(2)}</p></div><span class="badge">requires_review</span></div>
     ${chipPair(p.site_id)}
     <dl class="kv sum">
       <dt>Change</dt><dd>${TYPES[p.change_type]}${p.scale === 'zone' ? ' <span class="smt zone">ZONE</span>' : ''}<span class="gl">${TYPE_HOW[p.change_type]}</span></dd>
@@ -950,15 +952,14 @@ function renderCard() {
       <dt>Confidence</dt><dd><span class="conf" style="color:${CONF[p.confidence]}">${p.confidence}</span><span class="gl">${confWhy(p)}</span></dd>
       <dt>Location</dt><dd>${p.lat}, ${p.lon}</dd>
     </dl>
+    <div class="h3">Why rank ${fmt(p.priority_rank)} · score ${p.score.toFixed(2)}</div>
+    ${terms}
+    <p class="note">The score is the sum of these terms; each formula is in <a href="#" data-pop="method">Method</a>.${p.s2_priority_rank !== p.priority_rank ? ` Sentinel-2 alone ranked it #${fmt(p.s2_priority_rank)} (${p.s2_confidence}).` : ''}</p>
     ${zoneBlock(p)}
     ${hiresBlock(p)}
     <details class="dtl"><summary>Details</summary>
-      <div class="h3">Why this rank</div>
+      <div class="h3">Reason, as written to the queue</div>
       <div class="text">${esc(p.priority_reason).replace(/ ha of other;/, ' ha of other change;')}</div>
-      ${terms}
-      <dl class="kv" style="margin-top:8px">
-        <dt>Score</dt><dd>${p.score.toFixed(2)}${p.s2_priority_rank !== p.priority_rank ? ` <span class="micro">Sentinel-2 alone: #${p.s2_priority_rank}, ${p.s2_confidence}</span>` : ''}</dd>
-      </dl>
       <div class="h3">Spectral evidence · Sentinel-2</div>
       <div class="text">${esc(p.evidence_note.replace(/ ?Physical change only[^.]*\./, ''))}</div>
       <dl class="kv">
@@ -1242,10 +1243,10 @@ async function init() {
   if (REPO) $('repo').innerHTML = `Code: <a href="${REPO}">${REPO.replace('https://', '')}</a>`;
   const s = meta.summary;
   $('stats').innerHTML = `
-    <div class="stat"><b>${fmt(s.sites)}</b><span>places to review</span></div>
-    <div class="stat"><b>${fmt(s.area_ha)}</b><span>hectares changed</span></div>
-    <div class="stat"><b>${fmt(s.rejected)}</b><span>set aside as fields</span></div>
-    <div class="stat"><b>1,000 m²</b><span>smallest place</span></div>`;
+    <div class="stat"><b>${fmt(s.sites)}</b><span>candidate sites to review</span></div>
+    <div class="stat"><b>${fmt(s.area_ha)}</b><span>ha changed in total</span></div>
+    <div class="stat"><b>${fmt(s.rejected)}</b><span>rejected as fields · ${fmt(s.rejected_area_ha)} ha</span></div>
+    <div class="stat"><b>1,000 m²</b><span>smallest site (MMU)</span></div>`;
 
   const b = meta.image_bounds;
   state.img1 = L.imageOverlay(DATA + 's2_2023.jpg', b, { pane: 'images', attribution: 'Contains modified Copernicus Sentinel data [2023, 2025]' });
