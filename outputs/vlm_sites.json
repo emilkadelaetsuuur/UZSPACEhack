@@ -1,0 +1,757 @@
+[
+ {
+  "site_id": "CHG-0001",
+  "priority_rank": 1,
+  "change_type": "building_footprint",
+  "rule_confidence": "high",
+  "status": "requires_review",
+  "frames": "2023-10-29|2025-11-02",
+  "vlm.change": "earthworks",
+  "vlm.visible": [
+   "bare_soil",
+   "paved_surface"
+  ],
+  "vlm.quality": "clear",
+  "vlm.agrees_with_rules": true,
+  "vlm.model": "Qwen3-VL-2B 8-bit",
+  "vlm.prompt_version": "triage_v2+quality_v1, variant A",
+  "vlm.note": "AI note (local VLM, not evidence)",
+  "vlm.quality_before": "clear"
+ },
+ {
+  "site_id": "CHG-0002",
+  "priority_rank": 2,
+  "change_type": "building_footprint",
+  "rule_confidence": "high",
+  "status": "requires_review",
+  "frames": "2023-10-29|2025-11-02",
+  "vlm.change": "demolition_only",
+  "vlm.visible": [
+   "paved_surface"
+  ],
+  "vlm.quality": "clear",
+  "vlm.agrees_with_rules": true,
+  "vlm.model": "Qwen3-VL-2B 8-bit",
+  "vlm.prompt_version": "triage_v2+quality_v1, variant A",
+  "vlm.note": "AI note (local VLM, not evidence)",
+  "vlm.quality_before": "clear"
+ },
+ {
+  "site_id": "CHG-0003",
+  "priority_rank": 3,
+  "change_type": "building_footprint",
+  "rule_confidence": "high",
+  "status": "requires_review",
+  "frames": "2023-10-29|2025-09-12",
+  "vlm.change": "unclear",
+  "vlm.visible": [],
+  "vlm.quality": "clear",
+  "vlm.agrees_with_rules": null,
+  "vlm.model": "Qwen3-VL-2B 8-bit",
+  "vlm.prompt_version": "triage_v2+quality_v1, variant A",
+  "vlm.note": "AI note (local VLM, not evidence)",
+  "vlm.quality_before": "clear"
+ },
+ {
+  "site_id": "CHG-0004",
+  "priority_rank": 4,
+  "change_type": "other",
+  "rule_confidence": "high",
+  "status": "requires_review",
+  "frames": "2023-10-29|2025-11-02",
+  "vlm.change": "demolition_only",
+  "vlm.visible": [
+   "roofed_building",
+   "foundation_or_walls",
+   "crops",
+   "trees",
+   "paved_surface"
+  ],
+  "vlm.quality": "clear",
+  "vlm.agrees_with_rules": null,
+  "vlm.model": "Qwen3-VL-2B 8-bit",
+  "vlm.prompt_version": "triage_v2+quality_v1, variant A",
+  "vlm.note": "AI note (local VLM, not evidence)",
+  "vlm.quality_before": "clear"
+ },
+ {
+  "site_id": "CHG-0006",
+  "priority_rank": 6,
+  "change_type": "other",
+  "rule_confidence": "high",
+  "status": "requires_review",
+  "frames": "2023-10-29|2025-11-02",
+  "vlm.change": "building_footprint",
+  "vlm.visible": [
+   "roofed_building",
+   "foundation_or_walls",
+   "paved_surface"
+  ],
+  "vlm.quality": "clear",
+  "vlm.agrees_with_rules": null,
+  "vlm.model": "Qwen3-VL-2B 8-bit",
+  "vlm.prompt_version": "triage_v2+quality_v1, variant A",
+  "vlm.note": "AI note (local VLM, not evidence)",
+  "vlm.quality_before": "clear"
+ },
+ {
+  "site_id": "CHG-0007",
+  "priority_rank": 7,
+  "change_type": "other",
+  "rule_confidence": "high",
+  "status": "requires_review",
+  "frames": "2023-10-29|2025-11-02",
+  "vlm.change": "demolition_only",
+  "vlm.visible": [
+   "roofed_building",
+   "foundation_or_walls",
+   "paved_surface"
+  ],
+  "vlm.quality": "clear",
+  "vlm.agrees_with_rules": null,
+  "vlm.model": "Qwen3-VL-2B 8-bit",
+  "vlm.prompt_version": "triage_v2+quality_v1, variant A",
+  "vlm.note": "AI note (local VLM, not evidence)",
+  "vlm.quality_before": "clear"
+ },
+ {
+  "site_id": "CHG-0008",
+  "priority_rank": 8,
+  "change_type": "other",
+  "rule_confidence": "high",
+  "status": "requires_review",
+  "frames": "2023-10-29|2025-11-02",
+  "vlm.change": "demolition_only",
+  "vlm.visible": [
+   "paved_surface"
+  ],
+  "vlm.quality": "clear",
+  "vlm.agrees_with_rules": null,
+  "vlm.model": "Qwen3-VL-2B 8-bit",
+  "vlm.prompt_version": "triage_v2+quality_v1, variant A",
+  "vlm.note": "AI note (local VLM, not evidence)",
+  "vlm.quality_before": "clear"
+ },
+ {
+  "site_id": "CHG-0012",
+  "priority_rank": 12,
+  "change_type": "building_footprint",
+  "rule_confidence": "high",
+  "status": "requires_review",
+  "frames": "2023-10-29|2025-11-02",
+  "vlm.change": "building_footprint",
+  "vlm.visible": [
+   "roofed_building",
+   "foundation_or_walls",
+   "paved_surface"
+  ],
+  "vlm.quality": "clear",
+  "vlm.agrees_with_rules": true,
+  "vlm.model": "Qwen3-VL-2B 8-bit",
+  "vlm.prompt_version": "triage_v2+quality_v1, variant A",
+  "vlm.note": "AI note (local VLM, not evidence)",
+  "vlm.quality_before": "clear"
+ },
+ {
+  "site_id": "CHG-0013",
+  "priority_rank": 13,
+  "change_type": "earthworks",
+  "rule_confidence": "medium",
+  "status": "requires_review",
+  "frames": "2023-03-17|2025-09-12",
+  "vlm.change": "unclear",
+  "vlm.visible": [],
+  "vlm.quality": "clear",
+  "vlm.agrees_with_rules": null,
+  "vlm.model": "Qwen3-VL-2B 8-bit",
+  "vlm.prompt_version": "triage_v2+quality_v1, variant A",
+  "vlm.note": "AI note (local VLM, not evidence)",
+  "vlm.quality_before": "clear"
+ },
+ {
+  "site_id": "CHG-0014",
+  "priority_rank": 14,
+  "change_type": "paved_surface",
+  "rule_confidence": "high",
+  "status": "requires_review",
+  "frames": "2023-10-29|2025-11-02",
+  "vlm.change": "building_footprint",
+  "vlm.visible": [
+   "roofed_building",
+   "foundation_or_walls"
+  ],
+  "vlm.quality": "clear",
+  "vlm.agrees_with_rules": true,
+  "vlm.model": "Qwen3-VL-2B 8-bit",
+  "vlm.prompt_version": "triage_v2+quality_v1, variant A",
+  "vlm.note": "AI note (local VLM, not evidence)",
+  "vlm.quality_before": "clear"
+ },
+ {
+  "site_id": "CHG-0015",
+  "priority_rank": 15,
+  "change_type": "other",
+  "rule_confidence": "high",
+  "status": "requires_review",
+  "frames": "2023-10-29|2025-11-02",
+  "vlm.change": "demolition_only",
+  "vlm.visible": [
+   "roofed_building",
+   "foundation_or_walls",
+   "paved_surface"
+  ],
+  "vlm.quality": "clear",
+  "vlm.agrees_with_rules": null,
+  "vlm.model": "Qwen3-VL-2B 8-bit",
+  "vlm.prompt_version": "triage_v2+quality_v1, variant A",
+  "vlm.note": "AI note (local VLM, not evidence)",
+  "vlm.quality_before": "clear"
+ },
+ {
+  "site_id": "CHG-0016",
+  "priority_rank": 16,
+  "change_type": "other",
+  "rule_confidence": "medium",
+  "status": "requires_review",
+  "frames": "2023-10-05|2025-09-12",
+  "vlm.change": "unclear",
+  "vlm.visible": [],
+  "vlm.quality": "clear",
+  "vlm.agrees_with_rules": null,
+  "vlm.model": "Qwen3-VL-2B 8-bit",
+  "vlm.prompt_version": "triage_v2+quality_v1, variant A",
+  "vlm.note": "AI note (local VLM, not evidence)",
+  "vlm.quality_before": "clear"
+ },
+ {
+  "site_id": "CHG-0017",
+  "priority_rank": 17,
+  "change_type": "earthworks",
+  "rule_confidence": "medium",
+  "status": "requires_review",
+  "frames": "2023-03-17|2025-09-12",
+  "vlm.change": "agriculture_or_bare_soil",
+  "vlm.visible": [
+   "bare_soil",
+   "crops"
+  ],
+  "vlm.quality": "clear",
+  "vlm.agrees_with_rules": false,
+  "vlm.model": "Qwen3-VL-2B 8-bit",
+  "vlm.prompt_version": "triage_v2+quality_v1, variant A",
+  "vlm.note": "AI note (local VLM, not evidence)",
+  "vlm.quality_before": "clear"
+ },
+ {
+  "site_id": "CHG-0018",
+  "priority_rank": 18,
+  "change_type": "other",
+  "rule_confidence": "high",
+  "status": "requires_review",
+  "frames": "2023-03-17|2025-09-12",
+  "vlm.change": "demolition_only",
+  "vlm.visible": [
+   "roofed_building",
+   "foundation_or_walls",
+   "bare_soil",
+   "crops",
+   "trees",
+   "paved_surface"
+  ],
+  "vlm.quality": "clear",
+  "vlm.agrees_with_rules": null,
+  "vlm.model": "Qwen3-VL-2B 8-bit",
+  "vlm.prompt_version": "triage_v2+quality_v1, variant A",
+  "vlm.note": "AI note (local VLM, not evidence)",
+  "vlm.quality_before": "clear"
+ },
+ {
+  "site_id": "CHG-0019",
+  "priority_rank": 19,
+  "change_type": "other",
+  "rule_confidence": "high",
+  "status": "requires_review",
+  "frames": "2023-10-29|2025-11-02",
+  "vlm.change": "earthworks",
+  "vlm.visible": [
+   "bare_soil",
+   "paved_surface"
+  ],
+  "vlm.quality": "clear",
+  "vlm.agrees_with_rules": null,
+  "vlm.model": "Qwen3-VL-2B 8-bit",
+  "vlm.prompt_version": "triage_v2+quality_v1, variant A",
+  "vlm.note": "AI note (local VLM, not evidence)",
+  "vlm.quality_before": "clear"
+ },
+ {
+  "site_id": "CHG-0020",
+  "priority_rank": 20,
+  "change_type": "paved_surface",
+  "rule_confidence": "high",
+  "status": "requires_review",
+  "frames": "2023-10-29|2025-11-02",
+  "vlm.change": "earthworks",
+  "vlm.visible": [
+   "bare_soil",
+   "paved_surface"
+  ],
+  "vlm.quality": "clear",
+  "vlm.agrees_with_rules": true,
+  "vlm.model": "Qwen3-VL-2B 8-bit",
+  "vlm.prompt_version": "triage_v2+quality_v1, variant A",
+  "vlm.note": "AI note (local VLM, not evidence)",
+  "vlm.quality_before": "clear"
+ },
+ {
+  "site_id": "CHG-0021",
+  "priority_rank": 21,
+  "change_type": "other",
+  "rule_confidence": "medium",
+  "status": "requires_review",
+  "frames": "2023-10-05|2025-09-01",
+  "vlm.change": "agriculture_or_bare_soil",
+  "vlm.visible": [
+   "crops",
+   "paved_surface"
+  ],
+  "vlm.quality": "clear",
+  "vlm.agrees_with_rules": null,
+  "vlm.model": "Qwen3-VL-2B 8-bit",
+  "vlm.prompt_version": "triage_v2+quality_v1, variant A",
+  "vlm.note": "AI note (local VLM, not evidence)",
+  "vlm.quality_before": "clear"
+ },
+ {
+  "site_id": "CHG-0022",
+  "priority_rank": 22,
+  "change_type": "building_footprint",
+  "rule_confidence": "high",
+  "status": "requires_review",
+  "frames": "2023-10-29|2025-11-02",
+  "vlm.change": "demolition_only",
+  "vlm.visible": [
+   "roofed_building",
+   "foundation_or_walls",
+   "trees",
+   "paved_surface"
+  ],
+  "vlm.quality": "clear",
+  "vlm.agrees_with_rules": true,
+  "vlm.model": "Qwen3-VL-2B 8-bit",
+  "vlm.prompt_version": "triage_v2+quality_v1, variant A",
+  "vlm.note": "AI note (local VLM, not evidence)",
+  "vlm.quality_before": "clear"
+ },
+ {
+  "site_id": "CHG-0023",
+  "priority_rank": 23,
+  "change_type": "building_footprint",
+  "rule_confidence": "high",
+  "status": "requires_review",
+  "frames": "2023-10-29|2025-09-12",
+  "vlm.change": "earthworks",
+  "vlm.visible": [
+   "paved_surface"
+  ],
+  "vlm.quality": "clear",
+  "vlm.agrees_with_rules": true,
+  "vlm.model": "Qwen3-VL-2B 8-bit",
+  "vlm.prompt_version": "triage_v2+quality_v1, variant A",
+  "vlm.note": "AI note (local VLM, not evidence)",
+  "vlm.quality_before": "clear"
+ },
+ {
+  "site_id": "CHG-0024",
+  "priority_rank": 24,
+  "change_type": "other",
+  "rule_confidence": "medium",
+  "status": "requires_review",
+  "frames": "",
+  "vlm.change": null,
+  "vlm.visible": [],
+  "vlm.quality": null,
+  "vlm.agrees_with_rules": null,
+  "vlm.model": "Qwen3-VL-2B 8-bit",
+  "vlm.prompt_version": null,
+  "vlm.note": "no high-resolution before/after pair; model not run"
+ },
+ {
+  "site_id": "CHG-0025",
+  "priority_rank": 25,
+  "change_type": "earthworks",
+  "rule_confidence": "medium",
+  "status": "requires_review",
+  "frames": "2023-03-17|2025-09-01",
+  "vlm.change": "agriculture_or_bare_soil",
+  "vlm.visible": [
+   "crops",
+   "trees"
+  ],
+  "vlm.quality": "clear",
+  "vlm.agrees_with_rules": false,
+  "vlm.model": "Qwen3-VL-2B 8-bit",
+  "vlm.prompt_version": "triage_v2+quality_v1, variant A",
+  "vlm.note": "AI note (local VLM, not evidence)",
+  "vlm.quality_before": "clear"
+ },
+ {
+  "site_id": "CHG-0027",
+  "priority_rank": 27,
+  "change_type": "earthworks",
+  "rule_confidence": "medium",
+  "status": "requires_review",
+  "frames": "2023-10-29|2025-11-02",
+  "vlm.change": "agriculture_or_bare_soil",
+  "vlm.visible": [
+   "bare_soil",
+   "crops"
+  ],
+  "vlm.quality": "clear",
+  "vlm.agrees_with_rules": false,
+  "vlm.model": "Qwen3-VL-2B 8-bit",
+  "vlm.prompt_version": "triage_v2+quality_v1, variant A",
+  "vlm.note": "AI note (local VLM, not evidence)",
+  "vlm.quality_before": "clear"
+ },
+ {
+  "site_id": "CHG-0029",
+  "priority_rank": 29,
+  "change_type": "other",
+  "rule_confidence": "medium",
+  "status": "requires_review",
+  "frames": "2023-03-17|2025-09-12",
+  "vlm.change": "agriculture_or_bare_soil",
+  "vlm.visible": [
+   "crops",
+   "trees"
+  ],
+  "vlm.quality": "clear",
+  "vlm.agrees_with_rules": null,
+  "vlm.model": "Qwen3-VL-2B 8-bit",
+  "vlm.prompt_version": "triage_v2+quality_v1, variant A",
+  "vlm.note": "AI note (local VLM, not evidence)",
+  "vlm.quality_before": "clear"
+ },
+ {
+  "site_id": "CHG-0030",
+  "priority_rank": 30,
+  "change_type": "paved_surface",
+  "rule_confidence": "medium",
+  "status": "requires_review",
+  "frames": "2023-10-29|2025-11-02",
+  "vlm.change": "unclear",
+  "vlm.visible": [],
+  "vlm.quality": "clear",
+  "vlm.agrees_with_rules": null,
+  "vlm.model": "Qwen3-VL-2B 8-bit",
+  "vlm.prompt_version": "triage_v2+quality_v1, variant A",
+  "vlm.note": "AI note (local VLM, not evidence)",
+  "vlm.quality_before": "clear"
+ },
+ {
+  "site_id": "CHG-0032",
+  "priority_rank": 32,
+  "change_type": "other",
+  "rule_confidence": "medium",
+  "status": "requires_review",
+  "frames": "2023-10-29|2025-09-10",
+  "vlm.change": "agriculture_or_bare_soil",
+  "vlm.visible": [
+   "crops",
+   "trees"
+  ],
+  "vlm.quality": "clear",
+  "vlm.agrees_with_rules": null,
+  "vlm.model": "Qwen3-VL-2B 8-bit",
+  "vlm.prompt_version": "triage_v2+quality_v1, variant A",
+  "vlm.note": "AI note (local VLM, not evidence)",
+  "vlm.quality_before": "clear"
+ },
+ {
+  "site_id": "CHG-0033",
+  "priority_rank": 33,
+  "change_type": "earthworks",
+  "rule_confidence": "medium",
+  "status": "requires_review",
+  "frames": "2023-10-29|2025-11-02",
+  "vlm.change": "agriculture_or_bare_soil",
+  "vlm.visible": [
+   "crops",
+   "trees"
+  ],
+  "vlm.quality": "clear",
+  "vlm.agrees_with_rules": false,
+  "vlm.model": "Qwen3-VL-2B 8-bit",
+  "vlm.prompt_version": "triage_v2+quality_v1, variant A",
+  "vlm.note": "AI note (local VLM, not evidence)",
+  "vlm.quality_before": "clear"
+ },
+ {
+  "site_id": "CHG-0034",
+  "priority_rank": 34,
+  "change_type": "other",
+  "rule_confidence": "medium",
+  "status": "requires_review",
+  "frames": "2023-10-05|2025-09-01",
+  "vlm.change": "unclear",
+  "vlm.visible": [],
+  "vlm.quality": "clear",
+  "vlm.agrees_with_rules": null,
+  "vlm.model": "Qwen3-VL-2B 8-bit",
+  "vlm.prompt_version": "triage_v2+quality_v1, variant A",
+  "vlm.note": "AI note (local VLM, not evidence)",
+  "vlm.quality_before": "clear"
+ },
+ {
+  "site_id": "CHG-0035",
+  "priority_rank": 35,
+  "change_type": "other",
+  "rule_confidence": "high",
+  "status": "requires_review",
+  "frames": "2023-10-05|2025-09-12",
+  "vlm.change": "earthworks",
+  "vlm.visible": [
+   "bare_soil"
+  ],
+  "vlm.quality": "clear",
+  "vlm.agrees_with_rules": null,
+  "vlm.model": "Qwen3-VL-2B 8-bit",
+  "vlm.prompt_version": "triage_v2+quality_v1, variant A",
+  "vlm.note": "AI note (local VLM, not evidence)",
+  "vlm.quality_before": "clear"
+ },
+ {
+  "site_id": "CHG-0036",
+  "priority_rank": 36,
+  "change_type": "other",
+  "rule_confidence": "high",
+  "status": "requires_review",
+  "frames": "2023-10-29|2025-11-02",
+  "vlm.change": "building_footprint",
+  "vlm.visible": [
+   "roofed_building",
+   "foundation_or_walls",
+   "bare_soil",
+   "crops",
+   "trees",
+   "paved_surface"
+  ],
+  "vlm.quality": "clear",
+  "vlm.agrees_with_rules": null,
+  "vlm.model": "Qwen3-VL-2B 8-bit",
+  "vlm.prompt_version": "triage_v2+quality_v1, variant A",
+  "vlm.note": "AI note (local VLM, not evidence)",
+  "vlm.quality_before": "clear"
+ },
+ {
+  "site_id": "CHG-0037",
+  "priority_rank": 37,
+  "change_type": "paved_surface",
+  "rule_confidence": "high",
+  "status": "requires_review",
+  "frames": "2023-10-29|2025-11-02",
+  "vlm.change": "earthworks",
+  "vlm.visible": [
+   "machinery",
+   "bare_soil"
+  ],
+  "vlm.quality": "clear",
+  "vlm.agrees_with_rules": true,
+  "vlm.model": "Qwen3-VL-2B 8-bit",
+  "vlm.prompt_version": "triage_v2+quality_v1, variant A",
+  "vlm.note": "AI note (local VLM, not evidence)",
+  "vlm.quality_before": "clear"
+ },
+ {
+  "site_id": "CHG-0038",
+  "priority_rank": 38,
+  "change_type": "earthworks",
+  "rule_confidence": "medium",
+  "status": "requires_review",
+  "frames": "2023-03-17|2025-09-12",
+  "vlm.change": "agriculture_or_bare_soil",
+  "vlm.visible": [
+   "crops",
+   "trees",
+   "paved_surface"
+  ],
+  "vlm.quality": "clear",
+  "vlm.agrees_with_rules": false,
+  "vlm.model": "Qwen3-VL-2B 8-bit",
+  "vlm.prompt_version": "triage_v2+quality_v1, variant A",
+  "vlm.note": "AI note (local VLM, not evidence)",
+  "vlm.quality_before": "clear"
+ },
+ {
+  "site_id": "CHG-0039",
+  "priority_rank": 39,
+  "change_type": "other",
+  "rule_confidence": "high",
+  "status": "requires_review",
+  "frames": "2023-10-29|2025-11-02",
+  "vlm.change": "demolition_only",
+  "vlm.visible": [
+   "roofed_building",
+   "foundation_or_walls",
+   "paved_surface"
+  ],
+  "vlm.quality": "clear",
+  "vlm.agrees_with_rules": null,
+  "vlm.model": "Qwen3-VL-2B 8-bit",
+  "vlm.prompt_version": "triage_v2+quality_v1, variant A",
+  "vlm.note": "AI note (local VLM, not evidence)",
+  "vlm.quality_before": "clear"
+ },
+ {
+  "site_id": "CHG-0040",
+  "priority_rank": 40,
+  "change_type": "other",
+  "rule_confidence": "high",
+  "status": "requires_review",
+  "frames": "2023-03-17|2025-09-01",
+  "vlm.change": "earthworks",
+  "vlm.visible": [
+   "bare_soil"
+  ],
+  "vlm.quality": "clear",
+  "vlm.agrees_with_rules": null,
+  "vlm.model": "Qwen3-VL-2B 8-bit",
+  "vlm.prompt_version": "triage_v2+quality_v1, variant A",
+  "vlm.note": "AI note (local VLM, not evidence)",
+  "vlm.quality_before": "clear"
+ },
+ {
+  "site_id": "CHG-0041",
+  "priority_rank": 41,
+  "change_type": "building_footprint",
+  "rule_confidence": "high",
+  "status": "requires_review",
+  "frames": "2023-10-29|2025-09-12",
+  "vlm.change": "earthworks",
+  "vlm.visible": [
+   "bare_soil"
+  ],
+  "vlm.quality": "clear",
+  "vlm.agrees_with_rules": true,
+  "vlm.model": "Qwen3-VL-2B 8-bit",
+  "vlm.prompt_version": "triage_v2+quality_v1, variant A",
+  "vlm.note": "AI note (local VLM, not evidence)",
+  "vlm.quality_before": "clear"
+ },
+ {
+  "site_id": "CHG-0042",
+  "priority_rank": 42,
+  "change_type": "paved_surface",
+  "rule_confidence": "medium",
+  "status": "requires_review",
+  "frames": "2023-10-29|2025-11-02",
+  "vlm.change": "demolition_only",
+  "vlm.visible": [
+   "roofed_building",
+   "foundation_or_walls",
+   "machinery",
+   "bare_soil"
+  ],
+  "vlm.quality": "clear",
+  "vlm.agrees_with_rules": true,
+  "vlm.model": "Qwen3-VL-2B 8-bit",
+  "vlm.prompt_version": "triage_v2+quality_v1, variant A",
+  "vlm.note": "AI note (local VLM, not evidence)",
+  "vlm.quality_before": "clear"
+ },
+ {
+  "site_id": "CHG-0044",
+  "priority_rank": 44,
+  "change_type": "other",
+  "rule_confidence": "high",
+  "status": "requires_review",
+  "frames": "2023-10-29|2025-09-12",
+  "vlm.change": "earthworks",
+  "vlm.visible": [
+   "paved_surface"
+  ],
+  "vlm.quality": "clear",
+  "vlm.agrees_with_rules": null,
+  "vlm.model": "Qwen3-VL-2B 8-bit",
+  "vlm.prompt_version": "triage_v2+quality_v1, variant A",
+  "vlm.note": "AI note (local VLM, not evidence)",
+  "vlm.quality_before": "clear"
+ },
+ {
+  "site_id": "CHG-0045",
+  "priority_rank": 45,
+  "change_type": "earthworks",
+  "rule_confidence": "medium",
+  "status": "requires_review",
+  "frames": "2023-10-29|2025-11-02",
+  "vlm.change": "agriculture_or_bare_soil",
+  "vlm.visible": [
+   "crops",
+   "trees"
+  ],
+  "vlm.quality": "clear",
+  "vlm.agrees_with_rules": false,
+  "vlm.model": "Qwen3-VL-2B 8-bit",
+  "vlm.prompt_version": "triage_v2+quality_v1, variant A",
+  "vlm.note": "AI note (local VLM, not evidence)",
+  "vlm.quality_before": "clear"
+ },
+ {
+  "site_id": "CHG-0046",
+  "priority_rank": 46,
+  "change_type": "earthworks",
+  "rule_confidence": "medium",
+  "status": "requires_review",
+  "frames": "2023-10-29|2025-09-12",
+  "vlm.change": "agriculture_or_bare_soil",
+  "vlm.visible": [
+   "crops",
+   "trees"
+  ],
+  "vlm.quality": "clear",
+  "vlm.agrees_with_rules": false,
+  "vlm.model": "Qwen3-VL-2B 8-bit",
+  "vlm.prompt_version": "triage_v2+quality_v1, variant A",
+  "vlm.note": "AI note (local VLM, not evidence)",
+  "vlm.quality_before": "clear"
+ },
+ {
+  "site_id": "CHG-0047",
+  "priority_rank": 47,
+  "change_type": "other",
+  "rule_confidence": "high",
+  "status": "requires_review",
+  "frames": "2023-10-29|2025-11-02",
+  "vlm.change": "earthworks",
+  "vlm.visible": [
+   "machinery",
+   "bare_soil"
+  ],
+  "vlm.quality": "clear",
+  "vlm.agrees_with_rules": null,
+  "vlm.model": "Qwen3-VL-2B 8-bit",
+  "vlm.prompt_version": "triage_v2+quality_v1, variant A",
+  "vlm.note": "AI note (local VLM, not evidence)",
+  "vlm.quality_before": "clear"
+ },
+ {
+  "site_id": "CHG-0048",
+  "priority_rank": 48,
+  "change_type": "earthworks",
+  "rule_confidence": "medium",
+  "status": "requires_review",
+  "frames": "2023-03-17|2025-09-12",
+  "vlm.change": "agriculture_or_bare_soil",
+  "vlm.visible": [
+   "bare_soil",
+   "crops"
+  ],
+  "vlm.quality": "clear",
+  "vlm.agrees_with_rules": false,
+  "vlm.model": "Qwen3-VL-2B 8-bit",
+  "vlm.prompt_version": "triage_v2+quality_v1, variant A",
+  "vlm.note": "AI note (local VLM, not evidence)",
+  "vlm.quality_before": "clear"
+ }
+]

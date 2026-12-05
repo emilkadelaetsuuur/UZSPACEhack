@@ -1,0 +1,7 @@
+# AI note (optional; newtashkent/vlm.py, run_vlm.py, vlm_chips.py): a local vision-language model as a second opinion.
+# The model runs in a llama.cpp server (llama-server, CUDA build) with Qwen3VL-2B-Instruct-Q8_0.gguf and
+# mmproj-Qwen3VL-2B-Instruct-F16.gguf; the weights are not in the repository. Set VLM_BASE_URL if the server is not on
+# localhost:8080. build_web_data.py only reads outputs/vlm_sites.json and needs none of this.
+# Package versions of the team's run were not recorded.
+requests
+pillow

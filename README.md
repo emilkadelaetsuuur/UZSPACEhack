@@ -250,6 +250,7 @@ The ladder runs after the frozen Sentinel-2 run.
 | People and owners | Sites are physical places. No names, addresses, cadastral numbers or owner links in the data or on the map. Sub-metre cut-outs show the place, never people |
 | Permit records | None used; the absence of a record never changes a status |
 | OSM | Context only (road distance term); "not in OSM" is never evidence |
+| AI note | The local vision-language model (section 6.2) is shown as "AI note (local VLM, not evidence)" and never changes confidence, rank or status |
 
 ### 4.10 Data sources and licences
 
@@ -352,6 +353,15 @@ python -m venv .venv-hires                                                      
    python newtashkent/build_api.py        # api/v1/ (generated, not committed)
    ```
 
+9. **AI note** (optional, section 6.2; needs the sub-metre chips, which are not committed, and a local model server):
+
+   ```bash
+   python newtashkent/run_vlm.py sites    # outputs/vlm_sites.json and .csv; the defaults are the frozen settings
+   python newtashkent/build_web_data.py   # joins the answers to the current queue by site_id
+   ```
+
+   `build_web_data.py` only reads `outputs/vlm_sites.json` and `outputs/vlm_benchmark.csv`; without them the map simply has no AI notes.
+
 ### 6.1 Extensions: market view and data API
 
 These two are built on top of the core task for developers, investors, GIS companies and insurers. They are not part of the brief's deliverables, they never change the queue, the sites or the sample check, and every site keeps `status = requires_review`.
@@ -375,6 +385,30 @@ These two are built on top of the core task for developers, investors, GIS compa
 
 [`newtashkent/api_client.py`](newtashkent/api_client.py) (standard library only) answers the insurer's question "which candidate sites lie within R metres of this point?": `python newtashkent/api_client.py 41.3244 69.4289 500`. On that example it returns 19 sites within 500 m, nearest first; the point lies inside CHG-0006. The `hires_*` fields derive from Esri World Imagery Wayback, whose terms apply to their use.
 
+### 6.2 AI note: local vision-language model (not evidence)
+
+A second opinion on the sub-metre pair, built and run by the team, shown in the site card as **AI note (local VLM, not evidence)** and as a **Rules ≠ VLM** filter above the queue. It never detects changes, never removes a site and never changes `confidence`, `priority_rank` or `status = requires_review`.
+
+- **Model.** Qwen3-VL-2B 8-bit (GGUF Q8_0 with an F16 vision projector), run offline with llama.cpp `llama-server`; no cloud API, weights not in the repository. Temperature 0, seed 42, at most 64 new tokens.
+- **Question.** Closed-set answers on the before/after chips of a site (Esri World Imagery Wayback, capture dates per chip, [`newtashkent/vlm_chips.py`](newtashkent/vlm_chips.py)): the main change inside the red outline (`building_footprint`, `paved_surface`, `earthworks`, `road`, `agriculture_or_bare_soil`, `demolition_only`, `vegetation_only`, `no_visible_change` or `unclear`), what is visible afterwards, and whether the ground is clearly visible. Prompts: [`newtashkent/vlm.py`](newtashkent/vlm.py); every answer is cached in `outputs/vlm_cache.jsonl`.
+- **Check.** The first four answers count as `construction_change`, the next four as `unchanged`; points labelled uncertain are not scored ([`outputs/vlm_benchmark.csv`](outputs/vlm_benchmark.csv), per point in `outputs/vlm_*_details.csv`):
+
+  | Points | Answers by | Scored | Match | Mismatch | Unclear |
+  |---|---|---|---|---|---|
+  | development (8) | Qwen3-VL-2B triage_v1, A: two images | 7 | 4 | 3 | 0 |
+  | development (8) | Qwen3-VL-2B triage_v1, B: one stitched image | 7 | 4 | 3 | 0 |
+  | development (8) | **Sentinel-2 rule** | 7 | 6 | 1 | 0 |
+  | development (8) | Qwen3-VL-2B triage_v2, A: two images **(frozen)** | 7 | 7 | 0 | 0 |
+  | development (8) | Qwen3-VL-2B triage_v2, B: one stitched image | 7 | 5 | 2 | 0 |
+  | validation (26), once after the freeze | Qwen3-VL-2B triage_v2, A: two images **(frozen)** | 20 | 8 | 12 | 0 |
+  | validation (26), once after the freeze | **Sentinel-2 rule** | 20 | 18 | 2 | 0 |
+
+  The prompt was chosen on the development points (`triage_v2` replaced `triage_v1`, which made the model copy the answer template), so that score is optimistic. The validation run was made once, after the choice. Seven and twenty points are very few: none of these is an accuracy for the area.
+- **Decision.** The model is far below the rule on the validation points, so it stays a note and touches nothing in the queue.
+- **Coverage.** The model ran on the first 40 sites of the queue before the evidence ladder re-ranked it: 40 sites have a note, 39 with an answer (1 without a before/after pair; 5 answers `unclear`, no valid answer after one retry). 33 of the current first 40 have a note; not covered: CHG-0005, CHG-0009, CHG-0010, CHG-0011, CHG-0026, CHG-0028, CHG-0031. The rank and confidence columns of `outputs/vlm_sites.csv` are those at the run; the map joins the answers to the current queue by `site_id` and recomputes the agreement against the current change type.
+- **Disagreements.** 8 sites (CHG-0017, CHG-0025, CHG-0027, CHG-0033, CHG-0038, CHG-0045, CHG-0046, CHG-0048). The rule types them `earthworks` (8); the model answers `agriculture_or_bare_soil` (8). 3 of them (CHG-0027, CHG-0033, CHG-0045) are *earthworks only* in the sub-metre check (section 4.7): at a glance, earthworks, a quarry and a harvested field look alike, the same confusion as DEV-03 and VAL-07.
+- **Known weakness.** `demolition_only` came on 6 of the 11 answered sites where the roof model found new roofs, and on the unchanged development points DEV-05 and DEV-06 (scored as matches by the mapping, with a wrong description). The card says so next to that answer.
+
 ## 7. Use of AI
 
 - **Code and text.** Almost all code and text in this repository was written by **Claude (Anthropic), used as a coding agent** from the team's instructions, the organisers' brief and the team's task brief. That includes:
@@ -391,6 +425,7 @@ These two are built on top of the core task for developers, investors, GIS compa
   *TODO: the team adds what it reviewed or changed by hand.*
 - **The core method uses no machine learning.** It is spectral indices, fixed thresholds and geometry, so every number in the Sentinel-2 queue can be traced to a line of code.
 - **The sub-metre step uses one neural network:** the ResNet-18 roof model. It was fine-tuned before the hackathon by an agent-written pipeline on sub-metre imagery of other districts (section "What existed before the start"). In this repository it only answers "is there a roof in this 10 m cell" on archive images; every count and date is computed from those answers by geometry and fixed rules.
+- **The AI note uses a local vision-language model** (section 6.2). The team built the chips, ran the model and took the decision to keep it out of the queue. Its scripts came to this repository from the team on 2026-12-05; the agent changed only the paths, the defaults (the frozen settings) and an import, and joined the answers to the map.
 - **No AI-generated text or image is used as evidence** for any site.
 
 ---
@@ -412,13 +447,14 @@ The hackathon platform opened on 2026-12-05 at 12:00 (UTC+5). Everything in the 
 | Web map for the core task: `newtashkent/build_web_data.py`, `web/index.html`, `data/newtashkent/` | |
 | Evidence ladder: `zones.py`, `hires.py`, `ladder.py`, `filter_trial.py` and their files in `outputs/` and `data/newtashkent_hires/` | 2026-12-05 evening |
 | Ground cover, market view and data API: `ground.py`, `market.py`, `build_api.py`, `api_client.py`, `outputs/market_*` | 2026-12-05 evening |
+| AI note (local VLM): `vlm.py`, `run_vlm.py`, `vlm_chips.py`, `outputs/vlm_*` | 2026-12-05, by the team |
 | This README, `.gitignore`, `newtashkent/requirements*.txt` | |
 
 ## Repository layout
 
 ```
-newtashkent/             core task, evidence ladder, market view and data API: scripts and requirements
-outputs/                 required files, run summaries, ladder and market files (written by the scripts)
+newtashkent/             core task, evidence ladder, market view, data API and AI note: scripts and requirements
+outputs/                 required files, run summaries, ladder, market and AI-note files (written by the scripts)
 api/v1/                  static data API, generated by build_api.py (not committed)
 web/index.html           review queue map
 data/newtashkent/        web-map data generated from the pack and outputs/

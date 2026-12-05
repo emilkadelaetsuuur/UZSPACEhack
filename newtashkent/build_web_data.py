@@ -12,7 +12,9 @@ Reads the data pack and the files written by detect_changes.py, zones.py and lad
                              capacity or permission to build.
   meta.json                  image bounds, run summary, parameters, sample-check rows, dev-point rows
   sites.geojson              site polygons (EPSG:4326) with queue fields; outlines smoothed for display (outline.py),
-                             the exact 10 m pixel polygons stay in outputs/candidate_sites.gpkg
+                             the exact 10 m pixel polygons stay in outputs/candidate_sites.gpkg. Where run_vlm.py left an
+                             answer (outputs/vlm_sites.json), the site gets an AI note (local VLM, not evidence) and
+                             meta.json its counts and benchmark; the note never changes confidence, rank or status
   zone_cells.geojson         start cells of the zones (outputs/zone_cells.csv) as points
   rejected.geojson           patches removed by the farm/soil filter, with the reason
   points.geojson             26 validation points and 8 development points with their categories
@@ -38,7 +40,9 @@ from rasterio.windows import Window
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import detect_changes as dc  # noqa: E402  (same constants and the same sample-check function)
 import outline  # noqa: E402
+import vlm  # noqa: E402  (AI note: agrees_with_rules only; no model call)
 from ground import GROUND, ground_classes  # noqa: E402  (ground cover: the rule's surface classes, shared with market.py)
+from run_vlm import FROZEN  # noqa: E402
 
 ROOT = dc.ROOT
 PACK = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else dc.PACK
@@ -127,6 +131,57 @@ def web_classes(cls, profile, path, upscale=UPSCALE):
     west, south, east, north = warp.transform_bounds("EPSG:3857", "EPSG:4326",
                                                      *rasterio.transform.array_bounds(dh, dw, dst_transform))
     return [[round(south, 6), round(west, 6)], [round(north, 6), round(east, 6)]]
+
+
+def vlm_notes(sites):
+    """AI note per site from run_vlm.py (outputs/vlm_sites.json), or None. Shown as "AI note (local VLM, not evidence)":
+    it never changes confidence, rank or status. The model ran on the top 40 before the evidence ladder re-ranked the
+    queue, so agreement is recomputed against the current change_type; the file's own rank columns are not used."""
+    path = OUT / "vlm_sites.json"
+    if not path.exists():
+        return [None] * len(sites)
+    answers = {o["site_id"]: o for o in json.loads(path.read_text(encoding="utf-8"))}
+    unknown = set(answers) - set(sites["site_id"])
+    if unknown:
+        raise RuntimeError(f"AI notes for sites not in the queue: {sorted(unknown)}")
+    notes = []
+    for site_id, change_type in zip(sites["site_id"], sites["change_type"]):
+        o = answers.get(site_id)
+        frames = (o or {}).get("frames") or ""
+        notes.append(None if o is None else {
+            "change": o.get("vlm.change"), "visible": o.get("vlm.visible") or [],
+            "quality": [o.get("vlm.quality_before"), o.get("vlm.quality")], "frames": frames.split("|") if frames else [],
+            "agrees": vlm.agrees_with_rules(change_type, o.get("vlm.change")),
+            "model": o.get("vlm.model"), "prompt": o.get("vlm.prompt_version"), "note": o.get("vlm.note")})
+    return notes
+
+
+def vlm_summary(sites):
+    """Counts for the map: answers, disagreements, coverage of the current top 40, and the benchmark of the frozen
+    prompt against the Sentinel-2 rule (outputs/vlm_benchmark.csv, written by run_vlm.py)."""
+    notes = sites["vlm"]
+    if not notes.notna().any():
+        return None
+    bench = pd.read_csv(OUT / "vlm_benchmark.csv")
+    frozen = f"{FROZEN['prompt']}, {FROZEN['variant']}:"
+
+    def score(part, variant):
+        r = bench[bench["set"].str.startswith(part) & bench["variant"].str.contains(variant, regex=False)]
+        if len(r) != 1:
+            raise RuntimeError(f"vlm_benchmark.csv: expected one row for {part} / {variant}")
+        return {"match": int(r["match"].iloc[0]), "n": int(r["n"].iloc[0])}
+    top = sites.nsmallest(TOP_CHIPS, "priority_rank")
+    first = next(n for n in notes if n is not None and n["prompt"])
+    # the model's "demolition only" on sites where the roof model found new roofs (a known weakness, shown in the card)
+    roofs = [n for n, h in zip(notes, sites["hires_status"]) if n is not None and n["change"] and h == "new_structures"]
+    return {"model": first["model"], "prompt": first["prompt"], "sites": int(notes.notna().sum()),
+            "demolition_on_new_roofs": [sum(n["change"] == "demolition_only" for n in roofs), len(roofs)],
+            "ran": int(sum(n is not None and n["change"] is not None for n in notes)),
+            "disagree": [s for s, n in zip(sites["site_id"], notes) if n is not None and n["agrees"] is False],
+            "top": TOP_CHIPS, "top_covered": int(top["vlm"].notna().sum()),
+            "top_missing": top.loc[top["vlm"].isna(), "site_id"].tolist(),
+            "dev": {"vlm": score("dev_examples", frozen), "rule": score("dev_examples", "Sentinel-2 rule")},
+            "val": {"vlm": score("validation_points", frozen), "rule": score("validation_points", "Sentinel-2 rule")}}
 
 
 def rounded(node):
@@ -244,7 +299,8 @@ def run():
             "evidence_note", "priority_terms", "built_frac", "crop1_frac", "bare_frac", "mag", "d_ndvi", "d_ndbi", "d_bsi",
             "d_vis", "road_m", "status", "sensors_used", "scale", "s2_priority_rank", "s2_score", "s2_confidence",
             "hires_status", "hires_new_structures", "hires_before", "hires_after", "hires_first_seen_after",
-            "hires_first_seen_before", "hires_scope", "ground_2023", "ground_2025"]
+            "hires_first_seen_before", "hires_scope", "ground_2023", "ground_2025", "vlm"]
+    sites["vlm"] = vlm_notes(sites)
     write_geojson(sites, WEB / "sites.geojson", keep)
     cells = pd.read_csv(OUT / "zone_cells.csv")
     (WEB / "zone_cells.geojson").write_text(json.dumps({"type": "FeatureCollection", "features": [
@@ -293,7 +349,7 @@ def run():
         "aoi": "New Tashkent (Yangi Toshkent), Eastern Perimeter of Tashkent", "aoi_km2": 527.0, "crs": dc.CRS,
         "period_1": dc.PERIOD_1, "period_2": dc.PERIOD_2,
         "scenes": ["S2B_MSIL2A_20230817T061639_R034_T42TWL_20241023T145543", "S2B_MSIL2A_20250816T061629_R034_T42TWL_20250816T083133"],
-        "image_bounds": bounds, "chips": chips, "chip_tops": TOP_CHIPS, "ground": ground,
+        "image_bounds": bounds, "chips": chips, "chip_tops": TOP_CHIPS, "ground": ground, "vlm": vlm_summary(sites),
         "display": {"bands": "B04, B03, B02", "stretch_percentiles": STRETCH_PCT, "gamma": GAMMA, "upscale": UPSCALE,
                     "stretch_limits": [[round(lo, 4), round(hi, 4)] for lo, hi in limits]},
         "summary": run_summary,

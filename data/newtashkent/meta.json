@@ -167,6 +167,57 @@
   },
   "v": "ae7fee1fe7"
  },
+ "vlm": {
+  "model": "Qwen3-VL-2B 8-bit",
+  "prompt": "triage_v2+quality_v1, variant A",
+  "sites": 40,
+  "demolition_on_new_roofs": [
+   6,
+   11
+  ],
+  "ran": 39,
+  "disagree": [
+   "CHG-0017",
+   "CHG-0025",
+   "CHG-0027",
+   "CHG-0033",
+   "CHG-0038",
+   "CHG-0045",
+   "CHG-0046",
+   "CHG-0048"
+  ],
+  "top": 40,
+  "top_covered": 33,
+  "top_missing": [
+   "CHG-0005",
+   "CHG-0009",
+   "CHG-0010",
+   "CHG-0011",
+   "CHG-0026",
+   "CHG-0028",
+   "CHG-0031"
+  ],
+  "dev": {
+   "vlm": {
+    "match": 7,
+    "n": 7
+   },
+   "rule": {
+    "match": 6,
+    "n": 7
+   }
+  },
+  "val": {
+   "vlm": {
+    "match": 8,
+    "n": 20
+   },
+   "rule": {
+    "match": 18,
+    "n": 20
+   }
+  }
+ },
  "display": {
   "bands": "B04, B03, B02",
   "stretch_percentiles": [

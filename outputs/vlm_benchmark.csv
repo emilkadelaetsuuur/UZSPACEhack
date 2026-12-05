@@ -1,0 +1,8 @@
+set,task,variant,n,match,mismatch,unclear
+"dev_examples, 8 points",V2 triage,"Qwen3-VL-2B triage_v1, A: two images",7,4,3,0
+"dev_examples, 8 points",V2 triage,"Qwen3-VL-2B triage_v1, B: one stitched image",7,4,3,0
+"dev_examples, 8 points",V2 triage,Sentinel-2 rule (s2_rule_output),7,6,1,0
+"dev_examples, 8 points",V2 triage,"Qwen3-VL-2B triage_v2, A: two images",7,7,0,0
+"dev_examples, 8 points",V2 triage,"Qwen3-VL-2B triage_v2, B: one stitched image",7,5,2,0
+"validation_points (after freeze, not used for any choice), 26 points",V2 triage,"Qwen3-VL-2B triage_v2, A: two images",20,8,12,0
+"validation_points (after freeze, not used for any choice), 26 points",V2 triage,Sentinel-2 rule (s2_rule_output),20,18,2,0

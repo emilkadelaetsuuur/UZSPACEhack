@@ -64,6 +64,9 @@
   .legend .n { text-align: right; color: var(--ink-2); } .legend .up { color: var(--ink); }
   .legend p { margin: 6px 0 0; color: var(--ink-2); font-size: 9px; white-space: normal; }
   #groundLegend { pointer-events: auto; }
+  #groundLegend h4 { display: flex; justify-content: space-between; gap: 14px; cursor: pointer; user-select: none; }
+  #groundLegend h4::after { content: "hide"; color: var(--ink-2); } #groundLegend.min h4::after { content: "show"; }
+  #groundLegend.min table, #groundLegend.min p, #groundLegend.min .op { display: none; } #groundLegend.min .read { margin-top: 4px; padding-top: 0; border-top: 0; }
   .legend .d { text-align: right; color: var(--ink-3); } .legend tr.hl td { color: #fff; font-weight: 700; } .legend tr.hl .d { color: var(--ink); }
   .legend .read { display: grid; grid-template-columns: 32px 1fr; gap: 1px 6px; margin-top: 7px; padding-top: 6px; border-top: 1px solid var(--hair); min-height: 40px; color: var(--ink-2); }
   .legend .read .h { grid-column: 1 / -1; font-size: 8.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); }
@@ -73,6 +76,19 @@
   .gbars { display: grid; grid-template-columns: 30px 1fr; gap: 5px 8px; align-items: center; margin: 8px 0 6px; font: 10px var(--mono); color: var(--ink-2); }
   .gbars .track { display: flex; gap: 2px; height: 12px; } .gbars .track i { display: block; min-width: 2px; border-radius: 2px; }
   .gk { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+  /* AI note: dashed = a second opinion, not evidence (the same mark as the VLM tag in the queue) */
+  .ainote { margin-top: 8px; padding: 10px 12px; border: 1px dashed var(--hair-2); border-radius: 8px; background: var(--box); }
+  .ainote .vs { display: grid; grid-template-columns: 1fr 26px 1fr; align-items: center; gap: 8px; }
+  .ainote .vs div { min-width: 0; } .ainote .vs div:last-child { text-align: right; }
+  .ainote .vs span { display: block; font: 8.5px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+  .ainote .vs b { display: block; margin-top: 2px; font: 600 14px/1.25 var(--sans); color: var(--ink); }
+  .ainote .vs i { font: 700 15px/26px var(--mono); font-style: normal; text-align: center; width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--hair-2); color: var(--ink-2); }
+  .ainote.dis { border-color: var(--ink-2); } .ainote.dis .vs i { background: var(--paper); border-color: var(--paper); color: var(--paper-ink); }
+  .ainote .why { margin: 9px 0 0; font-size: 12px; color: var(--ink-2); } .ainote .why .verdict { color: var(--ink); margin-right: 4px; }
+  .ainote.dis .why .verdict { color: #000; background: var(--paper); border-radius: 3px; padding: 0 5px; }
+  .ainote .meta { margin: 6px 0 0; font: 9.5px/1.5 var(--mono); color: var(--ink-3); }
+  .smt.vd { border-style: dashed; border-color: var(--ink-2); color: var(--ink); }
+  .chip.vlm { border-style: dashed; }
   .over.vhr .legends { display: none; }
   .legend .bins { display: flex; gap: 2px; margin: 2px 0 1px; } .legend .bins span { flex: 1; min-width: 34px; text-align: center; }
   .legend .bins i { display: block; height: 8px; border-radius: 2px; margin-bottom: 2px; }
@@ -295,7 +311,7 @@
 <aside class="col right">
   <div id="queueView" style="display:flex;flex-direction:column;min-height:0;flex:1">
     <div class="qhead"><b>Review queue</b><span class="micro" id="qcount"></span></div>
-    <div class="qtools"><button class="chip" type="button" id="sitesOnly" aria-pressed="false" title="Hide zones of 100 ha and more from the list; their start cells stay on the map">Sites only</button><span class="micro" id="zoneSum"></span></div>
+    <div class="qtools"><button class="chip" type="button" id="sitesOnly" aria-pressed="false" title="Hide zones of 100 ha and more from the list; their start cells stay on the map">Sites only</button><button class="chip vlm" type="button" id="vlmOnly" aria-pressed="false" hidden title="AI note (local VLM, not evidence): sites where the model calls the change a field or no change while the rule types it as construction">Rules ≠ VLM</button><span class="micro" id="zoneSum"></span></div>
     <div class="formula">priority = area + built-like surface + change strength + former cropland + major road + confirmation · <a href="#" data-pop="method">formula</a></div>
     <div class="list" id="list"></div>
   </div>
@@ -353,6 +369,8 @@ map.createPane('images').style.zIndex = 250;
 map.createPane('img2').style.zIndex = 260;
 map.createPane('hires').style.zIndex = 270;
 const canvas = L.canvas({ padding: 0.5 });
+map.createPane('halo').style.zIndex = 395;          // dark casing under the selected outline: keeps it readable over green ground cover
+const haloCanvas = L.canvas({ padding: 0.5, pane: 'halo' });
 
 function swipeX() { return map.getSize().x * $('swipe').value / 1000; }
 function clipLater() {
@@ -454,6 +472,8 @@ function renderGround() {
     <div class="read" id="groundRead"></div>
     <label class="op">Opacity <input type="range" id="gOpacity" min="20" max="100" step="5" value="${Math.round(state.gOpacity * 100)}"></label>
     <p>Sentinel-2, 10 m, the detection rule's own classes. Map: patches under 1,000 m² merged; figures: every pixel. Surface only, not soil type or permission to build.</p>`;
+  // the header folds the legend down to the cursor readout, so it covers less of the map
+  $('groundLegend').querySelector('h4').addEventListener('click', () => $('groundLegend').classList.toggle('min'));
   $('gOpacity').addEventListener('input', (e) => { state.gOpacity = e.target.value / 100; [state.g1, state.g2].forEach((l) => l && l.setOpacity(state.gOpacity)); });
   groundRead(null);
 }
@@ -581,7 +601,7 @@ function siteStyle(p) {
 }
 function visibleSites() {
   return state.sites.filter((p) => (!state.types.size || state.types.has(p.change_type)) && (!state.confs.size || state.confs.has(p.confidence))
-    && !(state.sitesOnly && p.scale === 'zone'));
+    && !(state.sitesOnly && p.scale === 'zone') && !(state.vlmOnly && !(p.vlm && p.vlm.agrees === false)));
 }
 function drawSites() {
   state.filtered = visibleSites();
@@ -594,8 +614,15 @@ function drawSites() {
   state.siteLayer = new Map();
   state.layers.sites.eachLayer((l) => state.siteLayer.set(l.feature.properties.site_id, l));
   const sel = state.siteLayer.get(state.selected); if (sel) sel.bringToFront();
+  syncHalo();
   drawPins();
   renderList();
+}
+function syncHalo() {
+  if (state.halo) { map.removeLayer(state.halo); state.halo = null; }
+  const layer = state.siteLayer && state.siteLayer.get(state.selected);
+  if (!layer || !map.hasLayer(state.layers.sites)) return;
+  state.halo = L.geoJSON(layer.feature, { pane: 'halo', interactive: false, style: { renderer: haloCanvas, color: '#000', weight: 7, opacity: 0.6, fill: false } }).addTo(map);
 }
 // At overview zoom a 1,000 m² site is a pixel or two: mark the focused sites with a dot, and number the first ten.
 function drawPins() {
@@ -629,6 +656,12 @@ $('sitesOnly').addEventListener('click', () => {
   state.sitesOnly = !state.sitesOnly; $('sitesOnly').setAttribute('aria-pressed', String(state.sitesOnly));
   state.shown = 150; drawSites();
 });
+$('vlmOnly').addEventListener('click', () => {
+  state.vlmOnly = !state.vlmOnly; $('vlmOnly').setAttribute('aria-pressed', String(state.vlmOnly));
+  state.shown = 150; drawSites();
+  // a handful of sites spread over the area: bring them into view
+  if (state.vlmOnly && state.filtered.length) map.flyToBounds(L.latLngBounds(state.filtered.map((p) => [p.lat, p.lon])).pad(0.25), { maxZoom: 14, duration: 0.8 });
+});
 map.on('zoomend', () => state.layers.pins && showPins());
 function renderList() {
   const rows = state.filtered.slice(0, state.shown);
@@ -638,7 +671,7 @@ function renderList() {
   $('list').innerHTML = rows.map((p, i) => (cut && i === cut ? `<div class="cut">Top ${cut} ends here · the rest is drawn faint on the map</div>` : '') + `
     <button class="row" type="button" data-id="${p.site_id}">
       <span class="rk">#${p.priority_rank}</span>
-      <span><span class="id">${p.site_id}</span> <span class="ds">· ${TYPES[p.change_type]}</span>${p.scale === 'zone' ? '<span class="smt zone" title="100 ha or more: review it by parts, see the start cells">ZONE</span>' : ''}${hTag(p)}<br><span class="ds">${fmt(p.area_m2 / 1e4, 2)} ha · lat ${p.lat}, lon ${p.lon}</span></span>
+      <span><span class="id">${p.site_id}</span> <span class="ds">· ${TYPES[p.change_type]}</span>${p.scale === 'zone' ? '<span class="smt zone" title="100 ha or more: review it by parts, see the start cells">ZONE</span>' : ''}${hTag(p)}<br><span class="ds">${fmt(p.area_m2 / 1e4, 2)} ha · lat ${p.lat}, lon ${p.lon}</span>${p.vlm && p.vlm.agrees === false ? `<span class="smt vd" title="AI note (local VLM, not evidence): the model calls it ${esc(VLM_CHANGE[p.vlm.change])}">VLM ≠</span>` : ''}</span>
       <span class="sc">${p.score.toFixed(2)}<i style="color:${CONF[p.confidence]}">${p.confidence}</i></span>
     </button>`).join('') + (state.filtered.length > state.shown ? `<button class="more" type="button" id="more">Show ${fmt(Math.min(150, state.filtered.length - state.shown))} more of ${fmt(state.filtered.length - state.shown)}</button>` : '');
   $('list').querySelectorAll('.row').forEach((b) => b.addEventListener('click', () => select(b.dataset.id, true)));
@@ -768,9 +801,57 @@ function renderCard() {
     </dl>
     ${groundBlock(p)}
     ${hiresBlock(p)}
+    ${vlmBlock(p)}
     <div class="h3">What cannot be seen from space</div>
     <ul class="cant"><li>Whether a permit exists or what it allows.</li><li>The intended use of the site.</li><li>Who owns or occupies it. A site is a physical place only.</li><li>Structures smaller than about 1,000 m² or changes outside the two August dates.</li></ul>`;
   $('card').scrollTop = 0;
+}
+// AI note: a local vision-language model's answer on the sub-metre pair (newtashkent/run_vlm.py). Not evidence: it
+// never changes confidence, rank or status. Agreement is recomputed against the current change type (build_web_data.py).
+const VLM_CHANGE = { building_footprint: 'Building footprint', paved_surface: 'Paved surface', earthworks: 'Earthworks', road: 'Road',
+  agriculture_or_bare_soil: 'Field or bare soil', demolition_only: 'Demolition only', vegetation_only: 'Vegetation only',
+  no_visible_change: 'No visible change', unclear: 'Unclear (no valid answer)' };
+const VLM_SEEN = { roofed_building: 'roofed building', foundation_or_walls: 'foundation or walls', machinery: 'machinery', bare_soil: 'bare soil',
+  crops: 'crops', trees: 'trees', paved_surface: 'paved surface' };
+function vlmMethod() {
+  const m = state.meta.vlm;
+  if (!m) return '';
+  const row = (what, k) => `<tr><td>${what}</td><td class="n">${m[k].vlm.match} of ${m[k].vlm.n}</td><td class="n">${m[k].rule.match} of ${m[k].rule.n}</td></tr>`;
+  return `<h4>AI note (local vision-language model, not evidence)</h4>
+    <p>${esc(m.model)} runs offline on the team's machine (llama.cpp, no cloud service). It answers closed-set questions on the sub-metre before/after pair of a site: the main change inside the outline, what is visible afterwards, and whether the ground is clearly visible. Prompt <code>${esc(m.prompt)}</code>, temperature 0, every answer cached in <code>outputs/vlm_cache.jsonl</code> (<code>newtashkent/run_vlm.py</code>).</p>
+    <table class="t"><tr><th>Points scored (construction change or unchanged)</th><th class="n">Model</th><th class="n">Sentinel-2 rule</th></tr>
+      ${row('Development points, used to choose the prompt', 'dev')}${row('Validation points, one run after the freeze', 'val')}</table>
+    <p>The development score did not hold on the validation points, so the answer is only an <b>AI note</b>: it never changes confidence, rank or status and is not evidence. It was run on the first ${m.top} sites before the evidence ladder re-ranked the queue: ${m.sites} sites have a note (${m.ran} with an answer), ${m.top_covered} of the current first ${m.top}. <b>Rules ≠ VLM</b> lists the ${m.disagree.length} sites where the model calls a construction-type change a field or no change, recomputed against the current change type. These are a few points: none of the counts is an accuracy for the area.</p>`;
+}
+function vlmBlock(p) {
+  const v = p.vlm, m = state.meta.vlm;
+  if (!m) return '';
+  if (!v) {
+    return p.priority_rank <= m.top ? `<div class="h3">AI note · local VLM · not evidence</div>
+      <p class="note">No AI note for this site: the model was run on the first ${m.top} sites of the queue before the evidence ladder re-ranked it.</p>` : '';
+  }
+  if (!v.change) {
+    return `<div class="h3">AI note · local VLM · not evidence</div><p class="note">No AI note: ${esc(String(v.note).replace(/; model not run$/, ''))}, so the model was not run.</p>`;
+  }
+  const [mark, word, why] = v.agrees === false ? ['≠', 'Disagree', 'The rule sees construction-type change; the model calls it a field or no change. Look at the sub-metre pair before deciding.']
+    : v.agrees === true ? ['~', 'No conflict', 'The model does not call it a field or no change.']
+    : v.change === 'unclear' ? ['?', 'Not compared', 'The model gave no valid answer.']
+    : ['?', 'Not compared', `The rule's type is "${TYPES[p.change_type]}": there is no construction type to compare with.`];
+  const [k, n] = m.demolition_on_new_roofs;
+  const demo = v.change === 'demolition_only' ? `<p class="why">"Demolition only" is the model's weakest answer: it also gave it on ${k} of the ${n} answered sites where the roof model found new roofs.</p>` : '';
+  const seen = v.visible.length ? v.visible.map((x) => esc(VLM_SEEN[x] || x)).join(', ') : 'nothing listed';
+  return `<div class="h3">AI note · local VLM · not evidence</div>
+    <div class="ainote${v.agrees === false ? ' dis' : ''}">
+      <div class="vs">
+        <div><span>Sentinel-2 rule</span><b>${TYPES[p.change_type]}</b></div>
+        <i title="${word}">${mark}</i>
+        <div><span>Local VLM</span><b>${esc(VLM_CHANGE[v.change] || v.change)}</b></div>
+      </div>
+      <p class="why"><b class="verdict">${word}</b> ${why}</p>
+      ${demo}
+      <p class="meta">Seen after: ${seen} · frames ${esc(v.frames.join(' → '))} · ${esc(v.model)}, run locally</p>
+      <p class="meta">A second opinion only: it never changes confidence, rank or status. Validation points: model ${m.val.vlm.match} of ${m.val.vlm.n}, rule ${m.val.rule.match} of ${m.val.rule.n}.</p>
+    </div>`;
 }
 // what covered the site on each date: share of its 10 m pixels per ground-cover class (build_web_data.py, unsmoothed)
 function groundBlock(p) {
@@ -801,6 +882,7 @@ function select(id, fly) {
   state.selected = id;
   if (prev) prev.setStyle(siteStyle(prev.feature.properties));
   const layer = state.siteLayer && state.siteLayer.get(id);
+  syncHalo();
   if (layer) { layer.setStyle(siteStyle(layer.feature.properties)); layer.bringToFront(); if (fly) map.flyToBounds(layer.getBounds(), { maxZoom: 16, padding: [60, 60], duration: 0.6 }); }
   $('queueView').style.display = 'none'; $('cardView').style.display = 'flex';
   history.replaceState(null, '', '#site=' + id);
@@ -825,7 +907,7 @@ function chipFilters() {
   const count = (k, v) => state.sites.filter((p) => p[k] === v).length;
   $('ftype').innerHTML = Object.keys(TYPES).map((t) => `<button class="chip" type="button" data-k="types" data-v="${t}" aria-pressed="false">${TYPES[t]}<i>${fmt(count('change_type', t))}</i></button>`).join('');
   $('fconf').innerHTML = Object.keys(CONF).map((c) => `<button class="chip" type="button" data-k="confs" data-v="${c}" aria-pressed="false" style="border-color:${CONF[c]}">${c}<i>${fmt(count('confidence', c))}</i></button>`).join('');
-  document.querySelectorAll('.chip').forEach((b) => b.addEventListener('click', () => {
+  document.querySelectorAll('#ftype .chip, #fconf .chip').forEach((b) => b.addEventListener('click', () => {
     const set = state[b.dataset.k];
     set.has(b.dataset.v) ? set.delete(b.dataset.v) : set.add(b.dataset.v);
     b.setAttribute('aria-pressed', String(set.has(b.dataset.v)));
@@ -835,7 +917,7 @@ function chipFilters() {
 function toggleLayer(name, on) {
   const layer = state.layers[name];
   on ? layer.addTo(map) : map.removeLayer(layer);
-  if (name === 'sites') drawPins();
+  if (name === 'sites') { syncHalo(); drawPins(); }
   if (name === 'grid') $('gridLegend').hidden = !on;
   document.querySelector(`[data-layer="${name}"]`).setAttribute('aria-pressed', String(on));
   document.querySelector(`[data-layer="${name}"] .st`).textContent = on ? 'ON' : 'OFF';
@@ -920,6 +1002,7 @@ function renderMethod() {
     <p><b>Road</b>: elongated (≥ 8:1) and under 6 ha. <b>Building footprint / paved surface</b>: ≥ 35% built-like pixels and NDBI not falling; brighter surfaces are paved. <b>Earthworks</b>: ≥ 50% bare ground. Otherwise <b>other</b>. <b>Other</b> is a change where neither built-like surface nor bare ground dominates (for example mixed surfaces or vegetation loss). Confidence <b>high</b>: magnitude ≥ 2 × threshold and ≥ 20% built-like; <b>medium</b>: magnitude ≥ 1.4 × threshold (0.126); otherwise <b>uncertain</b>. Magnitude is exported with 6 decimals, the value the rule used. These are physical classes only.</p>
     <h4>Evidence ladder (after the Sentinel-2 run; never removes a site or changes the sample check)</h4>
     <p><b>Zones.</b> ${state.meta.ladder.zones} sites of 100 ha or more (${fmt(state.meta.ladder.zone_area_ha)} ha) have <code>scale = zone</code>: from 100 ha the area term is already at its maximum of 3. A 250 m grid ranks where to start inside each zone (<code>outputs/zone_cells.csv</code>, 5 cells per zone). <b>Sub-metre archive</b>: dated pairs and a roof model for the top of the queue (see Evidence ladder). New roofed structures add <b>confirmation +${state.meta.ladder.confirmation_value}</b> and one confidence level; no visible structure sets a site's confidence to uncertain (not for zones, paved surfaces and roads); <code>sensors_used</code> = S2+VHR where a pair was used. The Sentinel-2-only queue is kept as <code>outputs/review_queue_s2.csv</code>. Sentinel-1 is not computed yet.</p>
+    ${vlmMethod()}
     <h4>Not used as evidence</h4>
     <p>OpenStreetMap roads and buildings are context only: a missing OSM building never raises a site. No permit records are used; status is always <code>requires_review</code>.</p>
     <h4>All parameters</h4>
@@ -945,6 +1028,10 @@ function renderExports() {
     ['market_grid.csv', 'Market view (extension): growth of built-like surface per 0.01° cell'],
     ['market_sites.csv', 'Market view: new built-like surface and built-like share inside each site'],
     ['market_summary.json', 'Market view: totals, first cells by growth, zones'],
+    ['vlm_sites.csv', 'AI note (local VLM, not evidence): the model\'s answer per site. Rank and confidence columns are as at the run, before the evidence ladder'],
+    ['vlm_benchmark.csv', 'AI note: the model against the Sentinel-2 rule on the development and validation points'],
+    ['vlm_val_triage_v2_details.csv', 'AI note: per validation point, the model\'s answer and the reference (one run after the freeze)'],
+    ['vlm_dev_triage_v2_details.csv', 'AI note: per development point, with the frozen prompt'],
   ];
   $('pop-exports').innerHTML = `<h3>Export outputs/<button class="x" type="button" aria-label="Close">×</button></h3>
     <p>These are the files the scripts write to <code>outputs/</code>, served unchanged. The first five are the files the brief requires.</p>
@@ -968,6 +1055,7 @@ async function init() {
     renderHiresSummary();
   }
   $('zoneSum').textContent = `${meta.ladder.zones} zones · ${fmt(meta.ladder.zone_area_ha)} ha`;
+  if (meta.vlm) { $('vlmOnly').hidden = false; $('vlmOnly').textContent = `Rules ≠ VLM · ${meta.vlm.disagree.length}`; }
   if (REPO) $('repo').innerHTML = `Code: <a href="${REPO}">${REPO.replace('https://', '')}</a>`;
   const s = meta.summary;
   $('stats').innerHTML = `
