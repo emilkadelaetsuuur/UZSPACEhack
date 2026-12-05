@@ -133,11 +133,6 @@
   .brand b span { color: var(--accent); }
   h1 { margin: 14px 0 0; font: 600 15px/1.25 var(--sans); color: #fff; }
   .aoi { margin-top: 5px; font: 10.5px/1.6 var(--mono); letter-spacing: .08em; color: var(--ink-2); text-transform: uppercase; }
-  .views { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; margin-top: 12px; padding: 3px; border: 1px solid var(--hair-2); border-radius: 7px; background: rgba(0, 0, 0, .6); }
-  .views a { display: block; padding: 5px 7px; border-radius: 4px; text-decoration: none; color: var(--ink-2); font: 500 10.5px/1.35 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
-  .views a:hover { color: #fff; background: var(--box-2); }
-  .views a[aria-current="page"] { background: var(--paper); color: var(--paper-ink); font-weight: 700; }
-  .views a span { display: block; font-weight: 400; letter-spacing: .03em; text-transform: none; opacity: .75; }
   .scroll { flex: 1; min-height: 0; overflow-y: auto; margin-right: -10px; padding-right: 10px; }
   .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 14px; }
   .stat { border: 1px solid var(--hair); border-radius: 6px; padding: 7px 9px; background: var(--box); }
@@ -157,13 +152,20 @@
   .chip i { font-style: normal; opacity: .6; margin-left: 4px; }
   .btn { width: 100%; display: flex; justify-content: space-between; align-items: center; margin-top: 6px; padding: 8px 10px; border: 1px solid var(--hair-2); border-radius: 6px; background: var(--box); text-align: left; font-size: 13px; }
   .btn:hover { background: var(--box-2); }
-  .btn span { font: 10.5px var(--mono); color: var(--ink-3); letter-spacing: .08em; }
+  .btn span { font: 10.5px var(--mono); color: var(--ink-3); letter-spacing: .04em; }
+  .btn { flex-wrap: wrap; gap: 2px 8px; }
+  /* first-visit guide in plain words */
+  .howto { margin-top: 12px; padding: 9px 11px 8px; border: 1px solid var(--hair-2); border-radius: 8px; background: var(--box); font-size: 12.5px; line-height: 1.5; color: var(--ink-2); }
+  .howto ol { margin: 5px 0 0; padding-left: 18px; } .howto li { margin: 2px 0; } .howto b { color: #fff; font-weight: 600; }
+  .flbl { margin: 9px 0 5px; font-size: 12px; color: var(--ink-2); } .flbl:first-of-type { margin-top: 2px; }
+  .cd { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 3px; vertical-align: 0; }
+  .gl { display: block; margin-top: 1px; font-size: 11.5px; line-height: 1.4; color: var(--ink-3); }
+  .qsub { margin-top: 4px; font-size: 12px; line-height: 1.45; color: var(--ink-2); } .qsub a { color: var(--ink); }
   .foot { margin-top: 14px; font: 10px/1.6 var(--mono); color: var(--ink-3); letter-spacing: .03em; }
   .foot a { color: var(--ink-2); }
 
   .qhead { display: flex; justify-content: space-between; align-items: baseline; margin-top: 8px; }
   .qhead b { font: 600 13px var(--sans); color: #fff; }
-  .formula { margin-top: 6px; font: 10.5px/1.55 var(--mono); color: var(--ink-3); border: 1px dashed var(--hair); border-radius: 6px; padding: 6px 8px; }
   .list { flex: 1; min-height: 0; overflow-y: auto; margin-top: 8px; margin-right: -8px; padding-right: 8px; }
   .row { width: 100%; display: grid; grid-template-columns: 38px 1fr auto; gap: 8px; align-items: center; padding: 7px 6px; border: 0; border-bottom: 1px solid var(--hair); background: none; text-align: left; }
   .row:hover { background: var(--box); }
@@ -171,7 +173,7 @@
   .row .id { font: 600 12.5px var(--mono); color: #fff; }
   .row .ds { font-size: 12px; color: var(--ink-2); }
   .row .sc { text-align: right; font: 600 13px var(--mono); color: #fff; }
-  .row .sc i { display: block; font: 10px var(--mono); font-style: normal; letter-spacing: .08em; text-transform: uppercase; }
+  .row .sc i { display: block; font: 600 10.5px var(--mono); font-style: normal; letter-spacing: .08em; text-transform: uppercase; }
   .smt { display: inline-block; margin-left: 4px; padding: 0 5px; border-radius: 3px; border: 1px solid var(--hair-2); font: 500 10px/14px var(--mono); letter-spacing: .04em; color: var(--ink-2); white-space: nowrap; }
   .smt[data-l="new_structures"] { color: #000; background: var(--accent); border-color: var(--accent); }
   .smt[data-l="no_structure_visible"], .smt[data-l="earthworks_only"] { color: var(--ink); }
@@ -283,7 +285,7 @@
       <button type="button" data-mode="p1">2023</button><button type="button" data-mode="swipe" aria-pressed="true">Swipe</button><button type="button" data-mode="p2">2025</button>
     </div>
     <div class="seg s2" role="group" aria-label="Image under the sites" title="Photo: true colour. Ground cover: the detection rule's surface classes laid over the photo of the same date">
-      <span class="lbl">Image</span><button type="button" data-img="photo" aria-pressed="true">Photo</button><button type="button" data-img="ground" aria-pressed="false">Ground cover</button>
+      <span class="lbl">Show</span><button type="button" data-img="photo" aria-pressed="true">Photo</button><button type="button" data-img="ground" aria-pressed="false">Ground cover</button>
     </div>
   </div>
   <div class="legends"><div class="legend" id="gridLegend" hidden></div><div class="legend" id="groundLegend" hidden></div></div>
@@ -292,30 +294,32 @@
 
 <aside class="col left">
   <div class="brand"><img src="logo-mark.svg" alt=""><b>GOD <span>EYE</span></b></div>
-  <nav class="views" aria-label="Interface">
-    <a href="index.html" aria-current="page">New Tashkent<span>Sentinel-2 · 527 km²</span></a>
-  </nav>
   <h1>Construction Change Review Queue</h1>
-  <div class="aoi" id="aoi">New Tashkent · 527 km² · EPSG:32642</div>
+  <div class="aoi" id="aoi">New Tashkent · 527 km² · Aug 2023 → Aug 2025</div>
   <div class="scroll">
+    <div class="howto"><b>Outlines</b> on the map are places where the ground changed between the two satellite images.
+      <ol><li>Open a place from the <b>review queue</b>: the most likely construction comes first.</li>
+        <li>Drag the <b>round handle</b> on the map to compare 2023 and 2025.</li>
+        <li>Open <b>Details</b> on a place for the numbers behind it.</li></ol></div>
     <div class="stats" id="stats"></div>
     <div class="sec">
-      <span class="micro">Layers</span>
-      <button class="lay" type="button" data-layer="sites" aria-pressed="true"><span class="sw" style="color:var(--high)"></span><span><span class="t">Candidate sites</span><span class="s">colour = confidence · numbered: first 10 of the queue</span></span><span class="st"></span></button>
-      <button class="lay" type="button" data-layer="cells" aria-pressed="true"><span class="sw" style="color:#fff;border-radius:2px"></span><span><span class="t">Zone start cells</span><span class="s">zones of 100 ha+ · best 5 cells of 250 m</span></span><span class="st"></span></button>
-      <button class="lay" type="button" data-layer="rejected" aria-pressed="false"><span class="sw" style="color:var(--rej);border-style:dashed"></span><span><span class="t">Rejected candidates</span><span class="s">farm / soil filter, with reason</span></span><span class="st"></span></button>
-      <button class="lay" type="button" data-layer="points" aria-pressed="true"><span class="sw" style="color:var(--ring);transform:rotate(45deg) scale(.78)"></span><span><span class="t">Reference points</span><span class="s">26 validation · 8 development (dashed) · colour = result</span></span><span class="st"></span></button>
-      <button class="lay" type="button" data-layer="grid" aria-pressed="false" id="gridBtn" hidden><span class="sw" style="color:#338ced;background:rgba(51,140,237,.35)"></span><span><span class="t">Growth grid</span><span class="s">new built-like surface per 0.01° cell · market view</span></span><span class="st"></span></button>
-      <button class="lay" type="button" data-layer="hires" aria-pressed="false"><span class="sw" style="color:var(--ink-2)"></span><span><span class="t">Sub-metre reference</span><span class="s">Esri World Imagery, current · date varies · context</span></span><span class="st"></span></button>
+      <span class="micro">Map layers</span>
+      <button class="lay" type="button" data-layer="sites" aria-pressed="true"><span class="sw" style="color:var(--high)"></span><span><span class="t">Changed places</span><span class="s"><i class="cd" style="background:var(--high)"></i>high <i class="cd" style="background:var(--mid)"></i>medium <i class="cd" style="background:var(--unc)"></i>uncertain · dashed = big zone</span></span><span class="st"></span></button>
+      <button class="lay" type="button" data-layer="cells" aria-pressed="true"><span class="sw" style="color:#fff;border-radius:2px"></span><span><span class="t">Where to start in big zones</span><span class="s">250 m squares inside zones of 100 ha+</span></span><span class="st"></span></button>
+      <button class="lay" type="button" data-layer="rejected" aria-pressed="false"><span class="sw" style="color:var(--rej);border-style:dashed"></span><span><span class="t">Set aside: fields and soil</span><span class="s">changes the farm filter took out</span></span><span class="st"></span></button>
+      <button class="lay" type="button" data-layer="points" aria-pressed="true"><span class="sw" style="color:var(--ring);transform:rotate(45deg) scale(.78)"></span><span><span class="t">Test points</span><span class="s">known places used to check the method</span></span><span class="st"></span></button>
+      <button class="lay" type="button" data-layer="grid" aria-pressed="false" id="gridBtn" hidden><span class="sw" style="color:#338ced;background:rgba(51,140,237,.35)"></span><span><span class="t">Growth heat map</span><span class="s">new built-like surface per 0.01° cell</span></span><span class="st"></span></button>
+      <button class="lay" type="button" data-layer="hires" aria-pressed="false"><span class="sw" style="color:var(--ink-2)"></span><span><span class="t">Sharp photo, recent</span><span class="s">Esri World Imagery · for context</span></span><span class="st"></span></button>
     </div>
-    <div class="sec"><span class="micro">Change type</span><div class="chips" id="ftype"></div></div>
-    <div class="sec"><span class="micro">Confidence</span><div class="chips" id="fconf"></div></div>
+    <div class="sec"><span class="micro">Filter the queue</span>
+      <div class="flbl">Change type</div><div class="chips" id="ftype"></div>
+      <div class="flbl">Confidence</div><div class="chips" id="fconf"></div></div>
     <div class="sec">
-      <span class="micro">Results</span>
-      <button class="btn" type="button" data-pop="check">Sample check <span id="checkSum">26 points</span></button>
-      <button class="btn" type="button" data-pop="method">Method <span>rule · MMU · priority</span></button>
-      <button class="btn" type="button" data-pop="exports">Export outputs/ <span>CSV · GPKG</span></button>
-      <button class="btn" type="button" data-pop="submetre" id="subBtn" hidden>Evidence ladder <span id="subSum">sub-metre</span></button>
+      <span class="micro">How reliable is it?</span>
+      <button class="btn" type="button" data-pop="check">Test on known places <span id="checkSum">26 points</span></button>
+      <button class="btn" type="button" data-pop="submetre" id="subBtn" hidden>Sharp-photo check <span id="subSum">sub-metre</span></button>
+      <button class="btn" type="button" data-pop="method">How it works <span>rules · priority</span></button>
+      <button class="btn" type="button" data-pop="exports">Download the data <span>CSV · GeoPackage</span></button>
     </div>
     <div class="sec">
       <span class="micro">For developers, GIS and insurers</span>
@@ -329,8 +333,8 @@
 <aside class="col right">
   <div id="queueView" style="display:flex;flex-direction:column;min-height:0;flex:1">
     <div class="qhead"><b>Review queue</b><span class="micro" id="qcount"></span></div>
-    <div class="qtools"><button class="chip" type="button" id="sitesOnly" aria-pressed="false" title="Hide zones of 100 ha and more from the list; their start cells stay on the map">Sites only</button><button class="chip vlm" type="button" id="vlmOnly" aria-pressed="false" hidden title="AI note (local VLM, not evidence): sites where the model calls the change a field or no change while the rule types it as construction">Rules ≠ VLM</button><span class="micro" id="zoneSum"></span></div>
-    <div class="formula">priority = area + built-like surface + change strength + former cropland + major road + confirmation · <a href="#" data-pop="method">formula</a></div>
+    <div class="qsub">Most likely construction first: larger, more built-up and stronger changes rank higher. <a href="#" data-pop="method">How</a></div>
+    <div class="qtools"><button class="chip" type="button" id="sitesOnly" aria-pressed="false" title="Hide zones of 100 ha and more from the list; their start squares stay on the map">Hide big zones</button><button class="chip vlm" type="button" id="vlmOnly" aria-pressed="false" hidden title="A local AI model looked at the sharp photos and sees a field or no change where the rule sees construction. A second opinion, not evidence">AI disagrees</button></div>
     <div class="list" id="list"></div>
   </div>
   <div id="cardView" style="display:none;flex-direction:column;min-height:0;flex:1">
@@ -353,10 +357,10 @@ const DATA = '../data/newtashkent/';
 const OUTPUTS = '../outputs/';
 const HIRES = '../data/newtashkent_hires/';       // evidence ladder, step 3: dated sub-metre pairs (newtashkent/hires.py)
 // card heading per status (hires.py): what it means, so the tag next to it is not repeated
-const HEAD = { earthworks_only: 'No roofs on the after image; the rule typed it earthworks', no_structure_visible: 'No roofs on the after image',
-  existing_structures: 'Roofs already on the before image, none new', not_checked_coarse: 'Not checked: the archive image here is too coarse for the roof model',
-  not_checked: 'Not checked: no usable image pair' };
-const HSHORT = { new_structures: 'new roofs', earthworks_only: 'earthworks only', no_structure_visible: 'no structure', existing_structures: 'roofs before', not_checked_coarse: 'coarse imagery', not_checked: 'not checked' };
+const HEAD = { earthworks_only: 'No roofs on the after photo: ground work', no_structure_visible: 'No roofs on the after photo',
+  existing_structures: 'Roofs already on the before photo, none new', not_checked_coarse: 'Not checked: the archive photo here is too blurry for the roof check',
+  not_checked: 'Not checked: no usable photo pair' };
+const HSHORT = { new_structures: 'new roofs', earthworks_only: 'no roofs yet', no_structure_visible: 'no roofs seen', existing_structures: 'roofs already there', not_checked_coarse: 'photo too blurry', not_checked: 'not checked' };
 const REPO = '';                                   // public repository URL, shown in the footer and in Method once it exists
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -364,6 +368,13 @@ const fmt = (n, d = 0) => Number(n).toLocaleString('en-US', { minimumFractionDig
 const pct = (x) => Math.round(x * 100) + '%';
 const TYPES = { building_footprint: 'Building footprint', paved_surface: 'Paved surface', earthworks: 'Earthworks', road: 'Road', other: 'Other change' };
 const CONF = { high: 'var(--high)', medium: 'var(--mid)', uncertain: 'var(--unc)' };
+// one line each, from the rules in detect_changes.py (change_type, confidence) and ladder.py
+const TYPE_HOW = { building_footprint: 'built-like surface, not very bright: possibly new buildings', paved_surface: 'bright built-like surface: possibly concrete or asphalt',
+  earthworks: 'half or more is bare ground: cleared, dug or levelled land', road: 'long and narrow: possibly a road', other: 'neither built-like surface nor bare ground dominates' };
+const CONF_HOW = { high: 'strong change with built-like surface', medium: 'clear change', uncertain: 'weak change' };
+const confWhy = (p) => p.confidence === p.s2_confidence ? CONF_HOW[p.confidence]
+  : p.hires_status === 'new_structures' ? 'raised: new roofs on the sharp photos' : 'lowered: no roofs on the sharp photos';
+const areaText = (m2) => m2 >= 1e4 ? `${fmt(m2 / 1e4, m2 >= 1e6 ? 0 : 2)} ha` : `${fmt(m2)} m²`;
 const CONF_HEX = { high: '#ff5a4f', medium: '#ffab2e', uncertain: '#a7b3bf' };
 const CATS = {
   supported_detection: ['Supported detections', 'var(--ok)', '#57e77d'],
@@ -815,8 +826,8 @@ function renderList() {
   $('list').innerHTML = rows.map((p, i) => (cut && i === cut ? `<div class="cut">Top ${cut} ends here · the rest is drawn faint on the map</div>` : '') + `
     <button class="row" type="button" data-id="${p.site_id}">
       <span class="rk">#${p.priority_rank}</span>
-      <span><span class="id">${p.site_id}</span> <span class="ds">· ${TYPES[p.change_type]}</span>${p.scale === 'zone' ? '<span class="smt zone" title="100 ha or more: review it by parts, see the start cells">ZONE</span>' : ''}${hTag(p)}<br><span class="ds">${fmt(p.area_m2 / 1e4, 2)} ha · lat ${p.lat}, lon ${p.lon}</span>${p.vlm && p.vlm.agrees === false ? `<span class="smt vd" title="AI note (local VLM, not evidence): the model calls it ${esc(VLM_CHANGE[p.vlm.change])}">VLM ≠</span>` : ''}</span>
-      <span class="sc">${p.score.toFixed(2)}<i style="color:${CONF[p.confidence]}">${p.confidence}</i></span>
+      <span><span class="id">${p.site_id}</span> <span class="ds">· ${TYPES[p.change_type]}</span>${p.scale === 'zone' ? '<span class="smt zone" title="100 ha or more: review it by parts, starting at the white squares">ZONE</span>' : ''}${hTag(p)}<br><span class="ds">${areaText(p.area_m2)}</span>${p.vlm && p.vlm.agrees === false ? `<span class="smt vd" title="AI note (local VLM, not evidence): the model calls it ${esc(VLM_CHANGE[p.vlm.change])}">AI disagrees</span>` : ''}</span>
+      <span class="sc" title="Score ${p.score.toFixed(2)}"><i style="color:${CONF[p.confidence]}">${p.confidence}</i></span>
     </button>`).join('') + (state.filtered.length > state.shown ? `<button class="more" type="button" id="more">Show ${fmt(Math.min(150, state.filtered.length - state.shown))} more of ${fmt(state.filtered.length - state.shown)}</button>` : '');
   $('list').querySelectorAll('.row').forEach((b) => b.addEventListener('click', () => select(b.dataset.id, true)));
   const more = $('more'); if (more) more.onclick = () => { state.shown += 150; renderList(); };
@@ -832,7 +843,7 @@ function chipPair(id, cap) {
 // ---- evidence ladder, step 3: dated sub-metre pairs. ladder.py writes the result into the queue (rank, confidence, reason).
 const share = (x) => x == null ? '–' : (x < 0.1 && x > 0 ? (x * 100).toFixed(1) : Math.round(x * 100)) + '%';
 function hTag(p) {
-  if (!p.hires_status) return '';
+  if (!p.hires_status || p.hires_status.startsWith('not_checked')) return '';      // the list shows what the photos found, not what was not checked
   const text = p.hires_status === 'new_structures' ? `${p.hires_new_structures} new roofs` : HSHORT[p.hires_status];
   return `<span class="smt" data-l="${p.hires_status}" title="Sub-metre archive: ${esc(state.hiresMeta?.status_text[p.hires_status] || '')}">${text}</span>`;
 }
@@ -874,13 +885,13 @@ function hiresUnitMore(r, title) {
     ${r.snapshots.length ? `<div class="bracket">${bracket(r)}</div>` : ''}
     ${model ? `<dl class="kv">${model}</dl>` : ''}`;
 }
-const unitTitle = (r) => (r.kind === 'zone_cell' ? `Start cell ${r.unit_id.split('-C')[1]}` : '');
+const unitTitle = (r) => (r.kind === 'zone_cell' ? `Square ${r.unit_id.split('-C')[1]}` : '');
 function hiresBlock(p) {
   const units = state.hires ? state.hiresBySite.get(p.site_id) || [] : [];
   if (!units.length) return '';
-  return `<div class="h3">Sharp archive images</div>
+  return `<div class="h3">Sharp archive photos</div>
     ${units.map((r) => hiresUnit(r, unitTitle(r))).join('')}
-    <p class="note">Esri Wayback archive, sub-metre imagery. Red = outline. Click an image to enlarge.</p>`;
+    <p class="note">Esri Wayback archive, sub-metre. Red = outline. Click a photo to enlarge.</p>`;
 }
 function hiresMore(p) {
   const units = state.hires ? state.hiresBySite.get(p.site_id) || [] : [];
@@ -928,16 +939,15 @@ function renderCard() {
     if (k === 'confirmation' && !p.hires_status) return '';
     return `<div class="term" title="${esc(how)}"><span>${name}</span><b>+${v.toFixed(2)}</b><div class="bar"><div style="width:${Math.max(0, Math.min(1, v / max)) * 100}%"></div></div></div>`;
   }).join('');
-  const area = p.area_m2 >= 1e4 ? `${fmt(p.area_m2 / 1e4, p.area_m2 >= 1e6 ? 0 : 2)} ha` : `${fmt(p.area_m2)} m²`;
   const gs = groundSay(p);
   $('card').innerHTML = `
     <div class="ctitle"><div><h2>${p.site_id}</h2><p>Rank ${fmt(p.priority_rank)} of ${fmt(state.sites.length)}</p></div><span class="badge">requires_review</span></div>
     ${chipPair(p.site_id)}
     <dl class="kv sum">
-      <dt>Change</dt><dd>${TYPES[p.change_type]}${p.scale === 'zone' ? ' <span class="smt zone">ZONE</span>' : ''}</dd>
-      <dt>Area</dt><dd>${area}</dd>
+      <dt>Change</dt><dd>${TYPES[p.change_type]}${p.scale === 'zone' ? ' <span class="smt zone">ZONE</span>' : ''}<span class="gl">${TYPE_HOW[p.change_type]}</span></dd>
+      <dt>Area</dt><dd>${areaText(p.area_m2)}</dd>
       ${gs ? gs.map(([y, t]) => `<dt>${y}</dt><dd>${t}</dd>`).join('') : ''}
-      <dt>Confidence</dt><dd><span class="conf" style="color:${CONF[p.confidence]}">${p.confidence}</span></dd>
+      <dt>Confidence</dt><dd><span class="conf" style="color:${CONF[p.confidence]}">${p.confidence}</span><span class="gl">${confWhy(p)}</span></dd>
       <dt>Location</dt><dd>${p.lat}, ${p.lon}</dd>
     </dl>
     ${zoneBlock(p)}
@@ -986,7 +996,7 @@ function vlmMethod() {
     <p>${esc(m.model)} runs offline on the team's machine (llama.cpp, no cloud service). It answers closed-set questions on the sub-metre before/after pair of a site: the main change inside the outline, what is visible afterwards, and whether the ground is clearly visible. Prompt <code>${esc(m.prompt)}</code>, temperature 0, every answer cached in <code>outputs/vlm_cache.jsonl</code> (<code>newtashkent/run_vlm.py</code>).</p>
     <table class="t"><tr><th>Points scored (construction change or unchanged)</th><th class="n">Model</th><th class="n">Sentinel-2 rule</th></tr>
       ${row('Development points, used to choose the prompt', 'dev')}${row('Validation points, one run after the freeze', 'val')}</table>
-    <p>The development score did not hold on the validation points, so the answer is only an <b>AI note</b>: it never changes confidence, rank or status and is not evidence. It was run on the first ${m.top} sites of the Sentinel-2 queue, then on the sites that entered the first ${m.top} when the evidence ladder re-ranked it: ${m.sites} sites have a note (${m.ran} with an answer), ${m.top_covered} of the current first ${m.top}. ${m.centre_only} of the answered sites are wider than the cut-out, so the model saw only their centre; the card says so. <b>Rules ≠ VLM</b> lists the ${m.disagree.length} sites where the model calls a construction-type change a field or no change, recomputed against the current change type. These are a few points: none of the counts is an accuracy for the area.</p>`;
+    <p>The development score did not hold on the validation points, so the answer is only an <b>AI note</b>: it never changes confidence, rank or status and is not evidence. It was run on the first ${m.top} sites of the Sentinel-2 queue, then on the sites that entered the first ${m.top} when the evidence ladder re-ranked it: ${m.sites} sites have a note (${m.ran} with an answer), ${m.top_covered} of the current first ${m.top}. ${m.centre_only} of the answered sites are wider than the cut-out, so the model saw only their centre; the card says so. <b>AI disagrees</b> lists the ${m.disagree.length} sites where the model calls a construction-type change a field or no change, recomputed against the current change type. These are a few points: none of the counts is an accuracy for the area.</p>`;
 }
 function vlmBlock(p) {
   const v = p.vlm, m = state.meta.vlm;
@@ -1044,9 +1054,9 @@ function groundBlock(p) {
 function zoneBlock(p) {
   if (p.scale !== 'zone') return '';
   const cells = state.zoneCells.filter((f) => f.properties.site_id === p.site_id);
-  return `<div class="h3">Zone · where to start</div>
-    <div class="text">One connected patch of ${fmt(p.area_m2 / 1e4, 0)} ha. Review it by parts, starting at these 250 m cells. Click a row to fly there.</div>
-    <table class="t" style="margin-top:6px"><tr><th>Cell</th><th class="n">Built-like</th><th class="n">Zone in cell, ha</th></tr>
+  return `<div class="h3">Big zone · where to start</div>
+    <div class="text">One connected patch of ${fmt(p.area_m2 / 1e4, 0)} ha. Review it by parts, starting with these 250 m squares (white on the map). Click a row to fly there.</div>
+    <table class="t" style="margin-top:6px"><tr><th>Square</th><th class="n">Built-like</th><th class="n">Changed, ha</th></tr>
     ${cells.map((f) => { const c = f.properties; return `<tr class="gocell" data-ll="${f.geometry.coordinates[1]},${f.geometry.coordinates[0]}"><td>${c.cell_rank}</td><td class="n">${pct(c.built_frac)}</td><td class="n">${fmt(c.zone_area_in_cell_m2 / 1e4, 2)}</td></tr>`; }).join('')}</table>`;
 }
 function select(id, fly) {
@@ -1077,8 +1087,8 @@ document.addEventListener('keydown', (e) => {
 
 function chipFilters() {
   const count = (k, v) => state.sites.filter((p) => p[k] === v).length;
-  $('ftype').innerHTML = Object.keys(TYPES).map((t) => `<button class="chip" type="button" data-k="types" data-v="${t}" aria-pressed="false">${TYPES[t]}<i>${fmt(count('change_type', t))}</i></button>`).join('');
-  $('fconf').innerHTML = Object.keys(CONF).map((c) => `<button class="chip" type="button" data-k="confs" data-v="${c}" aria-pressed="false" style="border-color:${CONF[c]}">${c}<i>${fmt(count('confidence', c))}</i></button>`).join('');
+  $('ftype').innerHTML = Object.keys(TYPES).map((t) => `<button class="chip" type="button" data-k="types" data-v="${t}" aria-pressed="false" title="${TYPE_HOW[t]}">${TYPES[t]}<i>${fmt(count('change_type', t))}</i></button>`).join('');
+  $('fconf').innerHTML = Object.keys(CONF).map((c) => `<button class="chip" type="button" data-k="confs" data-v="${c}" aria-pressed="false" title="${CONF_HOW[c]}" style="border-color:${CONF[c]}">${c}<i>${fmt(count('confidence', c))}</i></button>`).join('');
   document.querySelectorAll('#ftype .chip, #fconf .chip').forEach((b) => b.addEventListener('click', () => {
     const set = state[b.dataset.k];
     set.has(b.dataset.v) ? set.delete(b.dataset.v) : set.add(b.dataset.v);
@@ -1149,7 +1159,7 @@ function renderCheck() {
       ${state.meta.filter_trial ? `<li>DEV-03 (a development point) is a miss caused by the first farm rule. A stricter rule that recovers it was tried on the development points only, with the acceptance limit written down first (queue growth ≤ 10%): the queue grew by ${pct(state.meta.filter_trial.growth.sites)} in sites and ${pct(state.meta.filter_trial.growth.area)} in area, so the frozen rule was kept (<code>outputs/filter_trial.json</code>). The 26 points were not rerun.</li>` : ''}
       <li>The queue is long (${fmt(s.sites)} sites, ${fmt(s.area_ha)} ha): some harvested or ploughed fields remain. The largest site, ${fmt(s.largest_site_ha)} ha, is one connected earthworks zone; it is not merged with buffers.</li>
     </ul>`;
-  $('checkSum').textContent = `${count(val, 'category', 'supported_detection')} / ${count(val, 'category', 'false_positive')} / ${count(val, 'category', 'missed_change')} / ${count(val, 'category', 'correctly_unchanged')} / ${count(val, 'category', 'uncertain_case')}`;
+  $('checkSum').textContent = `${count(val, 'category', 'supported_detection')} found · ${count(val, 'category', 'false_positive')} false alarm · ${count(val, 'category', 'missed_change')} missed`;
 }
 function renderMethod() {
   const s = state.meta.summary, P = s.params;
@@ -1227,15 +1237,15 @@ async function init() {
     $('subBtn').hidden = false; $('subSum').textContent = `${checked.length} places · ${checked.filter((r) => r.status === 'new_structures').length} with new roofs`;
     renderHiresSummary();
   }
-  $('zoneSum').textContent = `${meta.ladder.zones} zones · ${fmt(meta.ladder.zone_area_ha)} ha`;
-  if (meta.vlm) { $('vlmOnly').hidden = false; $('vlmOnly').textContent = `Rules ≠ VLM · ${meta.vlm.disagree.length}`; }
+  $('sitesOnly').title = `Hide the ${meta.ladder.zones} zones of 100 ha and more (${fmt(meta.ladder.zone_area_ha)} ha) from the list; their start squares stay on the map`;
+  if (meta.vlm) { $('vlmOnly').hidden = false; $('vlmOnly').textContent = `AI disagrees · ${meta.vlm.disagree.length}`; }
   if (REPO) $('repo').innerHTML = `Code: <a href="${REPO}">${REPO.replace('https://', '')}</a>`;
   const s = meta.summary;
   $('stats').innerHTML = `
-    <div class="stat"><b>${fmt(s.sites)}</b><span>candidate sites</span></div>
-    <div class="stat"><b>${fmt(s.area_ha)}</b><span>ha · ${fmt(s.area_m2)} m²</span></div>
-    <div class="stat"><b>1,000 m²</b><span>MMU · 10 px · 8-conn.</span></div>
-    <div class="stat"><b>${fmt(s.rejected)}</b><span>rejected · ${fmt(s.rejected_area_ha)} ha</span></div>`;
+    <div class="stat"><b>${fmt(s.sites)}</b><span>places to review</span></div>
+    <div class="stat"><b>${fmt(s.area_ha)}</b><span>hectares changed</span></div>
+    <div class="stat"><b>${fmt(s.rejected)}</b><span>set aside as fields</span></div>
+    <div class="stat"><b>1,000 m²</b><span>smallest place</span></div>`;
 
   const b = meta.image_bounds;
   state.img1 = L.imageOverlay(DATA + 's2_2023.jpg', b, { pane: 'images', attribution: 'Contains modified Copernicus Sentinel data [2023, 2025]' });

@@ -58,7 +58,7 @@ Also: [What existed before the start](#what-existed-before-the-start) · [Reposi
 - **Evidence ladder, sub-metre step.** For the first 40 sites and the start cells of the zones among them, dated pairs from the Esri World Imagery Wayback archive. The pair is the capture closest to each Sentinel-2 date. A roof model counts new roofed structures, and every capture since 2022 brackets when they appeared. The result changes `confidence`, `priority_rank`, `priority_reason` and `sensors_used`, never the site list or the sample check.
 - **Output.** It writes the files required by the brief and a static web map. The map has:
   - a swipe between the two dates;
-  - the queue, with a "Sites only" switch, and a site card;
+  - the queue, with a "Hide big zones" switch, and a site card (facts first, the numbers under Details);
   - for checked sites: the sub-metre pair with dates and a date bracket;
   - the sample check on 26 points;
   - export of the same files.
@@ -219,7 +219,7 @@ The ladder runs after the frozen Sentinel-2 run.
 - **Threshold.** From 100 ha on, the area term is already at its maximum of 3, so a site of 100 ha or more is `scale = zone`. This threshold is a choice of the team, not of the brief.
 - **Start cells.** Inside each zone, a 250 m grid ranks where to start, with the site formulas applied to the zone's own pixels in the cell: area of the zone in the cell + built-like surface + change strength.
 - **Files and map.** The top five cells of each zone are in [`outputs/zone_cells.csv`](outputs/zone_cells.csv) and on the map.
-- **Reason and list.** A zone's `priority_reason` says to review it by parts. On the map, "Sites only" hides zones from the list: then the largest of the first 20 rows is 66.27 ha.
+- **Reason and list.** A zone's `priority_reason` says to review it by parts. On the map, "Hide big zones" hides zones from the list: then the largest of the first 20 rows is 66.27 ha.
 
 **Sub-metre archive** ([`hires.py`](newtashkent/hires.py), results in [`outputs/hires_sites.csv`](outputs/hires_sites.csv)):
 
@@ -396,7 +396,7 @@ These two are built on top of the core task for developers, investors, GIS compa
 
 ### 6.2 AI note: local vision-language model (not evidence)
 
-A second opinion on the sub-metre pair, built and run by the team, shown in the site card as **AI note (local VLM, not evidence)** and as a **Rules ≠ VLM** filter above the queue. It never detects changes, never removes a site and never changes `confidence`, `priority_rank` or `status = requires_review`.
+A second opinion on the sub-metre pair, built and run by the team, shown in the site card as **AI note (local VLM, not evidence)** and as an **AI disagrees** filter above the queue. It never detects changes, never removes a site and never changes `confidence`, `priority_rank` or `status = requires_review`.
 
 - **Model.** Qwen3-VL-2B 8-bit (GGUF Q8_0 with an F16 vision projector), run offline with llama.cpp `llama-server`; no cloud API, weights not in the repository. Temperature 0, seed 42, at most 64 new tokens.
 - **Question.** Closed-set answers on the before/after chips of a site (Esri World Imagery Wayback, capture dates per chip, [`newtashkent/vlm_chips.py`](newtashkent/vlm_chips.py)): the main change inside the red outline (`building_footprint`, `paved_surface`, `earthworks`, `road`, `agriculture_or_bare_soil`, `demolition_only`, `vegetation_only`, `no_visible_change` or `unclear`), what is visible afterwards, and whether the ground is clearly visible. Prompts: [`newtashkent/vlm.py`](newtashkent/vlm.py); every answer is cached in `outputs/vlm_cache.jsonl`.
