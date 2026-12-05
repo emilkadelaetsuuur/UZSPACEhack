@@ -461,7 +461,7 @@ function renderApi() {
   const a = state.api, base = new URL(API, location.href).href, ex = (e) => e.example || e.path;
   const cell = a.endpoints.find((e) => e.path.startsWith('cells/')).example.replace('cells/', '').replace('.json', '');
   $('pop-api').innerHTML = `<h3>Data API v1 · ${esc(a.name)}<button class="x" type="button" aria-label="Close">×</button></h3>
-    <p>For GIS companies and insurers. Plain JSON and GeoJSON files: no key, no server code, the same data as the map. Base URL: <code>${esc(base)}</code>. Works from curl, Python, QGIS and any HTTP client. ${fmt(a.counts.sites)} sites, ${a.counts.cells} cells, periods ${a.periods.join(' → ')}.</p>
+    <p>For GIS companies and insurers. Plain JSON and GeoJSON files: no key, no server code, the same data as the map. Base URL: <code>${esc(base)}</code>. Works from curl, Python, QGIS and any HTTP client. ${a.access ? esc(a.access) + ' ' : ''}${fmt(a.counts.sites)} sites, ${a.counts.cells} cells, periods ${a.periods.join(' → ')}.</p>
     <h4>Endpoints</h4>
     <table class="t">${a.endpoints.map((e) => `<tr><td><a href="${API}${ex(e)}" target="_blank" rel="noopener"><code>${esc(e.path)}</code></a></td><td>${esc(e.what)}${e.size_mb ? ` · ${e.size_mb} MB` : ''}</td></tr>`).join('')}</table>
     <h4>Point lookup: is there construction change near an address point?</h4>

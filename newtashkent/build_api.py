@@ -166,6 +166,7 @@ def main():
         "bulk_files": ["../../outputs/review_queue.csv", "../../outputs/review_queue.geojson", "../../outputs/candidate_sites.gpkg",
                        "../../outputs/market_grid.csv", "../../outputs/market_sites.csv"],
         "client": "newtashkent/api_client.py in the repository: sites within a radius of a point (standard library only)",
+        "access": "No key. Send your own User-Agent: the host's proxy refuses some library defaults (e.g. Python-urllib).",
         "fields": FIELDS, "rules": RULES, "licences": LICENCES,
     }
     index["endpoints"][0]["size_mb"] = round((API / "sites.geojson").stat().st_size / 1e6, 1)

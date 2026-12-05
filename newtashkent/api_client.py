@@ -17,11 +17,14 @@ import urllib.request
 
 DEFAULT_BASE = "https://godeye.moddai.uz/api/v1"
 EARTH_M = 6371008.8
+# The site sits behind Cloudflare, which refuses the library-default "Python-urllib" agent (error 1010).
+USER_AGENT = "godeye-api-client/1.0"
 
 
 def get(base, path):
+    req = urllib.request.Request(f"{base.rstrip('/')}/{path}", headers={"User-Agent": USER_AGENT})
     try:
-        with urllib.request.urlopen(f"{base.rstrip('/')}/{path}", timeout=30) as r:
+        with urllib.request.urlopen(req, timeout=30) as r:
             return json.load(r)
     except urllib.error.HTTPError as e:
         if e.code == 404:
