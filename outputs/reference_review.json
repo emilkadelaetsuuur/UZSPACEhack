@@ -1,0 +1,209 @@
+{
+  "note": "Report only. The official sample check (outputs/validation_results.csv) is unchanged. Visual labels are a first pass on dated sub-metre archive imagery, AI-assisted first pass, to be confirmed by a team member; not expert or field verification.",
+  "points": 34,
+  "coarse_pairs": 14,
+  "visual_labels": {
+    "unchanged": 24,
+    "construction_change": 5,
+    "unclear": 5
+  },
+  "agreement": {
+    "compared": 25,
+    "agree": 17,
+    "disagree": [
+      {
+        "point_id": "DEV-01",
+        "suggested_label": "construction_change",
+        "visual_label": "unchanged",
+        "seen": "orchard or field edge and a tree line on both captures; no structure within 30 m (enlarged ~0.9 m tiles)"
+      },
+      {
+        "point_id": "DEV-03",
+        "suggested_label": "construction_change",
+        "visual_label": "unchanged",
+        "seen": "field: green crop in 03/2023, harvested with regular furrow lines in 09/2025; no grading visible (coarse)"
+      },
+      {
+        "point_id": "VAL-02",
+        "suggested_label": "construction_change",
+        "visual_label": "unchanged",
+        "seen": "fenced yard with small sheds, the same layout on both captures; a new large roof about 100 m north is outside the area reviewed (coarse)"
+      },
+      {
+        "point_id": "VAL-06",
+        "suggested_label": "construction_change",
+        "visual_label": "unchanged",
+        "seen": "crop field with tree rows, harvested in the after capture; no building or grading"
+      },
+      {
+        "point_id": "VAL-07",
+        "suggested_label": "construction_change",
+        "visual_label": "unchanged",
+        "seen": "field on both captures (stubble, then ploughed) with farm tracks; no grading"
+      },
+      {
+        "point_id": "VAL-08",
+        "suggested_label": "construction_change",
+        "visual_label": "unchanged",
+        "seen": "tree line and ditch between fields on both captures"
+      },
+      {
+        "point_id": "VAL-09",
+        "suggested_label": "construction_change",
+        "visual_label": "unchanged",
+        "seen": "field: crop in 10/2023, harvested with bale rows in 09/2025"
+      },
+      {
+        "point_id": "VAL-10",
+        "suggested_label": "construction_change",
+        "visual_label": "unchanged",
+        "seen": "field: green crop in 10/2023, ploughed and bare in 09/2025"
+      }
+    ],
+    "unclear_on_imagery": [
+      "VAL-04",
+      "VAL-13"
+    ]
+  },
+  "pack_uncertain_points": {
+    "total": 7,
+    "resolved": [
+      {
+        "point_id": "VAL-21",
+        "set": "validation",
+        "visual_label": "unchanged",
+        "seen": "dark ground (burnt or wet vegetation) in 10/2023, dry grass in 09/2025; the same small shed about 20 m north and round patches at the point on both; no new structure (coarse)"
+      },
+      {
+        "point_id": "VAL-22",
+        "set": "validation",
+        "visual_label": "unchanged",
+        "seen": "field south of a highway: stubble in 10/2023, newly planted vineyard or orchard rows in 09/2025; highway the same; no structure"
+      },
+      {
+        "point_id": "VAL-23",
+        "set": "validation",
+        "visual_label": "unchanged",
+        "seen": "hillside grassland, a greener patch in 10/2023 and dry in 09/2025; no structure or grading (coarse)"
+      },
+      {
+        "point_id": "VAL-25",
+        "set": "validation",
+        "visual_label": "unchanged",
+        "seen": "orchard rows with farm tracks on both captures; trees grown; no structure"
+      }
+    ],
+    "still_unclear": [
+      "DEV-08",
+      "VAL-24",
+      "VAL-26"
+    ]
+  },
+  "validation_categories": {
+    "pack_labels_official": {
+      "supported_detection": 9,
+      "false_positive": 1,
+      "missed_change": 1,
+      "correctly_unchanged": 9,
+      "uncertain_case": 6
+    },
+    "visual_labels_report_only": {
+      "supported_detection": 3,
+      "false_positive": 8,
+      "missed_change": 0,
+      "correctly_unchanged": 11,
+      "uncertain_case": 4
+    },
+    "changed_points": [
+      {
+        "point_id": "VAL-02",
+        "suggested_label": "construction_change",
+        "visual_label": "unchanged",
+        "category": "supported_detection",
+        "category_visual": "false_positive"
+      },
+      {
+        "point_id": "VAL-04",
+        "suggested_label": "construction_change",
+        "visual_label": "unclear",
+        "category": "supported_detection",
+        "category_visual": "uncertain_case"
+      },
+      {
+        "point_id": "VAL-06",
+        "suggested_label": "construction_change",
+        "visual_label": "unchanged",
+        "category": "supported_detection",
+        "category_visual": "false_positive"
+      },
+      {
+        "point_id": "VAL-07",
+        "suggested_label": "construction_change",
+        "visual_label": "unchanged",
+        "category": "missed_change",
+        "category_visual": "correctly_unchanged"
+      },
+      {
+        "point_id": "VAL-08",
+        "suggested_label": "construction_change",
+        "visual_label": "unchanged",
+        "category": "supported_detection",
+        "category_visual": "false_positive"
+      },
+      {
+        "point_id": "VAL-09",
+        "suggested_label": "construction_change",
+        "visual_label": "unchanged",
+        "category": "supported_detection",
+        "category_visual": "false_positive"
+      },
+      {
+        "point_id": "VAL-10",
+        "suggested_label": "construction_change",
+        "visual_label": "unchanged",
+        "category": "supported_detection",
+        "category_visual": "false_positive"
+      },
+      {
+        "point_id": "VAL-13",
+        "suggested_label": "unchanged",
+        "visual_label": "unclear",
+        "category": "correctly_unchanged",
+        "category_visual": "uncertain_case"
+      },
+      {
+        "point_id": "VAL-21",
+        "suggested_label": "uncertain",
+        "visual_label": "unchanged",
+        "category": "uncertain_case",
+        "category_visual": "correctly_unchanged"
+      },
+      {
+        "point_id": "VAL-22",
+        "suggested_label": "uncertain",
+        "visual_label": "unchanged",
+        "category": "uncertain_case",
+        "category_visual": "correctly_unchanged"
+      },
+      {
+        "point_id": "VAL-23",
+        "suggested_label": "uncertain",
+        "visual_label": "unchanged",
+        "category": "uncertain_case",
+        "category_visual": "false_positive"
+      },
+      {
+        "point_id": "VAL-25",
+        "suggested_label": "uncertain",
+        "visual_label": "unchanged",
+        "category": "uncertain_case",
+        "category_visual": "false_positive"
+      }
+    ]
+  },
+  "s1_vv_change_ours_vs_pack": {
+    "points": 34,
+    "correlation": 0.788,
+    "mean_abs_difference_db": 1.49
+  }
+}

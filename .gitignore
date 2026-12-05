@@ -23,3 +23,6 @@
 # Tuning by-products and caches
 outputs/dev_quicklook.png
 __pycache__/
+
+# Contact sheets of the reference review hold sub-metre archive cut-outs (Esri terms): published on the site, not committed
+outputs/reference_contact_sheet_*.jpg

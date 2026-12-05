@@ -36,12 +36,14 @@ FIELDS = {
     "area_m2": "Site area in m2, computed in EPSG:32642",
     "period_1, period_2": "Sentinel-2 acquisition dates compared",
     "priority_rank": "Review order, 1 = first",
+    "field_share": "Share of the site green again in spring 2025 and spring 2026 (Sentinel-2, seasons.py); half or more reads like a field. A hint, not in the rank: the rule failed its development-point check",
     "priority_reason": "Why the site is at this rank, in words",
     "status": "Always requires_review: physical change only, never a legal, permit or ownership statement",
     "evidence_note": "Observed spectral change and caveats",
     "change_type": "building_footprint, paved_surface, earthworks, road or other (spectral class)",
     "confidence": "high, medium or uncertain",
-    "sensors_used": "S2, or S2+VHR where a sub-metre archive pair was used",
+    "sensors_used": "S2+S1 (Sentinel-2 and Sentinel-1), or S2+S1+VHR where a sub-metre archive pair was used",
+    "s1_*": "Sentinel-1 radar values for reference (s1.py): s1_mean_dvv_db site mean VV change in dB, s1_groups groups of 1,000 m2 up by the development-point threshold. Not scored (s1_signal empty): the same rule fires as often outside the sites",
     "scale": "site, or zone for 100 ha and more (review by parts)",
     "hires_*": "Sub-metre archive check (first 40 sites): status, new roofed structures, image dates",
     "new_built_ha": "Built-like surface new in the second period inside the site (market.py)",
@@ -58,6 +60,8 @@ LICENCES = [
     "Contains modified Copernicus Sentinel data [2023, 2025] (free, including commercial use, with this attribution).",
     "Road context: OpenStreetMap contributors, ODbL.",
     "hires_* fields are derived from Esri World Imagery Wayback; Esri's terms apply to their use.",
+    "s1_* fields: Sentinel-1 RTC from Microsoft Planetary Computer (contains modified Copernicus Sentinel data [2023, 2025]).",
+    "field_share: Sentinel-2 L2A from Microsoft Planetary Computer (contains modified Copernicus Sentinel data [2025, 2026]).",
 ]
 
 

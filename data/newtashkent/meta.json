@@ -341,8 +341,8 @@
   },
   "hires_new_structures_total": 155,
   "sensors_used": {
-   "S2": 5558,
-   "S2+VHR": 29
+   "S2+S1": 5558,
+   "S2+S1+VHR": 29
   },
   "confidence_s2": {
    "medium": 3120,
@@ -357,7 +357,710 @@
   "confidence_changed": 11,
   "rank_changed": 42,
   "confirmation_value": 1.0,
-  "top20_sites_only_max_ha": 66.27
+  "radar_value": 1.0,
+  "top20_sites_only_max_ha": 66.27,
+  "s1": {
+   "used_for_ranking": false,
+   "threshold_db": 2.13,
+   "sites_meeting_site_rule": 744,
+   "area_ha_meeting_site_rule": 6648.68,
+   "background_control": {
+    "share_of_pixels_up_inside_sites": 0.119,
+    "share_of_pixels_up_outside_sites": 0.138,
+    "groups_per_100ha_inside_sites": 20.1,
+    "groups_per_100ha_outside_sites": 26.5,
+    "rule": "use the site signal for ranking only if groups per 100 ha inside sites > outside sites"
+   },
+   "confirmed_sites": 12,
+   "confirmed_area_ha": 1531.89
+  },
+  "seasons": {
+   "passes_dev": false,
+   "used_for_queue": false,
+   "first_sites": 5587,
+   "first_area_ha": 9367.01,
+   "after_sites": 0,
+   "after_area_ha": 0.0,
+   "green_again_sites": 3273,
+   "green_again_area_ha": 7463.59,
+   "green_again_by_change_type": {
+    "other": 2536,
+    "earthworks": 670,
+    "building_footprint": 45,
+    "road": 14,
+    "paved_surface": 8
+   },
+   "green_again_in_top": {
+    "20": 7,
+    "100": 44,
+    "500": 177
+   },
+   "green_again_with_new_roofs": 2
+  }
+ },
+ "s1": {
+  "written": "2026-12-06T00:36:39",
+  "source": "Microsoft Planetary Computer, collection sentinel-1-rtc (gamma0 RTC, 10 m)",
+  "platform": "sentinel-1a",
+  "window_days": 28,
+  "attempt_1": {
+   "processing": "mean over all four relative orbits (71, 78, 151, 173) of the per-orbit dB change",
+   "threshold_db": 0.51,
+   "separates_on_dev": false,
+   "development_points_dvv_db": {
+    "DEV-01": 0.94,
+    "DEV-02": -0.11,
+    "DEV-03": -0.29,
+    "DEV-04": -3.24,
+    "DEV-05": 1.13,
+    "DEV-06": 0.4,
+    "DEV-07": 1.03,
+    "DEV-08": -0.86
+   },
+   "outcome": "failed its own development-point rule, not used; that run also printed validation and site values"
+  },
+  "orbit_rule": "the relative orbit whose VV change at the 8 development points agrees best (Pearson r) with the pack's own s1_vv_diff_db there, among orbits covering the whole area",
+  "orbits_scored": {
+   "71": {
+    "dates": {
+     "2023": [
+      "2023-08-12",
+      "2023-08-24",
+      "2023-09-05"
+     ],
+     "2025": [
+      "2025-07-20",
+      "2025-08-01",
+      "2025-08-13",
+      "2025-08-25",
+      "2025-09-06"
+     ]
+    },
+    "area_covered": 1.0,
+    "dev_r_with_pack": 0.8,
+    "dev_dvv_db": {
+     "DEV-01": 2.93,
+     "DEV-02": 4.01,
+     "DEV-03": -0.54,
+     "DEV-04": -1.27,
+     "DEV-05": 0.35,
+     "DEV-06": 1.33,
+     "DEV-07": 1.09,
+     "DEV-08": -0.69
+    }
+   },
+   "78": {
+    "dates": {
+     "2023": [
+      "2023-07-20",
+      "2023-08-01",
+      "2023-08-13",
+      "2023-08-25",
+      "2023-09-06"
+     ],
+     "2025": [
+      "2025-07-21",
+      "2025-08-02",
+      "2025-08-14",
+      "2025-08-26",
+      "2025-09-07"
+     ]
+    },
+    "area_covered": 0.358,
+    "dev_r_with_pack": null,
+    "dev_dvv_db": {
+     "DEV-01": 0.13,
+     "DEV-02": -0.3,
+     "DEV-03": -0.83,
+     "DEV-04": null,
+     "DEV-05": null,
+     "DEV-06": -0.79,
+     "DEV-07": null,
+     "DEV-08": -1.32
+    }
+   },
+   "151": {
+    "dates": {
+     "2023": [
+      "2023-07-25",
+      "2023-08-06",
+      "2023-08-18",
+      "2023-08-30",
+      "2023-09-11"
+     ],
+     "2025": [
+      "2025-07-26",
+      "2025-08-07",
+      "2025-08-19",
+      "2025-08-31",
+      "2025-09-12"
+     ]
+    },
+    "area_covered": 1.0,
+    "dev_r_with_pack": 0.48,
+    "dev_dvv_db": {
+     "DEV-01": 0.55,
+     "DEV-02": -0.78,
+     "DEV-03": -1.01,
+     "DEV-04": -2.57,
+     "DEV-05": 2.13,
+     "DEV-06": 1.52,
+     "DEV-07": -0.8,
+     "DEV-08": -2.27
+    }
+   },
+   "173": {
+    "dates": {
+     "2023": [
+      "2023-07-26",
+      "2023-08-07",
+      "2023-08-19",
+      "2023-09-12"
+     ],
+     "2025": [
+      "2025-07-27",
+      "2025-08-08",
+      "2025-08-20",
+      "2025-09-01"
+     ]
+    },
+    "area_covered": 1.0,
+    "dev_r_with_pack": -0.24,
+    "dev_dvv_db": {
+     "DEV-01": 0.17,
+     "DEV-02": -3.39,
+     "DEV-03": 1.2,
+     "DEV-04": -5.89,
+     "DEV-05": 0.92,
+     "DEV-06": -0.46,
+     "DEV-07": 2.81,
+     "DEV-08": 0.83
+    }
+   }
+  },
+  "orbit_used": 71,
+  "orbit_dates": {
+   "2023": [
+    "2023-08-12",
+    "2023-08-24",
+    "2023-09-05"
+   ],
+   "2025": [
+    "2025-07-20",
+    "2025-08-01",
+    "2025-08-13",
+    "2025-08-25",
+    "2025-09-06"
+   ]
+  },
+  "rule": "THRESHOLD_DB = midpoint between the highest VV change at an 'unchanged' development point and the lowest at a 'building_structure_change' development point; earthworks points left out (no double bounce)",
+  "development_points": [
+   {
+    "point_id": "DEV-01",
+    "stratum": "building_structure_change",
+    "label": "construction_change",
+    "s1_dvv_db": 2.930000066757202,
+    "s1_vv_diff_db": 5.12
+   },
+   {
+    "point_id": "DEV-02",
+    "stratum": "building_structure_change",
+    "label": "construction_change",
+    "s1_dvv_db": 4.010000228881836,
+    "s1_vv_diff_db": 3.22
+   },
+   {
+    "point_id": "DEV-03",
+    "stratum": "major_earthworks_grading",
+    "label": "construction_change",
+    "s1_dvv_db": -0.5400000214576721,
+    "s1_vv_diff_db": -0.54
+   },
+   {
+    "point_id": "DEV-04",
+    "stratum": "major_earthworks_grading",
+    "label": "construction_change",
+    "s1_dvv_db": -1.2699999809265137,
+    "s1_vv_diff_db": -0.32
+   },
+   {
+    "point_id": "DEV-05",
+    "stratum": "unchanged_vegetated",
+    "label": "unchanged",
+    "s1_dvv_db": 0.3499999940395355,
+    "s1_vv_diff_db": 0.64
+   },
+   {
+    "point_id": "DEV-06",
+    "stratum": "unchanged_urban",
+    "label": "unchanged",
+    "s1_dvv_db": 1.3300000429153442,
+    "s1_vv_diff_db": 0.93
+   },
+   {
+    "point_id": "DEV-07",
+    "stratum": "unchanged_vegetated",
+    "label": "unchanged",
+    "s1_dvv_db": 1.090000033378601,
+    "s1_vv_diff_db": -1.13
+   },
+   {
+    "point_id": "DEV-08",
+    "stratum": "ambiguous_bare_soil_or_small",
+    "label": "uncertain",
+    "s1_dvv_db": -0.6899999976158142,
+    "s1_vv_diff_db": -3.58
+   }
+  ],
+  "threshold_db": 2.13,
+  "separates_on_dev": true,
+  "site_rule": "radar structure signal = a connected group (8-conn) of 10+ pixels with VV change >= threshold inside the site",
+  "validation_points": "not used for the orbit or the threshold; compared after both were written (s1_points.csv, s1_check.json)",
+  "background_control": {
+   "share_of_pixels_up_inside_sites": 0.119,
+   "share_of_pixels_up_outside_sites": 0.138,
+   "groups_per_100ha_inside_sites": 20.1,
+   "groups_per_100ha_outside_sites": 26.5,
+   "rule": "use the site signal for ranking only if groups per 100 ha inside sites > outside sites"
+  },
+  "used_for_ranking": false
+ },
+ "s1_check": {
+  "validation_r_with_pack": 0.79,
+  "validation_median_abs_diff_db": 1.55,
+  "validation_above_threshold": {
+   "building_structure_change": "4 of 6",
+   "major_earthworks_grading": "0 of 4",
+   "unchanged_vegetated": "0 of 8",
+   "unchanged_urban": "1 of 2",
+   "ambiguous_bare_soil_or_small": "2 of 6"
+  },
+  "orbit_used": 71,
+  "threshold_db": 2.13,
+  "background_control": {
+   "share_of_pixels_up_inside_sites": 0.119,
+   "share_of_pixels_up_outside_sites": 0.138,
+   "groups_per_100ha_inside_sites": 20.1,
+   "groups_per_100ha_outside_sites": 26.5,
+   "rule": "use the site signal for ranking only if groups per 100 ha inside sites > outside sites"
+  },
+  "used_for_ranking": false
+ },
+ "seasons": {
+  "written": "2026-12-06T00:32:04",
+  "source": "Microsoft Planetary Computer, collection sentinel-2-l2a, tile 42TWL",
+  "seasons": {
+   "2025": [
+    "2025-03-01",
+    "2025-07-31"
+   ],
+   "2026": [
+    "2026-03-01",
+    "2026-08-31"
+   ]
+  },
+  "max_cloud_percent": 40,
+  "scenes": {
+   "2025": [
+    "2025-03-01",
+    "2025-03-04",
+    "2025-03-11",
+    "2025-03-14",
+    "2025-03-16",
+    "2025-03-19",
+    "2025-03-21",
+    "2025-03-29",
+    "2025-03-31",
+    "2025-04-08",
+    "2025-04-10",
+    "2025-04-12",
+    "2025-04-20",
+    "2025-04-23",
+    "2025-04-25",
+    "2025-04-30",
+    "2025-05-02",
+    "2025-05-03",
+    "2025-05-05",
+    "2025-05-10",
+    "2025-05-13",
+    "2025-05-15",
+    "2025-05-18",
+    "2025-05-20",
+    "2025-05-22",
+    "2025-05-23",
+    "2025-05-25",
+    "2025-05-28",
+    "2025-05-30",
+    "2025-06-02",
+    "2025-06-04",
+    "2025-06-09",
+    "2025-06-11",
+    "2025-06-12",
+    "2025-06-14",
+    "2025-06-17",
+    "2025-06-19",
+    "2025-06-22",
+    "2025-06-24",
+    "2025-06-27",
+    "2025-06-29",
+    "2025-07-02",
+    "2025-07-04",
+    "2025-07-07",
+    "2025-07-09",
+    "2025-07-12",
+    "2025-07-14",
+    "2025-07-17",
+    "2025-07-19",
+    "2025-07-21",
+    "2025-07-22",
+    "2025-07-24",
+    "2025-07-29"
+   ],
+   "2026": [
+    "2026-03-01",
+    "2026-03-11",
+    "2026-03-16",
+    "2026-03-21",
+    "2026-03-24",
+    "2026-03-28",
+    "2026-03-31",
+    "2026-04-10",
+    "2026-04-13",
+    "2026-04-25",
+    "2026-04-28",
+    "2026-05-05",
+    "2026-05-15",
+    "2026-05-20",
+    "2026-05-25",
+    "2026-05-27",
+    "2026-06-02",
+    "2026-06-07",
+    "2026-06-12",
+    "2026-06-14",
+    "2026-06-16",
+    "2026-06-19",
+    "2026-06-22",
+    "2026-06-24",
+    "2026-06-27",
+    "2026-06-29",
+    "2026-07-04",
+    "2026-07-06",
+    "2026-07-07",
+    "2026-07-09",
+    "2026-07-12",
+    "2026-07-14",
+    "2026-07-17",
+    "2026-07-19",
+    "2026-07-22",
+    "2026-07-24",
+    "2026-07-26",
+    "2026-07-27",
+    "2026-07-29",
+    "2026-08-01",
+    "2026-08-03",
+    "2026-08-06",
+    "2026-08-08",
+    "2026-08-11",
+    "2026-08-13",
+    "2026-08-15",
+    "2026-08-16",
+    "2026-08-18",
+    "2026-08-21",
+    "2026-08-23",
+    "2026-08-26",
+    "2026-08-28"
+   ]
+  },
+  "pixel_rule": "green in a season = NDVI > 0.45 (detect_changes.CROP_NDVI) on at least one clear date (SCL (2, 4, 5, 7)); field = green in both seasons",
+  "site_rule": "field_cycle = share of the site's pixels (clear in both seasons) that are field >= 0.5",
+  "development_points": [
+   {
+    "point_id": "DEV-01",
+    "stratum": "building_structure_change",
+    "label": "construction_change",
+    "green_2025": true,
+    "green_2026": true,
+    "field_cycle": true
+   },
+   {
+    "point_id": "DEV-02",
+    "stratum": "building_structure_change",
+    "label": "construction_change",
+    "green_2025": false,
+    "green_2026": false,
+    "field_cycle": false
+   },
+   {
+    "point_id": "DEV-03",
+    "stratum": "major_earthworks_grading",
+    "label": "construction_change",
+    "green_2025": true,
+    "green_2026": true,
+    "field_cycle": true
+   },
+   {
+    "point_id": "DEV-04",
+    "stratum": "major_earthworks_grading",
+    "label": "construction_change",
+    "green_2025": false,
+    "green_2026": false,
+    "field_cycle": false
+   },
+   {
+    "point_id": "DEV-05",
+    "stratum": "unchanged_vegetated",
+    "label": "unchanged",
+    "green_2025": true,
+    "green_2026": true,
+    "field_cycle": true
+   },
+   {
+    "point_id": "DEV-06",
+    "stratum": "unchanged_urban",
+    "label": "unchanged",
+    "green_2025": false,
+    "green_2026": false,
+    "field_cycle": false
+   },
+   {
+    "point_id": "DEV-07",
+    "stratum": "unchanged_vegetated",
+    "label": "unchanged",
+    "green_2025": true,
+    "green_2026": true,
+    "field_cycle": true
+   },
+   {
+    "point_id": "DEV-08",
+    "stratum": "ambiguous_bare_soil_or_small",
+    "label": "uncertain",
+    "green_2025": true,
+    "green_2026": true,
+    "field_cycle": true
+   }
+  ],
+  "dev_rule": "no development construction point (DEV-01 to DEV-04) may be a field",
+  "field_share_min": 0.5,
+  "passes_dev": false,
+  "validation_points": "not used to set anything; compared after this file was written (seasons_points.csv)",
+  "validation_check": {
+   "building_structure_change": "3 of 6 marked field",
+   "major_earthworks_grading": "4 of 4 marked field",
+   "unchanged_vegetated": "7 of 8 marked field",
+   "unchanged_urban": "0 of 2 marked field",
+   "ambiguous_bare_soil_or_small": "3 of 6 marked field"
+  },
+  "sites_field_cycle": 0,
+  "sites_green_again_reference": 3273
+ },
+ "reference_review": {
+  "note": "Report only. The official sample check (outputs/validation_results.csv) is unchanged. Visual labels are a first pass on dated sub-metre archive imagery, AI-assisted first pass, to be confirmed by a team member; not expert or field verification.",
+  "points": 34,
+  "coarse_pairs": 14,
+  "visual_labels": {
+   "unchanged": 24,
+   "construction_change": 5,
+   "unclear": 5
+  },
+  "agreement": {
+   "compared": 25,
+   "agree": 17,
+   "disagree": [
+    {
+     "point_id": "DEV-01",
+     "suggested_label": "construction_change",
+     "visual_label": "unchanged",
+     "seen": "orchard or field edge and a tree line on both captures; no structure within 30 m (enlarged ~0.9 m tiles)"
+    },
+    {
+     "point_id": "DEV-03",
+     "suggested_label": "construction_change",
+     "visual_label": "unchanged",
+     "seen": "field: green crop in 03/2023, harvested with regular furrow lines in 09/2025; no grading visible (coarse)"
+    },
+    {
+     "point_id": "VAL-02",
+     "suggested_label": "construction_change",
+     "visual_label": "unchanged",
+     "seen": "fenced yard with small sheds, the same layout on both captures; a new large roof about 100 m north is outside the area reviewed (coarse)"
+    },
+    {
+     "point_id": "VAL-06",
+     "suggested_label": "construction_change",
+     "visual_label": "unchanged",
+     "seen": "crop field with tree rows, harvested in the after capture; no building or grading"
+    },
+    {
+     "point_id": "VAL-07",
+     "suggested_label": "construction_change",
+     "visual_label": "unchanged",
+     "seen": "field on both captures (stubble, then ploughed) with farm tracks; no grading"
+    },
+    {
+     "point_id": "VAL-08",
+     "suggested_label": "construction_change",
+     "visual_label": "unchanged",
+     "seen": "tree line and ditch between fields on both captures"
+    },
+    {
+     "point_id": "VAL-09",
+     "suggested_label": "construction_change",
+     "visual_label": "unchanged",
+     "seen": "field: crop in 10/2023, harvested with bale rows in 09/2025"
+    },
+    {
+     "point_id": "VAL-10",
+     "suggested_label": "construction_change",
+     "visual_label": "unchanged",
+     "seen": "field: green crop in 10/2023, ploughed and bare in 09/2025"
+    }
+   ],
+   "unclear_on_imagery": [
+    "VAL-04",
+    "VAL-13"
+   ]
+  },
+  "pack_uncertain_points": {
+   "total": 7,
+   "resolved": [
+    {
+     "point_id": "VAL-21",
+     "set": "validation",
+     "visual_label": "unchanged",
+     "seen": "dark ground (burnt or wet vegetation) in 10/2023, dry grass in 09/2025; the same small shed about 20 m north and round patches at the point on both; no new structure (coarse)"
+    },
+    {
+     "point_id": "VAL-22",
+     "set": "validation",
+     "visual_label": "unchanged",
+     "seen": "field south of a highway: stubble in 10/2023, newly planted vineyard or orchard rows in 09/2025; highway the same; no structure"
+    },
+    {
+     "point_id": "VAL-23",
+     "set": "validation",
+     "visual_label": "unchanged",
+     "seen": "hillside grassland, a greener patch in 10/2023 and dry in 09/2025; no structure or grading (coarse)"
+    },
+    {
+     "point_id": "VAL-25",
+     "set": "validation",
+     "visual_label": "unchanged",
+     "seen": "orchard rows with farm tracks on both captures; trees grown; no structure"
+    }
+   ],
+   "still_unclear": [
+    "DEV-08",
+    "VAL-24",
+    "VAL-26"
+   ]
+  },
+  "validation_categories": {
+   "pack_labels_official": {
+    "supported_detection": 9,
+    "false_positive": 1,
+    "missed_change": 1,
+    "correctly_unchanged": 9,
+    "uncertain_case": 6
+   },
+   "visual_labels_report_only": {
+    "supported_detection": 3,
+    "false_positive": 8,
+    "missed_change": 0,
+    "correctly_unchanged": 11,
+    "uncertain_case": 4
+   },
+   "changed_points": [
+    {
+     "point_id": "VAL-02",
+     "suggested_label": "construction_change",
+     "visual_label": "unchanged",
+     "category": "supported_detection",
+     "category_visual": "false_positive"
+    },
+    {
+     "point_id": "VAL-04",
+     "suggested_label": "construction_change",
+     "visual_label": "unclear",
+     "category": "supported_detection",
+     "category_visual": "uncertain_case"
+    },
+    {
+     "point_id": "VAL-06",
+     "suggested_label": "construction_change",
+     "visual_label": "unchanged",
+     "category": "supported_detection",
+     "category_visual": "false_positive"
+    },
+    {
+     "point_id": "VAL-07",
+     "suggested_label": "construction_change",
+     "visual_label": "unchanged",
+     "category": "missed_change",
+     "category_visual": "correctly_unchanged"
+    },
+    {
+     "point_id": "VAL-08",
+     "suggested_label": "construction_change",
+     "visual_label": "unchanged",
+     "category": "supported_detection",
+     "category_visual": "false_positive"
+    },
+    {
+     "point_id": "VAL-09",
+     "suggested_label": "construction_change",
+     "visual_label": "unchanged",
+     "category": "supported_detection",
+     "category_visual": "false_positive"
+    },
+    {
+     "point_id": "VAL-10",
+     "suggested_label": "construction_change",
+     "visual_label": "unchanged",
+     "category": "supported_detection",
+     "category_visual": "false_positive"
+    },
+    {
+     "point_id": "VAL-13",
+     "suggested_label": "unchanged",
+     "visual_label": "unclear",
+     "category": "correctly_unchanged",
+     "category_visual": "uncertain_case"
+    },
+    {
+     "point_id": "VAL-21",
+     "suggested_label": "uncertain",
+     "visual_label": "unchanged",
+     "category": "uncertain_case",
+     "category_visual": "correctly_unchanged"
+    },
+    {
+     "point_id": "VAL-22",
+     "suggested_label": "uncertain",
+     "visual_label": "unchanged",
+     "category": "uncertain_case",
+     "category_visual": "correctly_unchanged"
+    },
+    {
+     "point_id": "VAL-23",
+     "suggested_label": "uncertain",
+     "visual_label": "unchanged",
+     "category": "uncertain_case",
+     "category_visual": "false_positive"
+    },
+    {
+     "point_id": "VAL-25",
+     "suggested_label": "uncertain",
+     "visual_label": "unchanged",
+     "category": "uncertain_case",
+     "category_visual": "false_positive"
+    }
+   ]
+  },
+  "s1_vv_change_ours_vs_pack": {
+   "points": 34,
+   "correlation": 0.788,
+   "mean_abs_difference_db": 1.49
+  }
  },
  "filter_trial": {
   "what": "Trial: farm-filter rule 1 also requires a regular, uniform field (as rules 2 and 3 do)",

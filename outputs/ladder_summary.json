@@ -26,8 +26,8 @@
   },
   "hires_new_structures_total": 155,
   "sensors_used": {
-    "S2": 5558,
-    "S2+VHR": 29
+    "S2+S1": 5558,
+    "S2+S1+VHR": 29
   },
   "confidence_s2": {
     "medium": 3120,
@@ -42,5 +42,44 @@
   "confidence_changed": 11,
   "rank_changed": 42,
   "confirmation_value": 1.0,
-  "top20_sites_only_max_ha": 66.27
+  "radar_value": 1.0,
+  "top20_sites_only_max_ha": 66.27,
+  "s1": {
+    "used_for_ranking": false,
+    "threshold_db": 2.13,
+    "sites_meeting_site_rule": 744,
+    "area_ha_meeting_site_rule": 6648.68,
+    "background_control": {
+      "share_of_pixels_up_inside_sites": 0.119,
+      "share_of_pixels_up_outside_sites": 0.138,
+      "groups_per_100ha_inside_sites": 20.1,
+      "groups_per_100ha_outside_sites": 26.5,
+      "rule": "use the site signal for ranking only if groups per 100 ha inside sites > outside sites"
+    },
+    "confirmed_sites": 12,
+    "confirmed_area_ha": 1531.89
+  },
+  "seasons": {
+    "passes_dev": false,
+    "used_for_queue": false,
+    "first_sites": 5587,
+    "first_area_ha": 9367.01,
+    "after_sites": 0,
+    "after_area_ha": 0.0,
+    "green_again_sites": 3273,
+    "green_again_area_ha": 7463.59,
+    "green_again_by_change_type": {
+      "other": 2536,
+      "earthworks": 670,
+      "building_footprint": 45,
+      "road": 14,
+      "paved_surface": 8
+    },
+    "green_again_in_top": {
+      "20": 7,
+      "100": 44,
+      "500": 177
+    },
+    "green_again_with_new_roofs": 2
+  }
 }

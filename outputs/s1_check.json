@@ -1,0 +1,21 @@
+{
+  "validation_r_with_pack": 0.79,
+  "validation_median_abs_diff_db": 1.55,
+  "validation_above_threshold": {
+    "building_structure_change": "4 of 6",
+    "major_earthworks_grading": "0 of 4",
+    "unchanged_vegetated": "0 of 8",
+    "unchanged_urban": "1 of 2",
+    "ambiguous_bare_soil_or_small": "2 of 6"
+  },
+  "orbit_used": 71,
+  "threshold_db": 2.13,
+  "background_control": {
+    "share_of_pixels_up_inside_sites": 0.119,
+    "share_of_pixels_up_outside_sites": 0.138,
+    "groups_per_100ha_inside_sites": 20.1,
+    "groups_per_100ha_outside_sites": 26.5,
+    "rule": "use the site signal for ranking only if groups per 100 ha inside sites > outside sites"
+  },
+  "used_for_ranking": false
+}

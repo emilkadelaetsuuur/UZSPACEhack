@@ -1,0 +1,74 @@
+{
+  "generated": "2026-12-06T00:38",
+  "what": "ResNet-18 roof model of hires.py on New Tashkent, against the pack's OSM buildings (03_context/osm_buildings.gpkg)",
+  "params": {
+    "SEED": 20261206,
+    "STRATA": 4,
+    "PLACE_M": 240.0,
+    "PER_PLACE": 20,
+    "MIN_PER_PLACE": 5,
+    "MIN_BUILDING_M2": 100.0,
+    "NEG_CLEAR_M": 50.0,
+    "CELL_M": 10.0,
+    "ROOF_P": 0.8,
+    "COARSE_M": 0.6,
+    "COARSE_TILES_MAX": 0.5,
+    "MIN_COVERAGE": 0.7,
+    "capture": "closest to 2025-08-16 among captures since 2022 (hires.py's 'after')"
+  },
+  "captures": {
+    "2023-10-29": 5,
+    "2024-06-25": 1,
+    "2025-09-01": 11,
+    "2025-09-12": 19,
+    "2025-11-02": 19
+  },
+  "all": {
+    "osm_building_cells": 276,
+    "roof_on_osm_building": 168,
+    "recall_on_osm_buildings": 0.609,
+    "no_osm_building_cells": 305,
+    "roof_on_no_osm_building": 2,
+    "roof_rate_on_no_osm_cells": 0.007,
+    "places": 55
+  },
+  "fine_imagery": {
+    "osm_building_cells": 231,
+    "roof_on_osm_building": 164,
+    "recall_on_osm_buildings": 0.71,
+    "no_osm_building_cells": 165,
+    "roof_on_no_osm_building": 1,
+    "roof_rate_on_no_osm_cells": 0.006,
+    "places": 40
+  },
+  "coarse_imagery": {
+    "osm_building_cells": 45,
+    "roof_on_osm_building": 4,
+    "recall_on_osm_buildings": 0.089,
+    "no_osm_building_cells": 140,
+    "roof_on_no_osm_building": 1,
+    "roof_rate_on_no_osm_cells": 0.007,
+    "places": 15
+  },
+  "used_by_hires": "hires.py applies the model only to fine imagery; the fine_imagery figures are the ones that apply to the queue",
+  "caveats": [
+    "OSM is undated and incomplete: a 'no OSM building' cell can hold a real roof (built after the mapping or never mapped), and an OSM polygon can stand on a plot that is empty or demolished on the capture.",
+    "OSM outlines and the imagery can be offset by a few metres; a cell can be partly roof.",
+    "Cells of one place share a capture and a neighbourhood: they are not independent. The counts describe this sample, not an accuracy for the whole area.",
+    "Negatives are drawn at random, so most are open fields far from buildings: an easy case. The roof rate there is a floor for false roofs, not their rate next to buildings."
+  ],
+  "disagreements_review": {
+    "method": "40 m cut-outs of the capture scored, the cell outlined: 12 misses and both false roofs on the first sheet, then 24 misses on fine imagery only, plus all 5 cells of place S32-P3.",
+    "misses_on_osm_buildings": [
+      "Mostly real roofs that the model scores below 0.8: of the 24 fine-imagery misses viewed, about 19 are plainly roof under the cell. 30 of the 67 fine-imagery misses score 0.5 to 0.8, so they fail the threshold, not the detection.",
+      "The roofs it misses are of a few kinds: large flat light-grey or beige roofs (industrial, commercial, big houses), cells deep inside a large roof where the 18 m window shows no edge, dark or black roofs and roofs in shade, and coloured metal roofs (teal, green, red).",
+      "A few are reference errors, not model errors: the OSM outline offset from the roof so the cell sits on grass or a yard beside it (about 2 of 24), a building under construction with no roof yet (1), a roof cluttered with small objects (1).",
+      "Place S32-P3 (capture 2024-06-25, 0 of 5): the OSM outlines cover a greenhouse block; the cells fall on plastic sheeting, bare soil and grass between the rows. The model is right that these are not built roofs; the reference is the problem."
+    ],
+    "roofs_on_no_osm_cells": [
+      "Fine imagery (1 of 165): a row of long sheds that are clearly roofs and are missing from OSM; the model is right.",
+      "Coarse imagery (1 of 140): a light blurry patch on enlarged tiles, a false roof."
+    ],
+    "reading": "On imagery that hires.py actually uses, the model rarely invents a roof (about 1 in 165 cells, and that one was real) and misses about 3 in 10 cells of mapped buildings, mostly real roofs scored just under 0.8 or large plain roofs. 37 of 231 mapped-roof cells (16%) score below 0.5, the level hires.py reads as 'no roof' on a 'before' capture; on a before capture such a cell could make an old roof look new (this check scored the after capture only). On coarse imagery the model is not usable (recall 0.09), which is why hires.py skips it."
+  }
+}

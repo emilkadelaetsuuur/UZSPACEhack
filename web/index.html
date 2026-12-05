@@ -72,8 +72,11 @@
   .legend table { border-collapse: collapse; } .legend td { padding: 1px 0 1px 10px; white-space: nowrap; } .legend td:first-child { padding-left: 0; }
   .legend .k { display: inline-block; width: 10px; height: 10px; border-radius: 2px; vertical-align: -1px; margin-right: 7px; }
   .legend .n { text-align: right; color: var(--ink-2); } .legend .up { color: var(--ink); }
+  .legend .gd { display: block; margin: 0 0 2px 17px; font-size: 10px; line-height: 1.3; color: var(--ink-3); white-space: normal; max-width: 160px; font-weight: 400; }
+  .legend p.gi { margin: 0 0 6px; color: var(--ink-2); font-size: 10.5px; white-space: normal; }
+  #groundLegend.min .gi { display: none; }
   .legend p { margin: 6px 0 0; color: var(--ink-2); font-size: 10.5px; white-space: normal; }
-  #groundLegend { pointer-events: auto; }
+  #groundLegend { pointer-events: auto; max-width: min(340px, calc(100vw - 48px)); }
   /* ground cover: the class colours over a grey photo, so green vegetation is not read against green fields underneath */
   #map.gmode .leaflet-images-pane, #map.gmode .leaflet-img2-pane { filter: grayscale(1) brightness(.7) contrast(1.1); }
   /* the classes are categories: zoomed in, each display pixel keeps its class colour instead of a blend of two neighbours */
@@ -178,6 +181,9 @@
   .smt { display: inline-block; margin-left: 4px; padding: 0 5px; border-radius: 3px; border: 1px solid var(--hair-2); font: 500 10px/14px var(--mono); letter-spacing: .04em; color: var(--ink-2); white-space: nowrap; }
   .smt[data-l="new_structures"] { color: #000; background: var(--accent); border-color: var(--accent); }
   .smt[data-l="no_structure_visible"], .smt[data-l="earthworks_only"] { color: var(--ink); }
+  .smt.radar { color: #000; background: #9ecbff; border-color: #9ecbff; }
+  .smt.field { color: #000; background: #cfae3a; border-color: #cfae3a; }
+  .cut.fld { color: #cfae3a; border-top-color: #cfae3a; }
   .smt.zone { color: #000; background: var(--paper); border-color: var(--paper); font-weight: 700; }
   .qtools { display: flex; gap: 8px; align-items: center; margin-top: 6px; }
   .bracket { margin-top: 8px; } .bracket svg { width: 100%; height: auto; display: block; }
@@ -334,9 +340,9 @@
 <aside class="col right">
   <div id="queueView" style="display:flex;flex-direction:column;min-height:0;flex:1">
     <div class="qhead"><b>Review queue</b><span class="micro" id="qcount"></span></div>
-    <div class="qsub">Most likely construction first: larger, more built-like and stronger changes score higher.</div>
+    <div class="qsub">Most likely construction first: larger, more built-like and stronger changes score higher.<span id="qsubF" hidden> Sites that turned green again the next spring, as fields do, come last.</span></div>
     <div class="formula">score = area + built-like surface + change strength + former cropland + major road + confirmation · <a href="#" data-pop="method">formula</a></div>
-    <div class="qtools"><button class="chip" type="button" id="sitesOnly" aria-pressed="false" title="Hide zones of 100 ha and more from the list; their start squares stay on the map">Hide big zones</button><button class="chip vlm" type="button" id="vlmOnly" aria-pressed="false" hidden title="A local AI model looked at the sharp photos and sees a field or no change where the rule sees construction. A second opinion, not evidence">AI disagrees</button></div>
+    <div class="qtools"><button class="chip" type="button" id="fieldsOff" aria-pressed="false" hidden title="View filter only: hide sites that were green again in spring 2025 and spring 2026 on half or more of their area, as fields are. Sites with new roofs on the sharp photos stay. Not part of the rank (see Method)">Hide green again</button><button class="chip" type="button" id="sitesOnly" aria-pressed="false" title="Hide zones of 100 ha and more from the list; their start squares stay on the map">Hide big zones</button><button class="chip vlm" type="button" id="vlmOnly" aria-pressed="false" hidden title="A local AI model looked at the sharp photos and sees a field or no change where the rule sees construction. A second opinion, not evidence">AI disagrees</button></div>
     <div class="list" id="list"></div>
   </div>
   <div id="cardView" style="display:none;flex-direction:column;min-height:0;flex:1">
@@ -375,7 +381,11 @@ const TYPE_HOW = { building_footprint: 'built-like surface, not very bright: pos
   earthworks: 'half or more is bare ground: cleared, dug or levelled land', road: 'long and narrow: possibly a road', other: 'neither built-like surface nor bare ground dominates' };
 const CONF_HOW = { high: 'strong change with built-like surface', medium: 'clear change', uncertain: 'weak change' };
 const confWhy = (p) => p.confidence === p.s2_confidence ? CONF_HOW[p.confidence]
-  : p.hires_status === 'new_structures' ? 'raised: new roofs on the sharp photos' : 'lowered: no roofs on the sharp photos';
+  : LEVEL[p.confidence] < LEVEL[p.s2_confidence] ? (p.review_tier === 'after' ? 'lowered: green again in spring, likely a field' : 'lowered: no roofs on the sharp photos')
+  : `raised: ${[p.s1_signal ? 'radar structure signal' : '', p.hires_status === 'new_structures' ? 'new roofs on the sharp photos' : ''].filter(Boolean).join(' and ')}`;
+const LEVEL = { uncertain: 0, medium: 1, high: 2 };
+// seasons.py: share of the site green again in spring 2025 and 2026; half or more reads like a field (view filter only)
+const greenAgain = (p) => p.field_share != null && p.field_share >= ((state.meta && state.meta.seasons && state.meta.seasons.field_share_min) || 0.5);
 const areaText = (m2) => m2 >= 1e4 ? `${fmt(m2 / 1e4, m2 >= 1e6 ? 0 : 2)} ha` : `${fmt(m2)} m²`;
 const CONF_HEX = { high: '#ff5a4f', medium: '#ffab2e', uncertain: '#a7b3bf' };
 const CATS = {
@@ -391,10 +401,11 @@ const TERMS = {
   change_strength: ['Change strength', 'magnitude / 0.09 − 1, max 2', 2],
   expansion_into_cropland: ['Former cropland', '+1 if ≥ 50% was green crop (NDVI > 0.45) in 2023', 1],
   near_major_road: ['Near a major road', '+0.5 within 300 m of an OSM motorway, trunk, primary or secondary road (context)', 0.5],
-  confirmation: ['Confirmation', '+1 when the sub-metre archive shows new roofed structures (evidence ladder, step 3)', 1],
+  confirmation: ['Sub-metre confirmation', '+1 when the sub-metre archive shows new roofed structures (evidence ladder, step 3)', 1],
 };
+// a second sensor agrees: Sentinel-1 structure signal or new roofs on the sub-metre pair (ladder.py)
 // focus: how many sites from the top of the (filtered) queue are drawn in full; 0 = all. Display only, the queue itself is unchanged.
-const state = { sites: [], byId: new Map(), filtered: [], shown: 150, selected: null, mode: 'swipe', types: new Set(), confs: new Set(), layers: {}, focus: 100, focusIds: null, sitesOnly: false, hires: null, hiresBySite: new Map(), zoneCells: [] };
+const state = { sites: [], byId: new Map(), filtered: [], shown: 150, selected: null, mode: 'swipe', types: new Set(), confs: new Set(), layers: {}, focus: 100, focusIds: null, sitesOnly: false, fieldsOff: false, hires: null, hiresBySite: new Map(), zoneCells: [] };
 const PIN_MAX_ZOOM = 15, RANK_LABELS = 10, STACKED = '(max-width: 1100px)';
 
 const map = L.map('map', { zoomControl: false, preferCanvas: true, zoomSnap: 0.25, minZoom: 10, maxZoom: 18, attributionControl: true });
@@ -526,6 +537,15 @@ const FallbackTiles = L.TileLayer.extend({
 map.createPane('ground1').style.zIndex = 262;
 map.createPane('ground2').style.zIndex = 264;
 state.gOpacity = 0.6;
+// what each class is on the ground, and the rule that assigns it (ground.py, the detection rule's own thresholds)
+const GDESC = {
+  built: ['Roofs, concrete, asphalt, packed ground', 'SWIR1/Red < 1.35, NDVI < 0.30, NDTI < 0.08'],
+  bare: ['Open soil: graded plots, ploughed or bare fields', 'NDVI < 0.25 and not built-like'],
+  residue: ['Dry straw and stubble left after the harvest', 'NDTI > 0.12, NDVI < 0.35'],
+  green: ['Growing crops, gardens, trees', 'NDVI > 0.45'],
+  sparse: ['Thin or drying plants, between bare and dense', 'everything else'],
+  water: ['River, canals, ponds', 'Sentinel-2 scene classification'],
+};
 const GSHORT = { built: 'built-like surface', bare: 'bare ground', residue: 'harvested field (stubble)', green: 'dense vegetation', sparse: 'sparse vegetation', water: 'water' };
 const years = () => [state.meta.period_1.slice(0, 4), state.meta.period_2.slice(0, 4)];
 const crgb = (c) => c.rgb || (c.rgb = [1, 3, 5].map((i) => parseInt(c.hex.slice(i, i + 2), 16)));
@@ -560,10 +580,12 @@ function renderGround() {
   const share = (y, k) => (g.share[y][k] * 100).toFixed(1) + '%';
   const rows = g.classes.map((c) => {
     const d = (g.share[y2][c.key] - g.share[y1][c.key]) * 100;
-    return `<tr${c.key === 'built' ? ' class="hl"' : ''}><td><span class="k" style="background:${rgba(c)}"></span>${esc(c.label)}</td><td class="n">${share(y1, c.key)}</td><td class="n">${share(y2, c.key)}</td><td class="d">${d >= 0.05 ? '+' : d <= -0.05 ? '−' : ''}${Math.abs(d).toFixed(1)}</td></tr>`;
+    const [what, rule] = GDESC[c.key] || ['', ''];
+    return `<tr${c.key === 'built' ? ' class="hl"' : ''}><td title="${esc(rule)}"><span class="k" style="background:${rgba(c)}"></span>${esc(c.label)}<span class="gd">${esc(what)}</span></td><td class="n">${share(y1, c.key)}</td><td class="n">${share(y2, c.key)}</td><td class="d">${d >= 0.05 ? '+' : d <= -0.05 ? '−' : ''}${Math.abs(d).toFixed(1)}</td></tr>`;
   }).join('');
-  $('groundLegend').innerHTML = `<h4>Ground cover · share of the area</h4>
-    <table><tr><td></td><td class="n">${y1}</td><td class="n">${y2}</td><td class="d">Δ pp</td></tr>${rows}</table>
+  $('groundLegend').innerHTML = `<h4>Ground cover · what the surface was</h4>
+    <p class="gi">Each 10 m pixel is coloured by what covered it on that date: ${y1} left of the handle, ${y2} right. Where green or yellow on the left turns magenta on the right, new built-like surface appeared.</p>
+    <table><tr><td></td><td class="n">${y1}</td><td class="n">${y2}</td><td class="d" title="change in percentage points of the whole area">change</td></tr>${rows}</table>
     <div class="read" id="groundRead"></div>
     <label class="op">Opacity <input type="range" id="gOpacity" min="20" max="100" step="5" value="${Math.round(state.gOpacity * 100)}"></label>
     <p>Sentinel-2, 10 m, the detection rule's own classes. Map: patches under 1,000 m² merged; figures: every pixel. Surface only, not soil type or permission to build.</p>`;
@@ -701,7 +723,7 @@ function siteStyle(p) {
 }
 function visibleSites() {
   return state.sites.filter((p) => (!state.types.size || state.types.has(p.change_type)) && (!state.confs.size || state.confs.has(p.confidence))
-    && !(state.sitesOnly && p.scale === 'zone') && !(state.vlmOnly && !(p.vlm && p.vlm.agrees === false)));
+    && !(state.sitesOnly && p.scale === 'zone') && !(state.vlmOnly && !(p.vlm && p.vlm.agrees === false)) && !(state.fieldsOff && greenAgain(p) && p.hires_status !== 'new_structures'));
 }
 function drawSites() {
   state.filtered = visibleSites();
@@ -807,6 +829,10 @@ function setFocus(n) {
   drawSites();
 }
 document.querySelectorAll('[data-focus]').forEach((b) => b.addEventListener('click', () => setFocus(Number(b.dataset.focus))));
+$('fieldsOff').addEventListener('click', () => {
+  state.fieldsOff = !state.fieldsOff; $('fieldsOff').setAttribute('aria-pressed', String(state.fieldsOff));
+  state.shown = 150; drawSites();
+});
 $('sitesOnly').addEventListener('click', () => {
   state.sitesOnly = !state.sitesOnly; $('sitesOnly').setAttribute('aria-pressed', String(state.sitesOnly));
   state.shown = 150; drawSites();
@@ -825,10 +851,12 @@ function renderList() {
   const area = state.filtered.reduce((s, p) => s + p.area_m2, 0);
   const cut = state.focus && state.filtered.length > state.focus ? state.focus : 0;
   $('qcount').textContent = `${fmt(state.filtered.length)} sites · ${fmt(area / 1e4, 0)} ha`;
-  $('list').innerHTML = rows.map((p, i) => (cut && i === cut ? `<div class="cut">Top ${cut} ends here · the rest is drawn faint on the map</div>` : '') + `
+  const fld = rows.findIndex((p) => p.review_tier === 'after');
+  $('list').innerHTML = rows.map((p, i) => (cut && i === cut ? `<div class="cut">Top ${cut} ends here · the rest is drawn faint on the map</div>` : '')
+    + (i === fld && i > 0 ? '<div class="cut fld">Below: likely fields · green again in spring 2025 and 2026</div>' : '') + `
     <button class="row" type="button" data-id="${p.site_id}">
       <span class="rk">#${p.priority_rank}</span>
-      <span><span class="id">${p.site_id}</span> <span class="ds">· ${TYPES[p.change_type]}</span>${p.scale === 'zone' ? '<span class="smt zone" title="100 ha or more: review it by parts, starting at the white squares">ZONE</span>' : ''}${hTag(p)}<br><span class="ds">${areaText(p.area_m2)}</span>${p.vlm && p.vlm.agrees === false ? `<span class="smt vd" title="AI note (local VLM, not evidence): the model calls it ${esc(VLM_CHANGE[p.vlm.change])}">AI disagrees</span>` : ''}</span>
+      <span><span class="id">${p.site_id}</span> <span class="ds">· ${TYPES[p.change_type]}</span>${p.scale === 'zone' ? '<span class="smt zone" title="100 ha or more: review it by parts, starting at the white squares">ZONE</span>' : ''}${hTag(p)}${greenAgain(p) && p.hires_status !== 'new_structures' ? `<span class="smt field" title="${Math.round(p.field_share * 100)}% of the site green again in spring 2025 and 2026, as a field is. A hint, not in the rank">green again</span>` : ''}<br><span class="ds">${areaText(p.area_m2)}</span>${p.vlm && p.vlm.agrees === false ? `<span class="smt vd" title="AI note (local VLM, not evidence): the model calls it ${esc(VLM_CHANGE[p.vlm.change])}">AI disagrees</span>` : ''}</span>
       <span class="sc" title="Priority score and confidence">${p.score.toFixed(2)}<i style="color:${CONF[p.confidence]}">${p.confidence}</i></span>
     </button>`).join('') + (state.filtered.length > state.shown ? `<button class="more" type="button" id="more">Show ${fmt(Math.min(150, state.filtered.length - state.shown))} more of ${fmt(state.filtered.length - state.shown)}</button>` : '');
   $('list').querySelectorAll('.row').forEach((b) => b.addEventListener('click', () => select(b.dataset.id, true)));
@@ -920,14 +948,14 @@ function renderHiresSummary() {
   $('pop-submetre').innerHTML = `<h3>Evidence ladder · sub-metre archive<button class="x" type="button" aria-label="Close">×</button></h3>
     <p>Sentinel-2 shows where something changed. For the first 40 sites (scale = site) and two start cells of each zone among the first 40 rows, the Esri World Imagery Wayback archive gives dated sub-metre pairs: <b>before</b> = capture closest to ${state.meta.period_1}, <b>after</b> = closest to ${state.meta.period_2}, plus every capture since 2022 for dating. A roof model checks a grid of 10 m cells (roof if p ≥ ${m.params.ROOF_P}; new roof if p &lt; ${m.params.NO_ROOF_P} on before). <b>New structures</b> needs ${share(m.params.NEW_MIN)} or more new-roof cells.</p>
     <ul>${counts}</ul>
-    <p>Effect on the queue (<code>ladder.py</code>): new structures add the sixth priority term <b>confirmation = +${L.confirmation_value}</b> and raise confidence one level; no structure visible sets a site's confidence to <b>uncertain</b> (not a zone's: two start cells say little about the rest; not for paved surfaces and roads, which have no roof); <code>sensors_used</code> becomes <b>S2+VHR</b> where a pair was used. ${fmt(L.rank_changed)} ranks and ${fmt(L.confidence_changed)} confidence values changed. Sites are never removed; the status stays <code>requires_review</code>; the sample check does not use this step.</p>
+    <p>Effect on the queue (<code>ladder.py</code>): new structures add the sixth priority term <b>confirmation = +${L.confirmation_value}</b> and raise confidence one level; no structure visible sets a site's confidence to <b>uncertain</b> (not a zone's: two start cells say little about the rest; not for paved surfaces and roads, which have no roof); <code>sensors_used</code> becomes <b>S2+S1+VHR</b> where a pair was used. ${fmt(L.rank_changed)} ranks and ${fmt(L.confidence_changed)} confidence values changed. Sites are never removed; the status stays <code>requires_review</code>; the sample check does not use this step.</p>
     <h4>Checked places</h4>
     <table class="t"><tr><th>Place</th><th class="n">Rank</th><th class="n">S2 rank</th><th>Sentinel-2 type</th><th>Pair</th><th>Status</th><th class="n">New</th><th>Appeared</th></tr>${sites.map(row).join('')}</table>
     <h4>Development points (benchmark for the local VLM only, not used in the queue)</h4>
     <table class="t"><tr><th>Point</th><th>Pair</th><th>Status</th><th class="n">New</th></tr>${dev.map((r) => `<tr><td>${r.unit_id}</td><td>${r.before?.date ?? '–'} → ${r.after?.date ?? '–'}</td><td><span class="smt" data-l="${r.status}">${HSHORT[r.status]}</span></td><td class="n">${r.status === 'new_structures' ? r.new_structures : ''}</td></tr>`).join('')}</table>
     <h4>Limits</h4>
     <ul>
-      <li>The roof model was trained <b>before the hackathon</b> on 0.31–0.5 m imagery of other districts (Tashkent, Kibray, Samarkand) and is <b>not validated in New Tashkent</b>. Look at the pairs.</li>
+      <li>The roof model was trained <b>before the hackathon</b> on 0.31–0.5 m imagery of other districts (Tashkent, Kibray, Samarkand). Checked here only against OpenStreetMap buildings (<code>roof_check.py</code>): on the fine imagery it is used on, it reads <b>71%</b> of mapped-building cells as roof (164 of 231) and <b>1 of 165</b> empty cells (a shed OSM lacks); it misses large plain, dark and coloured roofs. On coarse imagery it finds 9%, which is why coarse places are not checked. Look at the pairs.</li>
       <li>Where a capture exists only at a coarser zoom (tiles enlarged from about 0.9 m per pixel; mostly the 2023-03-17 capture in the east) or its metadata gives a resolution coarser than ${m.params.COARSE_M} m, the place is marked <b>not checked (coarse imagery)</b>: the model was trained on 0.31–0.5 m imagery. The pair is still shown.</li>
       <li>A structure count is the number of groups of neighbouring 10 m cells with a new roof: close buildings merge, large ones may split. Earthworks, foundations and quarries have no roof.</li>
       <li>Capture dates come from the archive metadata (SRC_DATE2) at the place's reference point; on a large site parts may come from other captures. Terms of use of the archive for this purpose are not yet confirmed.</li>
@@ -939,6 +967,7 @@ function renderCard() {
   const terms = Object.entries(TERMS).map(([k, [name, how, max]]) => {
     const v = p.priority_terms[k] ?? 0;
     if (k === 'confirmation' && !p.hires_status) return '';
+    if (k === 'radar' && p.s1_signal == null) return '';
     return `<div class="term" title="${esc(how)}"><span>${name}</span><b>+${v.toFixed(2)}</b><div class="bar"><div style="width:${Math.max(0, Math.min(1, v / max)) * 100}%"></div></div></div>`;
   }).join('');
   const gs = groundSay(p);
@@ -949,6 +978,8 @@ function renderCard() {
       <dt>Change</dt><dd>${TYPES[p.change_type]}${p.scale === 'zone' ? ' <span class="smt zone">ZONE</span>' : ''}<span class="gl">${TYPE_HOW[p.change_type]}</span></dd>
       <dt>Area</dt><dd>${areaText(p.area_m2)}</dd>
       ${gs ? gs.map(([y, t]) => `<dt>${y}</dt><dd>${t}</dd>`).join('') : ''}
+      ${p.field_share == null ? '' : `<dt>Spring green</dt><dd>${share(p.field_share)} of the site${greenAgain(p) ? ' · <b>reads like a field</b>' : ''} <span class="micro">hint</span><span class="gl">Green again in spring 2025 and 2026 (Sentinel-2): fields are, building sites are not. Not in the score (Method)</span></dd>`}
+      ${p.s1_mean_dvv_db == null ? '' : `<dt>Radar</dt><dd>${p.s1_mean_dvv_db > 0 ? '+' : ''}${p.s1_mean_dvv_db} dB <span class="micro">reference only</span><span class="gl">Sentinel-1 change, Aug 2023 to Aug 2025. Not in the score: fields change as much (Method)</span></dd>`}
       <dt>Confidence</dt><dd><span class="conf" style="color:${CONF[p.confidence]}">${p.confidence}</span><span class="gl">${confWhy(p)}</span></dd>
       <dt>Location</dt><dd>${p.lat}, ${p.lon}</dd>
     </dl>
@@ -969,7 +1000,7 @@ function renderCard() {
         <dt>Magnitude</dt><dd>${(Math.floor(p.mag * 1e4) / 1e4).toFixed(4)} <span class="micro">threshold 0.09 · medium from 0.126</span></dd>
         <dt>Major road</dt><dd>${fmt(p.road_m)} m <span class="micro">OSM, context only</span></dd>
         <dt>Dates</dt><dd>${state.meta.period_1} → ${state.meta.period_2}</dd>
-        <dt>Sensors</dt><dd>${p.sensors_used === 'S2+VHR' ? 'Sentinel-2 L2A + sub-metre archive' : 'Sentinel-2 L2A'}</dd>
+        <dt>Sensors</dt><dd>${['Sentinel-2 L2A', p.sensors_used.includes('S1') ? 'Sentinel-1 RTC' : '', p.sensors_used.includes('VHR') ? 'sub-metre archive' : ''].filter(Boolean).join(' + ')}</dd>
       </dl>
       ${groundBlock(p)}
       ${hiresMore(p)}
@@ -989,6 +1020,39 @@ const VLM_CHANGE = { building_footprint: 'Building footprint', paved_surface: 'P
   no_visible_change: 'No visible change', unclear: 'Unclear (no valid answer)' };
 const VLM_SEEN = { roofed_building: 'roofed building', foundation_or_walls: 'foundation or walls', machinery: 'machinery', bare_soil: 'bare soil',
   crops: 'crops', trees: 'trees', paved_surface: 'paved surface' };
+// Sentinel-1 step (s1.py): the pack's optional extension, threshold from the development points only (s1_protocol.json)
+function s1Method() {
+  const pr = state.meta.s1, L = state.meta.ladder.s1;
+  if (!pr || !L || !pr.orbits_scored) return '';
+  const o = pr.orbits_scored, used = pr.orbit_used, d = pr.orbit_dates;
+  const scored = Object.entries(o).map(([k, v]) => `${k}: ${v.dev_r_with_pack == null ? `covers ${Math.round(v.area_covered * 100)}% of the area` : `r = ${v.dev_r_with_pack}`}`).join(', ');
+  const dev = pr.development_points.map((x) => `<tr><td>${x.point_id}</td><td>${esc(x.stratum.replace(/_/g, ' '))}</td><td class="n">${x.s1_vv_diff_db.toFixed(2)}</td><td class="n">${x.s1_dvv_db.toFixed(2)}</td></tr>`).join('');
+  const C = state.meta.s1_check, A = C && C.validation_above_threshold, B = pr.background_control, a1 = pr.attempt_1;
+  return `<h4>Sentinel-1 radar (the pack's optional extension): computed, not scored</h4>
+    <p>The pack suggests Sentinel-1 "to separate vertical structural double-bounce from bare agricultural soil" and gives an S1A VV change for every reference point. <code>s1.py</code> computes the same quantity for every 10 m pixel: Sentinel-1A RTC (gamma0) from Microsoft Planetary Computer, the scenes within ${pr.window_days} days of each Sentinel-2 date, mean backscatter per window, change in dB.</p>
+    <p><b>Attempt 1, kept on record:</b> the mean over all four orbits gave a threshold of ${a1.threshold_db} dB that did not separate the development buildings from the unchanged points, so by its own rule it was not used. That run also printed validation and site values; everything after it was chosen on the development points only.</p>
+    <p><b>Attempt 2.</b> One orbit, chosen on the 8 development points: the one whose values agree best with the pack's own there (${scored}). Orbit <b>${used}</b>, ascending: ${d['2023'].length} dates in 2023, ${d['2025'].length} in 2025. Threshold = midpoint between the highest change at an unchanged point and the lowest at a building point = <b>${pr.threshold_db} dB</b>; it separates them on the development points. Earthworks points are left out: graded ground has no double bounce.</p>
+    <table class="t"><tr><th>Point</th><th>Stratum</th><th class="n">Pack VV change, dB</th><th class="n">This run, dB</th></tr>${dev}</table>
+    ${C ? `<p><b>At the 26 validation points</b> (compared once, not used to choose anything): r = <b>${C.validation_r_with_pack}</b> with the pack's own values. Above the threshold: building points <b>${A.building_structure_change}</b>, unchanged ${A.unchanged_vegetated} vegetated and ${A.unchanged_urban} urban, earthworks ${A.major_earthworks_grading}, uncertain ${A.ambiguous_bare_soil_or_small}. At a point, radar does tell new buildings from unchanged ground.</p>` : ''}
+    ${B ? `<p><b>Why it is not in the rank.</b> The site rule (a group of 1,000 m² or more inside the site with a change of ${pr.threshold_db} dB or more) was also run outside every site, on land with no detected change. There the groups are <i>denser</i>: ${B.groups_per_100ha_outside_sites} per 100 ha outside against ${B.groups_per_100ha_inside_sites} inside; ${Math.round(B.share_of_pixels_up_outside_sites * 100)}% of pixels outside rise past the threshold, ${Math.round(B.share_of_pixels_up_inside_sites * 100)}% inside. Fields change their radar return from year to year as much as a new building does, so a site signal would mostly reward large sites. The rule set beforehand was "score it only if groups are denser inside sites than outside"; it is not, so radar adds nothing to the score or the confidence. Each card shows the site's mean VV change for reference.</p>` : ''}`;
+}
+// seasons step (seasons.py): fields turn green again, cleared ground does not; checked on the development points first
+function seasonsMethod() {
+  const pr = state.meta.seasons, L = state.meta.ladder.seasons;
+  if (!pr || !L) return '';
+  const n = (y) => pr.scenes[y].length;
+  const R = state.meta.reference_review, seen = {};
+  if (R) R.agreement.disagree.forEach((d) => { seen[d.point_id] = d.visual_label; });
+  const dev = pr.development_points.map((x) => `<tr><td>${x.point_id}</td><td>${esc(x.stratum.replace(/_/g, ' '))}</td><td>${x.green_2025 ? 'yes' : 'no'}</td><td>${x.green_2026 ? 'yes' : 'no'}</td><td>${x.field_cycle ? '<b>field</b>' : '–'}</td><td>${seen[x.point_id] ? 'field, not construction' : ''}</td></tr>`).join('');
+  const V = pr.validation_check || {};
+  const T = L.green_again_in_top;
+  return `<h4>Seasons: green again next spring (a hint, not in the rank)</h4>
+    <p>The core run compares two August dates. On them a harvested field (green crop in 2023, stubble in 2025) looks like ground cleared for building. The pack's Sentinel-2 comes from Microsoft Planetary Computer, which holds every other date too. <code>seasons.py</code> reads every scene under ${pr.max_cloud_percent}% cloud on ${n('2025')} dates from March to July 2025 and ${n('2026')} dates from March to August 2026 (tile 42TWL). A pixel is green in a season if its NDVI passes 0.45 on any clear date, the core run's own crop threshold. A site reads like a field when half or more of it was green in both springs: a field turns green again, a building site does not.</p>
+    <p><b>The check set beforehand, on the 8 development points:</b> no point labelled construction may come out as a field. Result: <b>${pr.passes_dev ? 'passed' : 'failed'}</b>. The rule calls DEV-01 and DEV-03 fields; the pack labels both construction, and the independent look at the sub-metre archive (Sample check) sees fields at both.${pr.passes_dev ? '' : ' By its own rule the step therefore does not change the rank, the confidence or the files of the queue.'}</p>
+    <table class="t"><tr><th>Point</th><th>Stratum</th><th>Green 2025</th><th>Green 2026</th><th>Rule</th><th>Archive look</th></tr>${dev}</table>
+    <p>At the 26 validation points (compared once): ${Object.entries(V).map(([k, v]) => `${esc(k.replace(/_/g, ' '))} ${v}`).join('; ')}. Of the 5 points where the archive shows construction, the rule calls 1 a field (VAL-03, a new road).</p>
+    <p><b>What is left of it:</b> <code>field_share</code> per site, in the queue files and on the card, and the <b>Hide green again</b> view filter above the queue. ${fmt(L.green_again_sites)} sites (${fmt(L.green_again_area_ha)} ha) read like fields: ${T['20']} of the first 20, ${T['100']} of the first 100. The filter keeps the ${L.green_again_with_new_roofs} of them with new roofs on the sharp photos. It is a hint for the reviewer, like the AI note: the rule is broad (a site that is half field and half building site also counts), and it failed its check.</p>`;
+}
 function vlmMethod() {
   const m = state.meta.vlm;
   if (!m) return '';
@@ -1124,6 +1188,17 @@ document.addEventListener('click', (e) => {
   const go = e.target.closest('tr.go'); if (go) { const f = state.points.find((x) => x.properties.point_id === go.dataset.id); document.querySelectorAll('.pop').forEach((p) => p.hidden = true); map.flyTo([f.geometry.coordinates[1], f.geometry.coordinates[0]], 16, { duration: 0.6 }); }
 });
 
+// an independent look at the reference labels on dated sub-metre archive pairs (reference_review.py): report only
+function refReview() {
+  const R = state.meta.reference_review;
+  if (!R) return '';
+  const A = R.agreement, V = R.validation_categories.visual_labels_report_only;
+  const rows = A.disagree.map((d) => `<tr class="go" data-id="${d.point_id}"><td>${d.point_id}</td><td>${esc(d.suggested_label)}</td><td>${esc(d.visual_label)}</td><td>${esc(d.seen)}</td></tr>`).join('');
+  return `<h4>Independent look at the reference labels</h4>
+    <p>The pack marks every label "pending expert visual review against contact sheet". We built that contact sheet from a source independent of Sentinel-2: the dated sub-metre archive pair for all ${R.points} reference points (<code>reference_review.py</code>; contact sheets <a href="${OUTPUTS}reference_contact_sheet_1.jpg" target="_blank" rel="noopener">1</a> and <a href="${OUTPUTS}reference_contact_sheet_2.jpg" target="_blank" rel="noopener">2</a>), and labelled each pair by eye within 30 m of the point. <b>AI-assisted first pass, to be confirmed by a team member; not expert or field verification. The official counts above do not change.</b></p>
+    <p>Where both labels are firm, <b>${A.agree} of ${A.compared}</b> agree. All ${A.disagree.length} disagreements go one way: the pack says construction, the archive shows none. The four earthworks validation points and DEV-03 look like ordinary fields, crop and then harvested or ploughed ground. With these labels the 26 points would read ${V.supported_detection} supported · ${V.false_positive} false positives · ${V.missed_change} missed · ${V.correctly_unchanged} correctly unchanged · ${V.uncertain_case} uncertain. ${R.coarse_pairs} of ${R.points} pairs are coarse, and archive dates differ from the Sentinel-2 dates by up to five months.</p>
+    <table class="t"><tr><th>Point</th><th>Pack label</th><th>On the archive</th><th>What is seen</th></tr>${rows}</table>`;
+}
 function renderCheck() {
   const s = state.meta.summary, val = state.points.filter((f) => f.properties.set === 'validation').map((f) => f.properties);
   const dev = state.points.filter((f) => f.properties.set === 'development').map((f) => f.properties);
@@ -1152,6 +1227,7 @@ function renderCheck() {
     <h4>Development points (used to set thresholds)</h4>
     <table class="t"><tr><th>Point</th><th>Stratum</th><th>Reference</th><th>Output</th><th>Category</th></tr>
       ${dev.map((r) => `<tr class="go" data-id="${r.point_id}"><td>${r.point_id}</td><td>${esc(r.stratum)}</td><td>${esc(r.suggested_label)}</td><td>${esc(r.model_output)}</td><td>${cat(r.category)}</td></tr>`).join('')}</table>
+    ${refReview()}
     <h4>Limitations</h4>
     <ul>
       <li>Reference labels come from the same Sentinel-2 pair with a Sentinel-1A check. This is <b>agreement with image-based labels, not field verification</b>.</li>
@@ -1185,13 +1261,15 @@ function renderMethod() {
     <h4>Change type and confidence</h4>
     <p><b>Road</b>: elongated (≥ 8:1) and under 6 ha. <b>Building footprint / paved surface</b>: ≥ 35% built-like pixels and NDBI not falling; brighter surfaces are paved. <b>Earthworks</b>: ≥ 50% bare ground. Otherwise <b>other</b>. <b>Other</b> is a change where neither built-like surface nor bare ground dominates (for example mixed surfaces or vegetation loss). Confidence <b>high</b>: magnitude ≥ 2 × threshold and ≥ 20% built-like; <b>medium</b>: magnitude ≥ 1.4 × threshold (0.126); otherwise <b>uncertain</b>. Magnitude is exported with 6 decimals, the value the rule used. These are physical classes only.</p>
     <h4>Evidence ladder (after the Sentinel-2 run; never removes a site or changes the sample check)</h4>
-    <p><b>Zones.</b> ${state.meta.ladder.zones} sites of 100 ha or more (${fmt(state.meta.ladder.zone_area_ha)} ha) have <code>scale = zone</code>: from 100 ha the area term is already at its maximum of 3. A 250 m grid ranks where to start inside each zone (<code>outputs/zone_cells.csv</code>, 5 cells per zone). <b>Sub-metre archive</b>: dated pairs and a roof model for the top of the queue (see Evidence ladder). New roofed structures add <b>confirmation +${state.meta.ladder.confirmation_value}</b> and one confidence level; no visible structure sets a site's confidence to uncertain (not for zones, paved surfaces and roads); <code>sensors_used</code> = S2+VHR where a pair was used. The Sentinel-2-only queue is kept as <code>outputs/review_queue_s2.csv</code>. Sentinel-1 is not computed yet.</p>
+    <p><b>Zones.</b> ${state.meta.ladder.zones} sites of 100 ha or more (${fmt(state.meta.ladder.zone_area_ha)} ha) have <code>scale = zone</code>: from 100 ha the area term is already at its maximum of 3. A 250 m grid ranks where to start inside each zone (<code>outputs/zone_cells.csv</code>, 5 cells per zone). <b>Sub-metre archive</b>: dated pairs and a roof model for the top of the queue (see Evidence ladder). New roofed structures add <b>confirmation +${state.meta.ladder.confirmation_value}</b> and one confidence level; no visible structure sets a site's confidence to uncertain (not for zones, paved surfaces and roads); <code>sensors_used</code> = S2+S1+VHR where a pair was used. The Sentinel-2-only queue is kept as <code>outputs/review_queue_s2.csv</code>.</p>
+    ${seasonsMethod()}
+    ${s1Method()}
     ${vlmMethod()}
     <h4>Not used as evidence</h4>
     <p>OpenStreetMap roads and buildings are context only: a missing OSM building never raises a site. No permit records are used; status is always <code>requires_review</code>.</p>
     <h4>All parameters</h4>
     <table class="t">${Object.entries(P).map(([k, v]) => `<tr><td><code>${k}</code></td><td class="n">${v}</td></tr>`).join('')}</table>
-    <p>Reproduce: <code>python newtashkent/detect_changes.py</code> with the official data pack, then <code>zones.py</code>, <code>hires.py</code> (needs the roof-model weights, not in the repository), <code>ladder.py</code> and <code>build_web_data.py</code>.${REPO ? ` Code: <a href="${REPO}">${REPO.replace('https://', '')}</a>.` : ''}</p>`;
+    <p>Reproduce: <code>python newtashkent/detect_changes.py</code> with the official data pack, then <code>zones.py</code>, <code>hires.py</code> (needs the roof-model weights, not in the repository), <code>s1.py</code>, <code>seasons.py</code>, <code>ladder.py</code> and <code>build_web_data.py</code>.${REPO ? ` Code: <a href="${REPO}">${REPO.replace('https://', '')}</a>.` : ''}</p>`;
 }
 function renderExports() {
   const files = [
@@ -1239,11 +1317,14 @@ async function init() {
     renderHiresSummary();
   }
   $('sitesOnly').title = `Hide the ${meta.ladder.zones} zones of 100 ha and more (${fmt(meta.ladder.zone_area_ha)} ha) from the list; their start squares stay on the map`;
+  const SN = meta.ladder.seasons;
+  if (SN) { $('qsubF').hidden = !SN.used_for_queue; $('fieldsOff').hidden = false; $('fieldsOff').textContent = `Hide green again · ${fmt(SN.green_again_sites - SN.green_again_with_new_roofs)}`; }
   if (meta.vlm) { $('vlmOnly').hidden = false; $('vlmOnly').textContent = `AI disagrees · ${meta.vlm.disagree.length}`; }
   if (REPO) $('repo').innerHTML = `Code: <a href="${REPO}">${REPO.replace('https://', '')}</a>`;
   const s = meta.summary;
   $('stats').innerHTML = `
-    <div class="stat"><b>${fmt(s.sites)}</b><span>candidate sites to review</span></div>
+    ${SN && SN.used_for_queue ? `<div class="stat"><b>${fmt(SN.first_sites)}</b><span>sites to review first · then ${fmt(SN.after_sites)} likely fields</span></div>`
+      : `<div class="stat"><b>${fmt(s.sites)}</b><span>candidate sites to review</span></div>`}
     <div class="stat"><b>${fmt(s.area_ha)}</b><span>ha changed in total</span></div>
     <div class="stat"><b>${fmt(s.rejected)}</b><span>rejected as fields · ${fmt(s.rejected_area_ha)} ha</span></div>
     <div class="stat"><b>1,000 m²</b><span>smallest site (MMU)</span></div>`;

@@ -55,6 +55,7 @@ Also: [What existed before the start](#what-existed-before-the-start) · [Reposi
 - **Field filter.** It moves harvested and ploughed fields to a separate *rejected candidates* layer and records the reason. Nothing is dropped silently.
 - **Ranking.** Each remaining site gets a transparent additive priority score: area, built-like surface, change strength, former cropland, access to a major road and, after the evidence ladder, confirmation. Every term is printed in `priority_reason`.
 - **Zones.** Connected patches of 100 ha or more stay one site (brief rule) but are marked `scale = zone` and get five 250 m start cells each, so the top of the queue can actually be visited.
+- **Two more open sources, checked and reported even where they failed.** Sentinel-1 radar (the pack's optional extension) and later Sentinel-2 springs, both from Microsoft Planetary Computer. Each had its acceptance test written before the run. Radar separates buildings from unchanged ground at the reference points, but not sites from fields, so it is not scored. "Green again next spring" failed its development-point check, so it is a view filter on the map, not a change to the rank (section 4.7).
 - **Evidence ladder, sub-metre step.** For the first 40 sites and the start cells of the zones among them, dated pairs from the Esri World Imagery Wayback archive. The pair is the capture closest to each Sentinel-2 date. A roof model counts new roofed structures, and every capture since 2022 brackets when they appeared. The result changes `confidence`, `priority_rank`, `priority_reason` and `sensors_used`, never the site list or the sample check.
 - **Output.** It writes the files required by the brief and a static web map. The map has:
   - a swipe between the two dates;
@@ -85,6 +86,10 @@ Also: [What existed before the start](#what-existed-before-the-start) · [Reposi
 | Confidence, Sentinel-2 alone | high 501 · medium 3,120 · uncertain 1,966 |
 | Confidence after the ladder | high 495 · medium 3,117 · uncertain 1,975 (11 values changed, 42 ranks moved) |
 | Sample check, 26 points | 9 supported · 1 false positive · 1 missed · 9 correctly unchanged · 6 uncertain |
+| Roof model against OSM buildings (fine imagery) | 164 of 231 mapped-building cells read as roof (0.71); 1 of 165 empty cells (a shed OSM lacks) |
+| Reference labels on the sub-metre archive (AI-assisted first pass) | 17 of 25 firm labels agree; all 8 disagreements are pack "construction" points that look like fields or unchanged yards |
+| Sentinel-1 (orbit 71, threshold 2.13 dB from the development points) | Validation points above the threshold: building 4 of 6, unchanged 1 of 10. Not scored: the site rule fires as often outside the sites (26.5 vs 20.1 groups per 100 ha) |
+| Green again in spring 2025 and 2026 | 3,273 sites, 7,463.59 ha; failed its development-point check (DEV-01, DEV-03), so a view filter only |
 
 The flagged area is 17.8% of the territory. It is the area of candidates for review, not an estimate of how much was built: 3,511 ha of it are the ten zones, 7,740 ha of the Sentinel-2 queue are `medium` confidence, and some harvested fields remain. That is why the order matters more than the count. Section 4.8 lists the limitations.
 
@@ -157,7 +162,7 @@ These thresholds were set by looking at the map: harvested fields, village pixel
   - otherwise `uncertain`.
 
   The ladder then moves it (section 4.7). The frozen run wrote `mag` with 4 decimals, so CHG-1826 (0.125989) and CHG-5303 (0.125999) printed as 0.1260 and looked misclassified. The final queue writes `mag` with 6 decimals, the value the rule used (`zones.py` recomputes it from the same pixels and checks it against the frozen file).
-- **`sensors_used`**: `S2`, or `S2+VHR` where a sub-metre pair was actually used (VHR: very high resolution archive). Sentinel-1 is not computed yet, so no site has `S2+S1`.
+- **`sensors_used`**: `S2+S1` for every site (Sentinel-1 values are computed for all and printed in `priority_reason`, for reference, section 4.7), or `S2+S1+VHR` where a sub-metre pair was actually used (VHR: very high resolution archive).
 
 ### 4.5 How thresholds were chosen
 
@@ -204,13 +209,21 @@ Per-point results: [`outputs/validation_results.csv`](outputs/validation_results
 
 The gain is real but small.
 
-**What these numbers are.** The reference labels come from the same Sentinel-2 pair with a Sentinel-1A check. This is agreement with image-based labels, not field verification. The counts describe these 26 points only and are not an accuracy estimate for the territory.
+**What these numbers are.** The reference labels come from the same Sentinel-2 pair with a Sentinel-1A check, and the pack marks every one `expert_verified = False`, "Pending expert visual review against contact sheet". This is agreement with image-based labels, not field verification. The counts describe these 26 points only and are not an accuracy estimate for the territory.
 
-### 4.7 Evidence ladder: zones and the sub-metre archive
+**An independent look at the labels** ([`reference_review.py`](newtashkent/reference_review.py), [`outputs/reference_review.csv`](outputs/reference_review.csv), [`.json`](outputs/reference_review.json), contact sheets [`1`](https://godeye.moddai.uz/outputs/reference_contact_sheet_1.jpg) and [`2`](https://godeye.moddai.uz/outputs/reference_contact_sheet_2.jpg) on the site; they hold archive cut-outs, so like the other cut-outs they are not committed and `reference_review.py` rebuilds them). The pack asks for a review against a contact sheet; we built one from a source independent of Sentinel-2: for all 34 reference points, the dated sub-metre pair from the Esri Wayback archive (the same lookup as `hires.py`), next to the two Sentinel-2 cut-outs. Each pair was then labelled by eye within 30 m of the point. **This is an AI-assisted first pass, to be confirmed by a team member; it is not expert or field verification, and it does not change the official sample check above.**
+- **Agreement.** On the 25 points where both labels are firm, 17 agree and 8 disagree. All 8 disagreements go the same way: the pack says `construction_change`, the archive shows no construction (DEV-01, DEV-03, VAL-02, VAL-06, VAL-07, VAL-08, VAL-09, VAL-10).
+- **Earthworks points.** All four validation earthworks points (VAL-07 to VAL-10) and DEV-03 look like ordinary fields on the archive: crop, then harvested or ploughed ground. At 10 m and on two August dates this is the hardest case (section 4.8), and the reference labels share it.
+- **Clear construction** on the archive: DEV-02 (yard cleared and regraded), DEV-04 (road bed), VAL-01 (excavation), VAL-03 (new carriageway), VAL-05 (building under construction, crane).
+- **The pack's uncertain points.** VAL-21, VAL-22, VAL-23 and VAL-25 look unchanged; DEV-08, VAL-24 and VAL-26 stay unclear.
+- **With these labels** the 26 points would read 3 supported · 8 false positives · 0 missed · 11 correctly unchanged · 4 uncertain (report only). We publish this because it says where both the method and the reference labels are weak: fields that change between two August dates.
+- **Limits of this look.** 14 of the 34 pairs are coarse (about 0.9 m tiles). Archive dates do not match the Sentinel-2 dates: "before" is 03/2023 or 10/2023, "after" 09–11/2025, so a change inside those gaps can be seen by one source and not the other.
+
+### 4.7 Evidence ladder: zones, the sub-metre archive, seasons and radar
 
 The ladder runs after the frozen Sentinel-2 run.
 - **What it never changes:** it never removes a site and never changes a polygon, a `site_id`, the counts or the sample check; the status stays `requires_review`.
-- **What it changes:** only `scale`, `priority_reason`, the `confirmation` term, `score`, `priority_rank`, `confidence`, `sensors_used` and the `hires_*` fields. For two rules of the brief it also writes:
+- **What it changes:** only `scale`, `priority_reason`, the `confirmation` term, `score`, `priority_rank`, `review_tier`, `confidence`, `sensors_used` and the `hires_*`, `s1_*` and `field_share` fields. For two rules of the brief it also writes:
   - `lat` / `lon` with 6 decimals. The frozen run wrote 4 decimals (about 10 m), which put the point of 64 narrow sites just outside their polygon. It is the same representative point; `ladder.py` checks that every point lies inside its polygon and within the rounding of the frozen values;
   - the regrading sentence in the `evidence_note` of `earthworks` sites (section 4.4).
 - **The Sentinel-2-only queue** is kept as [`outputs/review_queue_s2.csv`](outputs/review_queue_s2.csv); every row of the final queue also carries `s2_priority_rank`, `s2_score` and `s2_confidence`.
@@ -232,22 +245,46 @@ The ladder runs after the frozen Sentinel-2 run.
 | Date bracket | the new-roof cells are checked on every capture: roof on ≥ 50% = present, < 20% = absent, otherwise unclear. `hires_first_seen_after` / `hires_first_seen_before` bracket the appearance |
 | Other statuses | `no_structure_visible` (roofs on < 5% of cells on `after`), `earthworks_only` (the same on a site whose Sentinel-2 type is earthworks; on the image this can also be a harvested field), `existing_structures` (roofs already on `before`, none new), `not_checked_coarse`, `not_checked` (no usable pair) |
 | Coarse imagery | not checked if a capture's metadata resolution is coarser than 0.6 m or the archive has only zoom-17 tiles there (about 0.9 m per pixel) over most of the place. This happens with the 2023-03-17 capture in the east |
-| Effect on the queue ([`ladder.py`](newtashkent/ladder.py)) | `new_structures`: confirmation +1 and confidence one level up. `no_structure_visible` on a site: confidence `uncertain`, except on zones (two start cells say little about the rest) and on paved surfaces and roads, which have no roof (development point DEV-04, a new paved lot, shows why). `sensors_used = S2+VHR` where a pair was used |
+| Effect on the queue ([`ladder.py`](newtashkent/ladder.py)) | `new_structures`: confirmation +1 and confidence one level up. `no_structure_visible` on a site: confidence `uncertain`, except on zones (two start cells say little about the rest) and on paved surfaces and roads, which have no roof (development point DEV-04, a new paved lot, shows why). `sensors_used = S2+S1+VHR` where a pair was used |
 
 **Results:** of the 40 sites, new structures 11 · structures already there 1 · no structure visible 11 · earthworks only 3 · not checked (coarse imagery) 13 · not checked (no pair) 1. Start cells of 7 zones: new structures 1 · no structure visible 2 · earthworks only 3 · not checked (coarse imagery) 7 · not checked (no pair) 1; new structures in 1 cell of CHG-0005. The ladder changed 42 ranks and 11 confidence values. For example, CHG-0001 was rank 1 from Sentinel-2 alone (18.57 ha, `building_footprint` from the spectra); its archive pair shows open ground and excavation and no roofs, so it is now rank 10 with confidence `uncertain`. The first ten rows now are CHG-0004, CHG-0005, CHG-0006, CHG-0007, CHG-0008, CHG-0012, CHG-0014, CHG-0015, CHG-0022, CHG-0001. In the east many places are not checked: the archive has the 2023-03-17 capture there only at about 0.9 m per pixel.
 
 **Eye check of the pairs.** Every pair that the model checked was also looked at on the map; the rules were not changed after this look. It found two model errors among the 40 sites. On CHG-0039 a new building with a bright white roof appears on the `after` image, the model misses it, and the site's confidence goes down to `uncertain`. On CHG-0037, a quarry, the model reads spoil heaps as new roofs. This is why the pair stays on the map next to the status.
 
+**Roof model check in New Tashkent** ([`roof_check.py`](newtashkent/roof_check.py), [`outputs/roof_check.json`](outputs/roof_check.json), [`roof_check.csv`](outputs/roof_check.csv)). The model was trained on other districts, so it was measured here against the pack's own OpenStreetMap buildings (`03_context/osm_buildings.gpkg`), with `hires.py`'s capture choice, mosaic, model and threshold unchanged. Seeded sample (seed 20261206) over a 4 × 4 grid of the area: 276 cells fully inside OSM buildings of 100 m² or more and 305 cells with no OSM building within 50 m, in 55 places.
+
+| Imagery | Places | Mapped-building cells read as roof | Empty cells read as roof |
+|---|---|---|---|
+| Fine (what `hires.py` uses) | 40 | 164 of 231 = **0.71** | 1 of 165 = **0.006** |
+| Coarse (`hires.py` skips it) | 15 | 4 of 45 = 0.09 | 1 of 140 = 0.007 |
+
+- **Reading.** On the imagery it is used on, the model rarely invents a roof (the one hit on fine imagery is a row of sheds that OSM lacks) and misses about 3 in 10 mapped-roof cells. Of the 67 misses, 30 score 0.5–0.8, just under the threshold. A look at 24 of them: mostly real roofs, large flat light roofs, cells deep inside a big roof, dark or shaded roofs and coloured metal roofs; about 4 are OSM errors (offset outlines, a building without a roof yet, a greenhouse block). On coarse imagery the model is not usable (0.09), which is why `hires.py` does not use it there.
+- **What it means for the queue.** `new_structures` is unlikely to be a false roof on fine imagery; `no_structure_visible` can miss large plain roofs. 37 of 231 mapped-roof cells (16%) score below 0.5, the level read as "no roof" on a `before` capture, so an old plain roof can occasionally look new. This check scored the `after` capture only.
+- **Limits.** OSM is undated and incomplete, outlines can be offset by a few metres, and the empty cells are mostly open fields, an easy case: their rate is a floor for false roofs, not the rate next to buildings. Cells of one place are not independent.
+
 **Development points (benchmark only, not in the queue):** DEV-01 (construction_change): not checked (coarse imagery); DEV-02 (construction_change): not checked (coarse imagery); DEV-03 (construction_change): not checked (coarse imagery); DEV-04 (construction_change): no structure visible; DEV-05 (unchanged): new structures 2; DEV-06 (unchanged): not checked (coarse imagery); DEV-07 (unchanged): no structure visible; DEV-08 (uncertain): structures already there. Two cases show the limits: DEV-04, a new paved lot, has no roof, so the roof model cannot confirm it; on DEV-05, labelled unchanged, the model reports new roofs where tree cover changed around existing roofs, a model error. 4 of the 8 points sit on coarse captures in the east.
+
+**Sentinel-1 radar: computed, not scored** ([`s1.py`](newtashkent/s1.py), [`outputs/s1_protocol.json`](outputs/s1_protocol.json), [`s1_check.json`](outputs/s1_check.json), [`s1_points.csv`](outputs/s1_points.csv), [`s1_sites.csv`](outputs/s1_sites.csv)). The pack names Sentinel-1 as the optional extension "to separate vertical structural double-bounce from bare agricultural soil" and gives an S1A VV change for every reference point.
+- **Source.** Sentinel-1A RTC (gamma0, 10 m) from Microsoft Planetary Computer, the platform of the pack's Sentinel-2, read with its anonymous token. Scenes within 28 days of each Sentinel-2 date; mean backscatter per window; change in dB. Sentinel-1C (from 2025) is left out so both years come from one instrument.
+- **Attempt 1, failed by its own rule.** The mean over all four relative orbits gave a threshold of 0.51 dB that did not separate the development buildings from the unchanged points, so it was not used. That run also printed validation and site values; everything after it was chosen on the development points only.
+- **Attempt 2.** One orbit, chosen on the 8 development points: the one whose values agree best with the pack's own there. Orbit 71 (ascending) r = 0.80; 151: 0.48; 173: −0.24; 78 covers 36% of the area. Threshold = midpoint between the highest change at an unchanged development point (DEV-06, 1.33 dB) and the lowest at a building one (DEV-01, 2.93 dB) = **2.13 dB**; earthworks points left out (graded ground has no double bounce).
+- **At the 26 validation points** (compared once): r = 0.79 with the pack's own values. Above the threshold: building points 4 of 6, unchanged 1 of 10, earthworks 0 of 4, uncertain 2 of 6. At a point, radar does tell new buildings from unchanged ground.
+- **Background control, set before it was run:** the site rule (a group of 1,000 m² or more inside the site with a change of 2.13 dB or more) is scored only if such groups are denser inside the sites than outside them. They are not: 26.5 groups per 100 ha outside the sites against 20.1 inside; 13.8% of pixels outside rise past the threshold, 11.9% inside. Fields change their radar return between two Augusts as much as a new building does, so a site signal would mostly reward large sites (744 sites met the site rule, 6,649 ha). **Radar adds nothing to the score or the confidence**; `s1_signal` is left empty, and `s1_mean_dvv_db` and `s1_groups` stay in the queue and on the card for reference.
+
+**Seasons: green again next spring, a hint that failed its check** ([`seasons.py`](newtashkent/seasons.py), [`outputs/seasons_protocol.json`](outputs/seasons_protocol.json), [`seasons_points.csv`](outputs/seasons_points.csv), [`seasons_sites.csv`](outputs/seasons_sites.csv)). On two August dates a harvested field (green crop in 2023, stubble in 2025) looks like ground cleared for building, and such fields sit near the top of the queue (CHG-0009, CHG-0010, CHG-0016 were 85–97% green crop in 2023 and are not built-like in 2025). The pack's Sentinel-2 comes from Microsoft Planetary Computer, which holds every other date; a field turns green again the next spring, a building site does not.
+- **Rule, written before the run.** Every scene under 40% cloud on tile 42TWL: 58 scenes on 53 dates from March to July 2025 and 58 on 52 dates from March to August 2026. A pixel is green in a season if NDVI > 0.45 (the frozen run's own crop threshold) on any clear date; a site reads like a field when half or more of it was green in both springs. Such sites would go after all others, keeping their score, unless the sub-metre archive shows new roofs.
+- **Check, also written before the run:** no development point labelled construction may come out as a field. **It failed:** the rule calls DEV-01 and DEV-03 fields. By its own rule the step does not change the rank, the confidence or `review_tier` (no site has one).
+- **What the failure says.** The pack labels DEV-01 and DEV-03 construction; the independent look at the sub-metre archive (section 4.6) sees a field edge and a field at both. At the validation points the rule calls fields: earthworks 4 of 4 (all four look like fields on the archive), building 3 of 6, unchanged vegetated 7 of 8, unchanged urban 0 of 2, uncertain 3 of 6. Of the 5 points where the archive shows construction, it calls 1 a field (VAL-03, a new road).
+- **What is kept, as a hint.** `field_share` per site, in the queue files and on the card, and a **Hide green again** view filter on the map, labelled like the AI note: it never changes the rank or the files. 3,273 sites (7,463.59 ha) read like fields, 7 of the first 20 and 44 of the first 100. The filter keeps the 2 of them with new roofs on the sharp photos (CHG-0004 and the 1,483 ha zone CHG-0005, about half field by area). The rule is broad: a site that is half field and half building site counts too.
 
 ### 4.8 Limitations
 
-- **Fields remain in the queue.** The filter removes 1,486 field patches, but many low-ranked `other` and `uncertain` sites are still agricultural.
+- **Fields remain in the queue.** The filter removes 1,486 field patches, but many sites are still agricultural, some near the top. 3,273 sites (7,464 ha) were green again in both springs after the period on half or more of their area (section 4.7). That test failed its own check on the development points, so it is a view filter, not a change to the rank.
 - **Earthworks can be filtered out.** Some construction earthworks look like crop residue and land in *rejected candidates* (DEV-03, VAL-07). A stricter filter rule would have recovered DEV-03 but grew the queue by almost half (section 4.5). The rejected layer is shown on the map for that reason.
 - **Large connected zones.** The new-city earthworks form one site of 1,483 ha. It is not split or merged with buffers; start cells show where to begin.
 - **Size and time.** Changes smaller than about 1,000 m² are below the MMU. Changes that appeared and disappeared between the two August dates are invisible.
-- **Sensors.** No Sentinel-1 radar and no pre-2023 baseline layers (WorldCover, GHSL) yet.
-- **Sub-metre step.** The roof model is not validated in New Tashkent; the pairs are shown so a reviewer can check it by eye. Archive dates do not match the Sentinel-2 dates. A structure count groups neighbouring 10 m cells, so close buildings merge. Earthworks, foundations and quarries have no roof. Coarse captures in the east are not checked.
+- **Sensors.** Sentinel-1 is computed but not scored: at a point it separates new buildings from unchanged ground, but over whole sites fields change their radar return as much (section 4.7). No pre-2023 baseline layers (WorldCover, GHSL).
+- **Sub-metre step.** The roof model was checked in New Tashkent only against OpenStreetMap buildings (section 4.7): on the imagery it is used on, it finds about 7 in 10 mapped-roof cells and rarely invents a roof; it misses large plain roofs. The pairs stay on the map so a reviewer can check it by eye. Archive dates do not match the Sentinel-2 dates. A structure count groups neighbouring 10 m cells, so close buildings merge. Earthworks, foundations and quarries have no roof. Coarse captures in the east are not checked.
 - **Spectral classes.** `change_type` and the Sentinel-2 `confidence` come from spectra, not from ground truth.
 
 ### 4.9 Brief guardrails
@@ -266,8 +303,10 @@ The ladder runs after the frozen Sentinel-2 run.
 | Source | Used for | Licence / attribution |
 |---|---|---|
 | Copernicus Sentinel-2 L2A, official data pack `uzspace_ch2_new_tashkent_pack` | Detection, web images, cut-outs | Copernicus Data Policy, free and open. "Contains modified Copernicus Sentinel data [2023, 2025]", processed via Microsoft Planetary Computer (pack README) |
-| OpenStreetMap roads (in the pack) | Distance-to-major-road priority term | © OpenStreetMap contributors, ODbL 1.0 |
-| Esri World Imagery Wayback | Sub-metre pairs and dates (`hires.py`); cut-outs on the live map | Esri, Maxar, Vantor, Earthstar Geographics and the GIS User Community. The cut-outs are not committed. *TODO: confirm the terms of use for this purpose* |
+| OpenStreetMap roads and buildings (in the pack) | Distance-to-major-road priority term; buildings only as the reference of the roof model check (`roof_check.py`) | © OpenStreetMap contributors, ODbL 1.0 |
+| Copernicus Sentinel-1 RTC (gamma0), Microsoft Planetary Computer, collection `sentinel-1-rtc` | `s1.py`: radar change per pixel and site, for reference (the pack's optional extension) | Copernicus Data Policy, free and open. "Contains modified Copernicus Sentinel data [2023, 2025]". Read with Planetary Computer's anonymous token, no account |
+| Copernicus Sentinel-2 L2A, Microsoft Planetary Computer, collection `sentinel-2-l2a` (dates beyond the pack) | `seasons.py`: green in spring 2025 and spring 2026 | Copernicus Data Policy. "Contains modified Copernicus Sentinel data [2025, 2026]" |
+| Esri World Imagery Wayback | Sub-metre pairs and dates (`hires.py`, `reference_review.py`, `roof_check.py`); cut-outs on the live map | Esri, Maxar, Vantor, Earthstar Geographics and the GIS User Community. The cut-outs are not committed. *TODO: confirm the terms of use for this purpose* |
 | Esri World Imagery (current) | Optional "sub-metre reference" layer on the map, visual context only | as above |
 | torchvision ResNet-18, ImageNet weights | Starting point of the roof model (trained before the hackathon) | BSD-3-Clause |
 | Leaflet 1.9.4 | Web map | BSD-2-Clause |
@@ -321,6 +360,8 @@ python -m venv .venv-hires                                                      
    ```bash
    python newtashkent/zones.py      # scale, outputs/zone_cells.csv, site_scale.csv, the places to check (seconds)
    python newtashkent/hires.py      # sub-metre pairs: network + weights, about 1 minute per place, cached
+   python newtashkent/s1.py         # Sentinel-1 from Planetary Computer, no account: about 1 GB of reads, cached
+   python newtashkent/seasons.py    # Sentinel-2 springs 2025 and 2026, Planetary Computer: about 116 scenes, cached
    python newtashkent/ladder.py     # writes the ladder into review_queue.csv/.geojson and candidate_sites.gpkg
    ```
 
@@ -330,18 +371,21 @@ python -m venv .venv-hires                                                      
    | `outputs/zone_cells.csv` | `site_id`, `cell_rank`, `lat`, `lon`, `built_frac`, `mag` and the cell score: five start cells per zone |
    | `outputs/site_scale.csv` | `scale` and the 6-decimal `mag` per site |
    | `outputs/hires_sites.csv` | Sub-metre status, new structures, image dates and resolution, appearance interval per checked place |
+   | `outputs/s1_protocol.json`, `s1_check.json`, `s1_points.csv`, `s1_sites.csv` | Sentinel-1: both attempts, orbit choice and threshold from the development points, the check at the reference points, the background control, values per site |
+   | `outputs/seasons_protocol.json`, `seasons_points.csv`, `seasons_sites.csv` | Seasons: scene dates, the rule, the development-point check, values per point and per site |
    | `outputs/ladder_summary.json` | Zones, statuses, how many ranks and confidence values changed |
 
    Without the weights or network access, `python newtashkent/hires.py --collect` rebuilds `outputs/hires_sites.csv` and `data/newtashkent_hires/results.json` from the committed per-place records in `data/newtashkent_hires/units/` (it still needs the packages from `requirements-hires.txt`).
 
-5. **Filter trial for DEV-03** (development points only, about a minute): `python newtashkent/filter_trial.py` writes `outputs/filter_trial.json`.
-6. **Tuning mode** (development points only; the 26 validation points are not read):
+5. **Independent look at the reference labels** (optional, section 4.6): `python newtashkent/reference_review.py --images` fetches the archive pairs (network, cached in `data/_review/`, not committed); `python newtashkent/reference_review.py` writes the contact sheets and `outputs/reference_review.csv`/`.json` from the recorded labels. **Roof model check** (optional, section 4.7): `python newtashkent/roof_check.py`.
+6. **Filter trial for DEV-03** (development points only, about a minute): `python newtashkent/filter_trial.py` writes `outputs/filter_trial.json`.
+7. **Tuning mode** (development points only; the 26 validation points are not read):
 
    ```bash
    python newtashkent/detect_changes.py --dev    # also writes outputs/dev_quicklook.png
    ```
 
-7. **Web map** (static, no server code). `data/newtashkent/` and `data/newtashkent_hires/results.json` are committed, so this step is only needed after a new run:
+8. **Web map** (static, no server code). `data/newtashkent/` and `data/newtashkent_hires/results.json` are committed, so this step is only needed after a new run:
 
    ```bash
    python newtashkent/build_web_data.py   # images, polygons, zone cells, cut-outs -> data/newtashkent/
@@ -354,7 +398,7 @@ python -m venv .venv-hires                                                      
    ```
 
    The page loads Leaflet and the fonts from public CDNs, and the optional reference layer from Esri. The sub-metre cut-outs are not committed: locally the card shows the statuses and dates without the images, unless `hires.py` was run.
-8. **Market view and data API** (extensions, section 6.1; after step 4, about 15 seconds each):
+9. **Market view and data API** (extensions, section 6.1; after step 4, about 15 seconds each):
 
    ```bash
    python newtashkent/market.py           # outputs/market_grid.csv, market_grid.geojson, market_sites.csv, market_summary.json
@@ -362,7 +406,7 @@ python -m venv .venv-hires                                                      
    python newtashkent/build_api.py        # api/v1/ (generated, not committed)
    ```
 
-9. **AI note** (optional, section 6.2; needs the sub-metre chips, which are not committed, and a local model server):
+10. **AI note** (optional, section 6.2; needs the sub-metre chips, which are not committed, and a local model server):
 
    ```bash
    python newtashkent/run_vlm.py sites    # outputs/vlm_sites.json and .csv; the defaults are the frozen settings
@@ -435,6 +479,7 @@ A second opinion on the sub-metre pair, built and run by the team, shown in the 
 - **The core method uses no machine learning.** It is spectral indices, fixed thresholds and geometry, so every number in the Sentinel-2 queue can be traced to a line of code.
 - **The sub-metre step uses one neural network:** the ResNet-18 roof model. It was fine-tuned before the hackathon by an agent-written pipeline on sub-metre imagery of other districts (section "What existed before the start"). In this repository it only answers "is there a roof in this 10 m cell" on archive images; every count and date is computed from those answers by geometry and fixed rules.
 - **The AI note uses a local vision-language model** (section 6.2). The team built the chips, ran the model and took the decision to keep it out of the queue. Its scripts came to this repository from the team on 2026-12-05; the agent changed only the paths, the defaults (the frozen settings) and an import, and joined the answers to the map. The run on the 7 sites that entered the first 40 after the re-ranking was done by the team on its machine the same day, with the same frozen prompt; the agent copied its answers, chip list and cache in, leaving out the team's construction-stage answers, which the team has not checked yet.
+- **The visual labels of the reference review** (section 4.6) and the look at the roof model's disagreements (section 4.7) were made by the coding agent viewing the archive cut-outs, not by a person. They are marked "AI-assisted first pass, to be confirmed by a team member" in every row and never change the official sample check, the queue or the rank.
 - **No AI-generated text or image is used as evidence** for any site.
 
 ---
@@ -462,7 +507,8 @@ The hackathon platform opened on 2026-12-05 at 12:00 (UTC+5). Everything in the 
 ## Repository layout
 
 ```
-newtashkent/             core task, evidence ladder, market view, data API and AI note: scripts and requirements
+newtashkent/             core task, evidence ladder (zones, hires, s1, seasons), checks (roof_check, reference_review),
+                         market view, data API and AI note: scripts and requirements
 outputs/                 required files, run summaries, ladder, market and AI-note files (written by the scripts)
 api/v1/                  static data API, generated by build_api.py (not committed)
 web/index.html           review queue map

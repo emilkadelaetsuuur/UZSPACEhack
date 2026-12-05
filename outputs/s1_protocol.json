@@ -1,0 +1,227 @@
+{
+  "written": "2026-12-06T00:36:39",
+  "source": "Microsoft Planetary Computer, collection sentinel-1-rtc (gamma0 RTC, 10 m)",
+  "platform": "sentinel-1a",
+  "window_days": 28,
+  "attempt_1": {
+    "processing": "mean over all four relative orbits (71, 78, 151, 173) of the per-orbit dB change",
+    "threshold_db": 0.51,
+    "separates_on_dev": false,
+    "development_points_dvv_db": {
+      "DEV-01": 0.94,
+      "DEV-02": -0.11,
+      "DEV-03": -0.29,
+      "DEV-04": -3.24,
+      "DEV-05": 1.13,
+      "DEV-06": 0.4,
+      "DEV-07": 1.03,
+      "DEV-08": -0.86
+    },
+    "outcome": "failed its own development-point rule, not used; that run also printed validation and site values"
+  },
+  "orbit_rule": "the relative orbit whose VV change at the 8 development points agrees best (Pearson r) with the pack's own s1_vv_diff_db there, among orbits covering the whole area",
+  "orbits_scored": {
+    "71": {
+      "dates": {
+        "2023": [
+          "2023-08-12",
+          "2023-08-24",
+          "2023-09-05"
+        ],
+        "2025": [
+          "2025-07-20",
+          "2025-08-01",
+          "2025-08-13",
+          "2025-08-25",
+          "2025-09-06"
+        ]
+      },
+      "area_covered": 1.0,
+      "dev_r_with_pack": 0.8,
+      "dev_dvv_db": {
+        "DEV-01": 2.93,
+        "DEV-02": 4.01,
+        "DEV-03": -0.54,
+        "DEV-04": -1.27,
+        "DEV-05": 0.35,
+        "DEV-06": 1.33,
+        "DEV-07": 1.09,
+        "DEV-08": -0.69
+      }
+    },
+    "78": {
+      "dates": {
+        "2023": [
+          "2023-07-20",
+          "2023-08-01",
+          "2023-08-13",
+          "2023-08-25",
+          "2023-09-06"
+        ],
+        "2025": [
+          "2025-07-21",
+          "2025-08-02",
+          "2025-08-14",
+          "2025-08-26",
+          "2025-09-07"
+        ]
+      },
+      "area_covered": 0.358,
+      "dev_r_with_pack": null,
+      "dev_dvv_db": {
+        "DEV-01": 0.13,
+        "DEV-02": -0.3,
+        "DEV-03": -0.83,
+        "DEV-04": null,
+        "DEV-05": null,
+        "DEV-06": -0.79,
+        "DEV-07": null,
+        "DEV-08": -1.32
+      }
+    },
+    "151": {
+      "dates": {
+        "2023": [
+          "2023-07-25",
+          "2023-08-06",
+          "2023-08-18",
+          "2023-08-30",
+          "2023-09-11"
+        ],
+        "2025": [
+          "2025-07-26",
+          "2025-08-07",
+          "2025-08-19",
+          "2025-08-31",
+          "2025-09-12"
+        ]
+      },
+      "area_covered": 1.0,
+      "dev_r_with_pack": 0.48,
+      "dev_dvv_db": {
+        "DEV-01": 0.55,
+        "DEV-02": -0.78,
+        "DEV-03": -1.01,
+        "DEV-04": -2.57,
+        "DEV-05": 2.13,
+        "DEV-06": 1.52,
+        "DEV-07": -0.8,
+        "DEV-08": -2.27
+      }
+    },
+    "173": {
+      "dates": {
+        "2023": [
+          "2023-07-26",
+          "2023-08-07",
+          "2023-08-19",
+          "2023-09-12"
+        ],
+        "2025": [
+          "2025-07-27",
+          "2025-08-08",
+          "2025-08-20",
+          "2025-09-01"
+        ]
+      },
+      "area_covered": 1.0,
+      "dev_r_with_pack": -0.24,
+      "dev_dvv_db": {
+        "DEV-01": 0.17,
+        "DEV-02": -3.39,
+        "DEV-03": 1.2,
+        "DEV-04": -5.89,
+        "DEV-05": 0.92,
+        "DEV-06": -0.46,
+        "DEV-07": 2.81,
+        "DEV-08": 0.83
+      }
+    }
+  },
+  "orbit_used": 71,
+  "orbit_dates": {
+    "2023": [
+      "2023-08-12",
+      "2023-08-24",
+      "2023-09-05"
+    ],
+    "2025": [
+      "2025-07-20",
+      "2025-08-01",
+      "2025-08-13",
+      "2025-08-25",
+      "2025-09-06"
+    ]
+  },
+  "rule": "THRESHOLD_DB = midpoint between the highest VV change at an 'unchanged' development point and the lowest at a 'building_structure_change' development point; earthworks points left out (no double bounce)",
+  "development_points": [
+    {
+      "point_id": "DEV-01",
+      "stratum": "building_structure_change",
+      "label": "construction_change",
+      "s1_dvv_db": 2.930000066757202,
+      "s1_vv_diff_db": 5.12
+    },
+    {
+      "point_id": "DEV-02",
+      "stratum": "building_structure_change",
+      "label": "construction_change",
+      "s1_dvv_db": 4.010000228881836,
+      "s1_vv_diff_db": 3.22
+    },
+    {
+      "point_id": "DEV-03",
+      "stratum": "major_earthworks_grading",
+      "label": "construction_change",
+      "s1_dvv_db": -0.5400000214576721,
+      "s1_vv_diff_db": -0.54
+    },
+    {
+      "point_id": "DEV-04",
+      "stratum": "major_earthworks_grading",
+      "label": "construction_change",
+      "s1_dvv_db": -1.2699999809265137,
+      "s1_vv_diff_db": -0.32
+    },
+    {
+      "point_id": "DEV-05",
+      "stratum": "unchanged_vegetated",
+      "label": "unchanged",
+      "s1_dvv_db": 0.3499999940395355,
+      "s1_vv_diff_db": 0.64
+    },
+    {
+      "point_id": "DEV-06",
+      "stratum": "unchanged_urban",
+      "label": "unchanged",
+      "s1_dvv_db": 1.3300000429153442,
+      "s1_vv_diff_db": 0.93
+    },
+    {
+      "point_id": "DEV-07",
+      "stratum": "unchanged_vegetated",
+      "label": "unchanged",
+      "s1_dvv_db": 1.090000033378601,
+      "s1_vv_diff_db": -1.13
+    },
+    {
+      "point_id": "DEV-08",
+      "stratum": "ambiguous_bare_soil_or_small",
+      "label": "uncertain",
+      "s1_dvv_db": -0.6899999976158142,
+      "s1_vv_diff_db": -3.58
+    }
+  ],
+  "threshold_db": 2.13,
+  "separates_on_dev": true,
+  "site_rule": "radar structure signal = a connected group (8-conn) of 10+ pixels with VV change >= threshold inside the site",
+  "validation_points": "not used for the orbit or the threshold; compared after both were written (s1_points.csv, s1_check.json)",
+  "background_control": {
+    "share_of_pixels_up_inside_sites": 0.119,
+    "share_of_pixels_up_outside_sites": 0.138,
+    "groups_per_100ha_inside_sites": 20.1,
+    "groups_per_100ha_outside_sites": 26.5,
+    "rule": "use the site signal for ranking only if groups per 100 ha inside sites > outside sites"
+  },
+  "used_for_ranking": false
+}

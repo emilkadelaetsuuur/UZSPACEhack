@@ -324,7 +324,8 @@ def run():
             "evidence_note", "priority_terms", "built_frac", "crop1_frac", "bare_frac", "mag", "d_ndvi", "d_ndbi", "d_bsi",
             "d_vis", "road_m", "status", "sensors_used", "scale", "s2_priority_rank", "s2_score", "s2_confidence",
             "hires_status", "hires_new_structures", "hires_before", "hires_after", "hires_first_seen_after",
-            "hires_first_seen_before", "hires_scope", "ground_2023", "ground_2025", "vlm"]
+            "hires_first_seen_before", "hires_scope", "s1_signal", "s1_groups", "s1_mean_dvv_db", "field_share", "ground_2023", "ground_2025",
+            "vlm"]
     sites["vlm"] = vlm_notes(sites)
     write_geojson(sites, WEB / "sites.geojson", keep)
     cells = pd.read_csv(OUT / "zone_cells.csv")
@@ -386,6 +387,10 @@ def run():
                     "stretch_limits": [[round(lo, 4), round(hi, 4)] for lo, hi in limits]},
         "summary": run_summary,
         "ladder": json.loads((OUT / "ladder_summary.json").read_text(encoding="utf-8")),
+        "s1": json.loads((OUT / "s1_protocol.json").read_text(encoding="utf-8")) if (OUT / "s1_protocol.json").exists() else None,
+        "s1_check": json.loads((OUT / "s1_check.json").read_text(encoding="utf-8")) if (OUT / "s1_check.json").exists() else None,
+        "seasons": json.loads((OUT / "seasons_protocol.json").read_text(encoding="utf-8")) if (OUT / "seasons_protocol.json").exists() else None,
+        "reference_review": json.loads((OUT / "reference_review.json").read_text(encoding="utf-8")) if (OUT / "reference_review.json").exists() else None,
         "filter_trial": json.loads((OUT / "filter_trial.json").read_text(encoding="utf-8")) if (OUT / "filter_trial.json").exists() else None,
         "metrics": pd.read_csv(OUT / "summary_metrics.csv").fillna("").to_dict(orient="records"),
     }
