@@ -56,6 +56,14 @@
   .tag.a { right: calc(100% + 9px); } .tag.b { left: 9px; }
   .solo .tag { left: 14px; right: auto; }
   .vhrnote { position: absolute; top: 52px; left: 50%; transform: translateX(-50%); max-width: calc(100% - 24px); background: rgba(0, 0, 0, .86); border: 1px solid var(--hair-2); border-radius: 6px; padding: 4px 12px; font: 500 10px/1.5 var(--mono); letter-spacing: .03em; color: var(--ink); text-align: center; }
+  .legend { position: absolute; left: 12px; bottom: 72px; background: rgba(0, 0, 0, .88); border: 1px solid var(--hair-2); border-radius: 6px; padding: 8px 10px 7px; font: 500 10px/1.45 var(--mono); color: var(--ink); max-width: 290px; }
+  .legend h4 { margin: 0 0 4px; font: 500 8.5px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); }
+  .legend table { border-collapse: collapse; } .legend td { padding: 1px 0 1px 10px; white-space: nowrap; } .legend td:first-child { padding-left: 0; }
+  .legend .k { display: inline-block; width: 10px; height: 10px; border-radius: 2px; vertical-align: -1px; margin-right: 7px; }
+  .legend .n { text-align: right; color: var(--ink-2); } .legend .up { color: var(--ink); }
+  .legend p { margin: 6px 0 0; color: var(--ink-2); font-size: 9px; white-space: normal; }
+  #map.ground .leaflet-image-layer { image-rendering: pixelated; }
+  .over.vhr .legend { display: none; }
   .over.vhr .divider, .over.vhr .swipe { display: none; }
   .over.vhr .seg.s2 { opacity: .35; pointer-events: none; }
   .swipe { position: absolute; top: 50%; left: 0; width: 100%; height: 0; margin: 0; appearance: none; -webkit-appearance: none; background: transparent; pointer-events: none; }
@@ -223,7 +231,11 @@
     <div class="seg s2" role="group" aria-label="Sentinel-2 image">
       <button type="button" data-mode="p1">2023</button><button type="button" data-mode="swipe" aria-pressed="true">Swipe</button><button type="button" data-mode="p2">2025</button>
     </div>
+    <div class="seg s2" role="group" aria-label="Image under the sites" title="Photo: true colour. Ground cover: the surface classes the detection rule uses, per 10 m pixel">
+      <span class="lbl">Image</span><button type="button" data-img="photo" aria-pressed="true">Photo</button><button type="button" data-img="ground" aria-pressed="false">Ground cover</button>
+    </div>
   </div>
+  <div class="legend" id="groundLegend" hidden></div>
   <div class="vhrnote" id="vhrNote" hidden>Closer than Sentinel-2's 10 m pixels allow: the sharp layer is Esri World Imagery, <b>current</b>, capture date varies. It is not a before/after. Zoom out to compare 2023 and 2025.</div>
   <div class="status">Physical change only. A detected change does not establish permit status, use or ownership. Status of every site: <b>requires_review</b></div>
 </div>
@@ -353,14 +365,38 @@ map.on('move zoomend resize viewreset', clipLater);
 // Zoomed in, swap to the 5 m display images (Lanczos + light sharpening) once both have loaded in the background.
 // Display only: the analysis uses the original 10 m pixels.
 const SHARP_ZOOM = 13.5;
+// The two image overlays show either the true-colour photo (10 m, or 5 m display pixels once loaded) or ground cover.
+function imageUrls() {
+  return ['2023', '2025'].map((y) => (state.ground ? `${DATA}ground_${y}.png` : `${DATA}s2_${y}${state.sharpReady ? '_x2' : ''}.jpg`));
+}
+function applyImages() { const [a, b] = imageUrls(); state.img1.setUrl(a); state.img2.setUrl(b); }
 function sharpImages() {
   if (state.sharp || map.getZoom() < SHARP_ZOOM || !state.img1) return;
   state.sharp = true;
   const urls = ['2023', '2025'].map((y) => `${DATA}s2_${y}_x2.jpg`);
   Promise.all(urls.map((u) => new Promise((ok, fail) => { const im = new Image(); im.onload = ok; im.onerror = fail; im.src = u; })))
-    .then(() => { state.img1.setUrl(urls[0]); state.img2.setUrl(urls[1]); })
+    .then(() => { state.sharpReady = true; if (!state.ground) applyImages(); })
     .catch(() => { state.sharp = false; });
 }
+// Ground cover: display only, the same surface classes and constants as the detection rule (build_web_data.py).
+function setGround(on) {
+  state.ground = on;
+  document.querySelectorAll('[data-img]').forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.img === 'ground') === on)));
+  $('map').classList.toggle('ground', on);
+  $('groundLegend').hidden = !on;
+  applyImages();
+}
+function renderGround() {
+  const g = state.meta.ground;
+  if (!g) { document.querySelector('[data-img]').parentElement.hidden = true; return; }
+  const y1 = state.meta.period_1.slice(0, 4), y2 = state.meta.period_2.slice(0, 4);
+  const share = (y, k) => (g.share[y][k] * 100).toFixed(1) + '%';
+  const rows = g.classes.map((c) => `<tr><td><span class="k" style="background:${c.hex}"></span>${esc(c.label)}</td><td class="n">${share(y1, c.key)}</td><td class="n${g.share[y2][c.key] > g.share[y1][c.key] ? ' up' : ''}">${share(y2, c.key)}</td></tr>`).join('');
+  $('groundLegend').innerHTML = `<h4>Ground cover · share of the AOI</h4>
+    <table><tr><td></td><td class="n">${y1}</td><td class="n">${y2}</td></tr>${rows}</table>
+    <p>Per 10 m pixel, with the surface classes and thresholds of the detection rule; water from the Sentinel-2 scene classification. Physical surface only: it does not show soil type, bearing capacity or whether building is allowed.</p>`;
+}
+document.querySelectorAll('[data-img]').forEach((b) => b.addEventListener('click', () => setGround(b.dataset.img === 'ground')));
 // Past S2_MAX_ZOOM a 10 m pixel covers more than about 6 screen pixels and the image is only blur: show the sharp
 // reference layer instead (switched off again on zooming out, unless the reviewer turned it on).
 const S2_MAX_ZOOM = 16;
@@ -686,6 +722,7 @@ function renderMethod() {
     <h4>Data</h4>
     <p>Copernicus Sentinel-2B L2A, <b>${state.meta.period_1}</b> and <b>${state.meta.period_2}</b> (orbit R034, tile 42TWL, cloud-free), six bands on the 10 m grid, reflectance = DN / 10,000, NoData 65535. Scenes: <code>${state.meta.scenes.join('</code>, <code>')}</code>. Pixels are used only where both dates are valid and the Scene Classification Layer is vegetation, not-vegetated, dark area or unclassified (cloud, shadow, water and snow are dropped).</p>
     <p><b>Display only.</b> The map shows B04/B03/B02 with one per-band stretch for both dates (${state.meta.display.stretch_percentiles.join('–')} percentile, gamma ${state.meta.display.gamma}). When zoomed in it switches to images resampled to 5 m display pixels (Lanczos) with light sharpening; cut-outs are enlarged the same way. This makes 10 m pixels easier to read but adds no detail. Past zoom ${S2_MAX_ZOOM} the map shows the current Esri World Imagery instead, with a note. Site outlines on the map and on the sub-metre cut-outs are smoothed for display (the 10 m pixel staircase removed); a zone start cell is drawn as its 250 m square. Detection, areas and every file in <code>outputs/</code> use the exact 10 m pixel polygons.</p>
+    <p><b>Ground cover</b> (Image → Ground cover) colours every 10 m pixel of both dates with the surface classes the rule already uses, with the same thresholds: built-like (SWIR1/Red &lt; ${P.BUILT_RATIO}, NDVI &lt; ${P.BUILT_NDVI}, NDTI &lt; ${P.BUILT_NDTI}), crop residue (NDTI &gt; ${P.RESIDUE_NDTI}, NDVI &lt; ${P.RESIDUE_NDVI}), bare soil (NDVI &lt; ${P.BARE_NDVI}), green vegetation (NDVI &gt; ${P.CROP_NDVI}), sparse vegetation (the rest), and water from the scene classification. Nothing was tuned for it. It shows why fields are filtered (crop → stubble or bare soil) and where open ground grew between the dates. It is the surface only: not soil type, bearing capacity or permission to build.</p>
     <h4>Detection rule</h4>
     <p>A pixel changed when the change-vector magnitude over the six bands exceeds <b>${P.T_MAG}</b> and mean visible reflectance rose by more than <b>${P.T_VIS}</b>: new roofs, concrete and graded soil are brighter than what they replaced. Pixels are grouped <b>8-connected</b> without buffer merging; groups under <b>${P.MMU_PX} pixels = 1,000 m²</b> are dropped. Areas are computed in <b>EPSG:32642</b>; lat/lon is the polygon's representative point.</p>
     <h4>False-positive filter (whole patches, never silent)</h4>
@@ -730,13 +767,14 @@ function renderExports() {
 }
 
 async function init() {
-  const get = (f) => fetch(DATA + f).then((r) => { if (!r.ok) throw new Error(f); return r.json(); });
+  // no-cache: revalidate with the server (a 304 when unchanged), so a republished queue never mixes with an old copy
+  const get = (f) => fetch(DATA + f, { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error(f); return r.json(); });
   const [meta, geo, rej, pts] = await Promise.all([get('meta.json'), get('sites.geojson'), get('rejected.geojson'), get('points.geojson')]);
   state.meta = meta; state.geo = geo; state.points = pts.features;
   state.sites = geo.features.map((f) => f.properties).sort((a, b) => a.priority_rank - b.priority_rank);
   state.sites.forEach((p) => state.byId.set(p.site_id, p));
   state.zoneCells = (await get('zone_cells.geojson')).features;
-  const hires = await fetch(HIRES + 'results.json').then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  const hires = await fetch(HIRES + 'results.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
   if (hires && hires.units) {
     state.hiresMeta = hires; state.hires = new Map(hires.units.map((r) => [r.unit_id, r]));
     hires.units.filter((r) => r.site_id).forEach((r) => { if (!state.hiresBySite.has(r.site_id)) state.hiresBySite.set(r.site_id, []); state.hiresBySite.get(r.site_id).push(r); });
@@ -781,7 +819,7 @@ async function init() {
   setMode('swipe');
   toggleLayer('sites', true); toggleLayer('cells', true); toggleLayer('points', true); toggleLayer('rejected', false); toggleLayer('hires', false);
   map.on('zoomend', autoSharp); autoSharp();
-  chipFilters(); drawSites(); renderCheck(); renderMethod(); renderExports();
+  chipFilters(); drawSites(); renderCheck(); renderMethod(); renderExports(); renderGround();
   const m = location.hash.match(/site=(CHG-\d+)/); if (m && state.byId.has(m[1])) select(m[1], true);
 }
 init().catch((e) => { $('list').innerHTML = `<p class="note">Data failed to load: ${esc(e.message)}</p>`; });

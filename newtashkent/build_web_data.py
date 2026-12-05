@@ -4,6 +4,10 @@ Reads the data pack and the files written by detect_changes.py, zones.py and lad
   s2_2023.jpg, s2_2025.jpg   true-colour Sentinel-2 images reprojected to Web Mercator, same stretch for both dates
   s2_2023_x2.jpg, s2_2025_x2.jpg   the same at 5 m display pixels (Lanczos + light unsharp mask), loaded when zoomed in.
                              Display only: detection and outputs/ use the original 10 m pixels.
+  ground_2023.png, ground_2025.png   ground cover per 10 m pixel for each date: the surface classes detect_changes.py
+                             uses (bare soil, crop residue, green and sparse vegetation, built-like surface) plus SCL water,
+                             same constants, nothing new tuned; class shares inside the AOI go to meta.json. Physical
+                             surface only: not soil type, bearing capacity or permission to build.
   meta.json                  image bounds, run summary, parameters, sample-check rows, dev-point rows
   sites.geojson              site polygons (EPSG:4326) with queue fields; outlines smoothed for display (outline.py),
                              the exact 10 m pixel polygons stay in outputs/candidate_sites.gpkg
@@ -44,6 +48,14 @@ STRETCH_PCT = (0.5, 99.8)
 GAMMA = 0.7
 UPSCALE = 2               # zoomed-in images get 5 m display pixels (Lanczos) instead of the browser's bilinear blur
 SHARPEN = ImageFilter.UnsharpMask(radius=1.2, percent=60, threshold=2)
+# Ground cover layer: (code, key, label, colour) in legend order; 0 = no data (cloud, shadow, NoData), drawn transparent.
+GROUND = [(1, "bare", "Bare soil", (156, 90, 46)),
+          (2, "residue", "Crop residue, stubble", (217, 194, 138)),
+          (3, "sparse", "Sparse vegetation", (138, 166, 90)),
+          (4, "green", "Green vegetation", (31, 107, 58)),
+          (5, "built", "Built-like surface", (142, 124, 195)),
+          (6, "water", "Water (SCL)", (43, 108, 176))]
+SCL_WATER = 6
 
 
 def stretch_limits(scenes, valid):
@@ -85,6 +97,43 @@ def web_image(rgb, profile, path, upscale=1):
     if upscale > 1:
         im = im.filter(SHARPEN)
     im.save(path, quality=86 if upscale == 1 else 80, optimize=True)
+    west, south, east, north = warp.transform_bounds("EPSG:3857", "EPSG:4326",
+                                                     *rasterio.transform.array_bounds(dh, dw, dst_transform))
+    return [[round(south, 6), round(west, 6)], [round(north, 6), round(east, 6)]]
+
+
+def ground_classes(date):
+    """Ground cover per pixel with the classes and constants of detect_changes.run() (period-2 rules applied to each
+    date). Order of precedence: water, built-like, crop residue, bare soil, green, sparse vegetation."""
+    refl, nodata, scl_ok, _ = dc.load_scene(date)
+    with rasterio.open(PACK / "02_sentinel2" / f"s2_{date.replace('-', '')}_scl.tif") as src:
+        water = src.read(1) == SCL_WATER
+    i = dc.indices(refl)
+    built = (i["swir_red"] < dc.BUILT_RATIO) & (i["ndvi"] < dc.BUILT_NDVI) & (i["ndti"] < dc.BUILT_NDTI)
+    residue = (i["ndti"] > dc.RESIDUE_NDTI) & (i["ndvi"] < dc.RESIDUE_NDVI)
+    cls = np.full(nodata.shape, 3, dtype="uint8")                     # sparse vegetation: everything in between
+    cls[i["ndvi"] > dc.CROP_NDVI] = 4                                 # green crop canopy or trees
+    cls[(i["ndvi"] < dc.BARE_NDVI) & ~built] = 1                      # bare or harvested ground (bare2)
+    cls[residue] = 2                                                  # crop residue (residue2), never built-like
+    cls[built] = 5                                                    # built-like (built2)
+    cls[water] = 6
+    cls[nodata | ~(scl_ok | water)] = 0
+    return cls
+
+
+def web_classes(cls, profile, path):
+    """A class raster as a palette PNG in EPSG:3857 (nearest neighbour), on the bounds of the true-colour images."""
+    src_crs, transform = profile["crs"], profile["transform"]
+    h, w = cls.shape
+    bounds = rasterio.transform.array_bounds(h, w, transform)
+    dst_transform, dw, dh = warp.calculate_default_transform(src_crs, "EPSG:3857", w, h, *bounds)
+    out = np.zeros((dh, dw), dtype="uint8")
+    warp.reproject(cls, out, src_transform=transform, src_crs=src_crs, dst_transform=dst_transform, dst_crs="EPSG:3857",
+                   resampling=warp.Resampling.nearest)
+    palette = [0, 0, 0] + [v for _, _, _, rgb in GROUND for v in rgb]
+    im = Image.fromarray(out, mode="P")
+    im.putpalette(palette + [0] * (768 - len(palette)))
+    im.save(path, optimize=True, transparency=0)
     west, south, east, north = warp.transform_bounds("EPSG:3857", "EPSG:4326",
                                                      *rasterio.transform.array_bounds(dh, dw, dst_transform))
     return [[round(south, 6), round(west, 6)], [round(north, 6), round(east, 6)]]
@@ -169,6 +218,18 @@ def run():
         if fine != bounds:
             raise RuntimeError("the zoomed-in image must cover exactly the same bounds")
 
+    # ground cover for both dates; shares among the valid pixels inside the AOI
+    aoi = dc.aoi_mask(A.shape[1:], profile["transform"])
+    ground = {"classes": [{"code": c, "key": k, "label": lab, "hex": "#%02x%02x%02x" % rgb} for c, k, lab, rgb in GROUND],
+              "share": {}}
+    for date in (dc.PERIOD_1, dc.PERIOD_2):
+        cls = ground_classes(date)
+        if web_classes(cls, profile, WEB / f"ground_{date[:4]}.png") != bounds:
+            raise RuntimeError("the ground-cover image must cover exactly the same bounds")
+        inside = cls[aoi & (cls > 0)]
+        ground["share"][date[:4]] = {k: round(float((inside == c).mean()), 4) for c, k, _, _ in GROUND}
+        ground["share"][date[:4]]["no_data"] = round(float((cls[aoi] == 0).mean()), 4)
+
     queue = pd.read_csv(OUT / "review_queue.csv")
     sites = gpd.read_file(OUT / "candidate_sites.gpkg")
     sites = sites[["site_id", "geometry"]].merge(queue, on="site_id")
@@ -226,7 +287,7 @@ def run():
         "aoi": "New Tashkent (Yangi Toshkent), Eastern Perimeter of Tashkent", "aoi_km2": 527.0, "crs": dc.CRS,
         "period_1": dc.PERIOD_1, "period_2": dc.PERIOD_2,
         "scenes": ["S2B_MSIL2A_20230817T061639_R034_T42TWL_20241023T145543", "S2B_MSIL2A_20250816T061629_R034_T42TWL_20250816T083133"],
-        "image_bounds": bounds, "chips": chips, "chip_tops": TOP_CHIPS,
+        "image_bounds": bounds, "chips": chips, "chip_tops": TOP_CHIPS, "ground": ground,
         "display": {"bands": "B04, B03, B02", "stretch_percentiles": STRETCH_PCT, "gamma": GAMMA, "upscale": UPSCALE,
                     "stretch_limits": [[round(lo, 4), round(hi, 4)] for lo, hi in limits]},
         "summary": run_summary,
