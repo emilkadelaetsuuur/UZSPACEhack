@@ -13,6 +13,8 @@
 
 /data/*
 !/data/newtashkent/
+!/data/newtashkent_hires/
+/data/newtashkent_hires/chips/
 
 /web/*
 !/web/index.html

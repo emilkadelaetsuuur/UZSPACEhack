@@ -18,30 +18,32 @@
    69.621933
   ]
  ],
- "stretch": 0.3,
  "chips": {
-  "CHG-0001": 1400,
-  "CHG-0002": 240,
-  "CHG-0003": 3460,
   "CHG-0004": 1140,
   "CHG-0005": 5000,
   "CHG-0006": 300,
   "CHG-0007": 420,
   "CHG-0008": 300,
+  "CHG-0012": 400,
+  "CHG-0014": 840,
+  "CHG-0015": 380,
+  "CHG-0022": 300,
+  "CHG-0001": 1400,
+  "CHG-0002": 240,
+  "CHG-0036": 520,
+  "CHG-0003": 3460,
+  "CHG-0037": 860,
+  "CHG-0042": 620,
   "CHG-0009": 3760,
   "CHG-0010": 3420,
   "CHG-0011": 4840,
-  "CHG-0012": 400,
   "CHG-0013": 1620,
-  "CHG-0014": 840,
-  "CHG-0015": 380,
   "CHG-0016": 2180,
   "CHG-0017": 1520,
   "CHG-0018": 340,
   "CHG-0019": 1480,
   "CHG-0020": 1420,
   "CHG-0021": 1480,
-  "CHG-0022": 300,
   "CHG-0023": 920,
   "CHG-0024": 1300,
   "CHG-0025": 1480,
@@ -55,11 +57,8 @@
   "CHG-0033": 1680,
   "CHG-0034": 1300,
   "CHG-0035": 360,
-  "CHG-0036": 520,
-  "CHG-0037": 860,
   "CHG-0038": 1060,
   "CHG-0039": 240,
-  "CHG-0040": 380,
   "VAL-01": 600,
   "VAL-02": 600,
   "VAL-03": 600,
@@ -96,6 +95,29 @@
   "DEV-08": 600
  },
  "chip_tops": 40,
+ "display": {
+  "bands": "B04, B03, B02",
+  "stretch_percentiles": [
+   0.5,
+   99.8
+  ],
+  "gamma": 0.7,
+  "upscale": 2,
+  "stretch_limits": [
+   [
+    0.0205,
+    0.446
+   ],
+   [
+    0.0386,
+    0.3964
+   ],
+   [
+    0.0155,
+    0.356
+   ]
+  ]
+ },
  "summary": {
   "sites": 5587,
   "area_m2": 93670100,
@@ -159,6 +181,94 @@
    "TILL_SOIL_FRAC": 0.6,
    "ROAD_NEAR_M": 300
   }
+ },
+ "ladder": {
+  "sites": 5587,
+  "area_ha": 9367.01,
+  "zones": 10,
+  "zone_area_ha": 3511.14,
+  "zone_ranks_s2": [
+   5,
+   9,
+   10,
+   11,
+   26,
+   28,
+   31,
+   43,
+   258,
+   313
+  ],
+  "hires_checked_sites": 47,
+  "hires_status": {
+   "not_checked_coarse": 16,
+   "new_structures": 12,
+   "no_structure_visible": 12,
+   "earthworks_only": 4,
+   "not_checked": 2,
+   "existing_structures": 1
+  },
+  "hires_new_structures_total": 155,
+  "sensors_used": {
+   "S2": 5558,
+   "S2+VHR": 29
+  },
+  "confidence_s2": {
+   "medium": 3120,
+   "uncertain": 1966,
+   "high": 501
+  },
+  "confidence": {
+   "medium": 3117,
+   "uncertain": 1975,
+   "high": 495
+  },
+  "confidence_changed": 11,
+  "rank_changed": 42,
+  "confirmation_value": 1.0,
+  "top20_sites_only_max_ha": 66.27
+ },
+ "filter_trial": {
+  "what": "Trial: farm-filter rule 1 also requires a regular, uniform field (as rules 2 and 3 do)",
+  "criterion": "Written before the trial (2026-12-05 15:26 UTC+5). Accept only if: (a) DEV-03 becomes flagged; (b) the other 7 development points keep their category; (c) the queue grows by at most 10% in sites and at most 10% in area. Otherwise keep the frozen rule.",
+  "frozen_rule": {
+   "dev_points": {
+    "DEV-01": "supported_detection",
+    "DEV-02": "supported_detection",
+    "DEV-03": "missed_change",
+    "DEV-04": "supported_detection",
+    "DEV-05": "correctly_unchanged",
+    "DEV-06": "correctly_unchanged",
+    "DEV-07": "correctly_unchanged",
+    "DEV-08": "uncertain_case"
+   },
+   "sites": 5587,
+   "area_ha": 9367.01
+  },
+  "trial_rule": {
+   "dev_points": {
+    "DEV-01": "supported_detection",
+    "DEV-02": "supported_detection",
+    "DEV-03": "supported_detection",
+    "DEV-04": "supported_detection",
+    "DEV-05": "correctly_unchanged",
+    "DEV-06": "correctly_unchanged",
+    "DEV-07": "correctly_unchanged",
+    "DEV-08": "uncertain_case"
+   },
+   "sites": 6841,
+   "area_ha": 13882.99
+  },
+  "growth": {
+   "sites": 0.2244,
+   "area": 0.4821
+  },
+  "checks": {
+   "a_dev03_flagged": true,
+   "b_other_dev_points_unchanged": true,
+   "c_growth_within_limit": false
+  },
+  "decision": "rejected: frozen rule kept, DEV-03 stays a miss"
  },
  "metrics": [
   {

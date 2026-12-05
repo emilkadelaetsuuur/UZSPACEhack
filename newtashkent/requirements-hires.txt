@@ -1,0 +1,10 @@
+# Evidence ladder, step 3 (newtashkent/hires.py): sub-metre archive pairs and the roof model. Versions of the submitted run.
+# Needs network access to the Esri World Imagery Wayback archive and the model weights in models/ (not in the repository).
+numpy==2.5.1
+scipy==1.18.0
+pandas==3.0.5
+shapely==2.2.0
+requests==2.34.2
+opencv-python-headless==5.0.0.93
+torch==2.15.0          # CPU build was used (2.15.0+cpu)
+torchvision==0.29.2

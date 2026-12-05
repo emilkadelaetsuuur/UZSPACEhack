@@ -1,0 +1,46 @@
+{
+  "sites": 5587,
+  "area_ha": 9367.01,
+  "zones": 10,
+  "zone_area_ha": 3511.14,
+  "zone_ranks_s2": [
+    5,
+    9,
+    10,
+    11,
+    26,
+    28,
+    31,
+    43,
+    258,
+    313
+  ],
+  "hires_checked_sites": 47,
+  "hires_status": {
+    "not_checked_coarse": 16,
+    "new_structures": 12,
+    "no_structure_visible": 12,
+    "earthworks_only": 4,
+    "not_checked": 2,
+    "existing_structures": 1
+  },
+  "hires_new_structures_total": 155,
+  "sensors_used": {
+    "S2": 5558,
+    "S2+VHR": 29
+  },
+  "confidence_s2": {
+    "medium": 3120,
+    "uncertain": 1966,
+    "high": 501
+  },
+  "confidence": {
+    "medium": 3117,
+    "uncertain": 1975,
+    "high": 495
+  },
+  "confidence_changed": 11,
+  "rank_changed": 42,
+  "confirmation_value": 1.0,
+  "top20_sites_only_max_ha": 66.27
+}

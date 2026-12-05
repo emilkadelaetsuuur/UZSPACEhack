@@ -1,0 +1,4779 @@
+{
+ "generated": "2026-12-05T16:09",
+ "imagery": "Esri World Imagery Wayback (Maxar, Vantor, Earthstar Geographics and the GIS User Community); capture dates from SRC_DATE2",
+ "model": "ResNet-18 building-presence model (roof visible in a 10 m cell), trained before the hackathon on 0.31-0.5 m imagery of other parts of Tashkent, Kibray and Samarkand; not trained on New Tashkent",
+ "status_text": {
+  "new_structures": "new structures",
+  "earthworks_only": "earthworks only",
+  "no_structure_visible": "no structure visible",
+  "existing_structures": "structures already on the before image, none new",
+  "not_checked_coarse": "not checked (coarse imagery)",
+  "not_checked": "not checked (no usable image pair)"
+ },
+ "params": {
+  "PERIOD_1": "2023-08-17",
+  "PERIOD_2": "2025-08-16",
+  "SINCE": "2022-01-01",
+  "VERSION_ZOOM": 17,
+  "ZOOM": 18,
+  "TILE": 256,
+  "CELL_M": 10.0,
+  "MIN_STEP_M": 7.0,
+  "MAX_CELLS": 1500,
+  "CHIP": 96,
+  "CONTEXT": 1.6,
+  "MIN_SIDE_M": 18.0,
+  "ROOF_P": 0.8,
+  "NO_ROOF_P": 0.5,
+  "BLOCK_M": 1200.0,
+  "MIN_COVERAGE": 0.7,
+  "COARSE_M": 0.6,
+  "COARSE_TILES_MAX": 0.5,
+  "NEW_MIN": 0.03,
+  "NONE_MAX": 0.05,
+  "ABSENT_MAX": 0.2,
+  "CHIP_PX": 480,
+  "CHIP_MAX_M": 400.0,
+  "CHIP_MIN_M": 120.0
+ },
+ "units": [
+  {
+   "unit_id": "CHG-0001",
+   "kind": "site",
+   "site_id": "CHG-0001",
+   "priority_rank": 1.0,
+   "cells": 1500,
+   "cell_step_m": 11.1,
+   "snapshots": [
+    {
+     "date": "2022-02-19",
+     "release": 11475,
+     "resolution_m": 0.46,
+     "source": "Maxar",
+     "share_of_new_roofs": 0.0,
+     "state": "absent"
+    },
+    {
+     "date": "2022-11-01",
+     "release": 56102,
+     "resolution_m": 0.5,
+     "source": "Maxar",
+     "share_of_new_roofs": 0.0,
+     "state": "absent"
+    },
+    {
+     "date": "2023-10-29",
+     "release": 49849,
+     "resolution_m": 0.31,
+     "source": "Maxar",
+     "share_of_new_roofs": 0.0,
+     "state": "absent"
+    },
+    {
+     "date": "2025-04-10",
+     "release": 13192,
+     "resolution_m": 0.5,
+     "source": "Vantor",
+     "share_of_new_roofs": 0.125,
+     "state": "absent"
+    },
+    {
+     "date": "2025-11-02",
+     "release": 10842,
+     "resolution_m": 0.5,
+     "source": "Vantor",
+     "share_of_new_roofs": 1.0,
+     "state": "present"
+    }
+   ],
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-11-02",
+    "release": 10842,
+    "resolution_m": 0.5,
+    "source": "Vantor"
+   },
+   "status": "no_structure_visible",
+   "new_structures": 0,
+   "new_roof_share": 0.016,
+   "roof_share_before": 0.013,
+   "roof_share_after": 0.025,
+   "first_seen_after": null,
+   "first_seen_before": null,
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0001_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 1325.7
+    },
+    "after": {
+     "file": "chips/CHG-0001_after.jpg",
+     "date": "2025-11-02",
+     "sharpness": 2897.8
+    }
+   },
+   "window_m": 400,
+   "seconds": 19
+  },
+  {
+   "unit_id": "CHG-0002",
+   "kind": "site",
+   "site_id": "CHG-0002",
+   "priority_rank": 2.0,
+   "cells": 69,
+   "cell_step_m": 7.0,
+   "snapshots": [
+    {
+     "date": "2022-02-19",
+     "release": 11475,
+     "resolution_m": 0.46,
+     "source": "Maxar",
+     "share_of_new_roofs": 1.0,
+     "state": "present"
+    },
+    {
+     "date": "2023-02-04",
+     "release": 56102,
+     "resolution_m": 0.5,
+     "source": "Maxar",
+     "share_of_new_roofs": 1.0,
+     "state": "present"
+    },
+    {
+     "date": "2023-10-29",
+     "release": 49849,
+     "resolution_m": 0.31,
+     "source": "Maxar",
+     "share_of_new_roofs": 0.0,
+     "state": "absent"
+    },
+    {
+     "date": "2025-04-10",
+     "release": 13192,
+     "resolution_m": 0.5,
+     "source": "Vantor",
+     "share_of_new_roofs": 0.0,
+     "state": "absent"
+    },
+    {
+     "date": "2025-11-02",
+     "release": 10842,
+     "resolution_m": 0.5,
+     "source": "Vantor",
+     "share_of_new_roofs": 1.0,
+     "state": "present"
+    }
+   ],
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-11-02",
+    "release": 10842,
+    "resolution_m": 0.5,
+    "source": "Vantor"
+   },
+   "status": "existing_structures",
+   "new_structures": 0,
+   "new_roof_share": 0.014,
+   "roof_share_before": 0.043,
+   "roof_share_after": 0.087,
+   "first_seen_after": null,
+   "first_seen_before": null,
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0002_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 1659.6
+    },
+    "after": {
+     "file": "chips/CHG-0002_after.jpg",
+     "date": "2025-11-02",
+     "sharpness": 2459.2
+    }
+   },
+   "window_m": 143,
+   "seconds": 2
+  },
+  {
+   "unit_id": "CHG-0003",
+   "kind": "site",
+   "site_id": "CHG-0003",
+   "priority_rank": 3.0,
+   "cells": 1496,
+   "cell_step_m": 21.0,
+   "snapshots": [
+    {
+     "date": "2022-02-19",
+     "release": 11475,
+     "resolution_m": 0.46,
+     "source": "Maxar",
+     "share_of_new_roofs": 0.0,
+     "state": "absent"
+    },
+    {
+     "date": "2022-11-10",
+     "release": 56102,
+     "resolution_m": 0.46,
+     "source": "Maxar",
+     "share_of_new_roofs": 0.0,
+     "state": "absent"
+    },
+    {
+     "date": "2023-10-29",
+     "release": 49849,
+     "resolution_m": 0.31,
+     "source": "Maxar",
+     "share_of_new_roofs": 0.0,
+     "state": "absent"
+    },
+    {
+     "date": "2025-03-19",
+     "release": 13192,
+     "resolution_m": 0.31,
+     "source": "Vantor",
+     "share_of_new_roofs": 0.4,
+     "state": "unclear"
+    },
+    {
+     "date": "2025-09-12",
+     "release": 10842,
+     "resolution_m": 0.34,
+     "source": "Vantor",
+     "share_of_new_roofs": 1.0,
+     "state": "present"
+    }
+   ],
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-09-12",
+    "release": 10842,
+    "resolution_m": 0.34,
+    "source": "Vantor"
+   },
+   "status": "no_structure_visible",
+   "new_structures": 0,
+   "new_roof_share": 0.003,
+   "roof_share_before": 0.005,
+   "roof_share_after": 0.003,
+   "first_seen_after": null,
+   "first_seen_before": null,
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0003_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 1595.3
+    },
+    "after": {
+     "file": "chips/CHG-0003_after.jpg",
+     "date": "2025-09-12",
+     "sharpness": 1474.9
+    }
+   },
+   "window_m": 400,
+   "seconds": 16
+  },
+  {
+   "unit_id": "CHG-0004",
+   "kind": "site",
+   "site_id": "CHG-0004",
+   "priority_rank": 4.0,
+   "cells": 1500,
+   "cell_step_m": 10.9,
+   "snapshots": [
+    {
+     "date": "2022-02-19",
+     "release": 11475,
+     "resolution_m": 0.46,
+     "source": "Maxar",
+     "share_of_new_roofs": 0.006,
+     "state": "absent"
+    },
+    {
+     "date": "2023-02-04",
+     "release": 56102,
+     "resolution_m": 0.5,
+     "source": "Maxar",
+     "share_of_new_roofs": 0.006,
+     "state": "absent"
+    },
+    {
+     "date": "2023-10-29",
+     "release": 49849,
+     "resolution_m": 0.31,
+     "source": "Maxar",
+     "share_of_new_roofs": 0.0,
+     "state": "absent"
+    },
+    {
+     "date": "2025-04-10",
+     "release": 13192,
+     "resolution_m": 0.5,
+     "source": "Vantor",
+     "share_of_new_roofs": 0.28,
+     "state": "unclear"
+    },
+    {
+     "date": "2025-11-02",
+     "release": 10842,
+     "resolution_m": 0.5,
+     "source": "Vantor",
+     "share_of_new_roofs": 1.0,
+     "state": "present"
+    }
+   ],
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-11-02",
+    "release": 10842,
+    "resolution_m": 0.5,
+    "source": "Vantor"
+   },
+   "status": "new_structures",
+   "new_structures": 36,
+   "new_roof_share": 0.117,
+   "roof_share_before": 0.027,
+   "roof_share_after": 0.137,
+   "first_seen_after": "2023-10-29",
+   "first_seen_before": "2025-11-02",
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0004_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 522.3
+    },
+    "after": {
+     "file": "chips/CHG-0004_after.jpg",
+     "date": "2025-11-02",
+     "sharpness": 3729.8
+    }
+   },
+   "window_m": 400,
+   "seconds": 18
+  },
+  {
+   "unit_id": "CHG-0006",
+   "kind": "site",
+   "site_id": "CHG-0006",
+   "priority_rank": 6.0,
+   "cells": 324,
+   "cell_step_m": 7.0,
+   "snapshots": [
+    {
+     "date": "2022-02-19",
+     "release": 11475,
+     "resolution_m": 0.46,
+     "source": "Maxar",
+     "share_of_new_roofs": 0.0,
+     "state": "absent"
+    },
+    {
+     "date": "2023-02-04",
+     "release": 56102,
+     "resolution_m": 0.5,
+     "source": "Maxar",
+     "share_of_new_roofs": 0.0,
+     "state": "absent"
+    },
+    {
+     "date": "2023-10-29",
+     "release": 49849,
+     "resolution_m": 0.31,
+     "source": "Maxar",
+     "share_of_new_roofs": 0.0,
+     "state": "absent"
+    },
+    {
+     "date": "2025-04-10",
+     "release": 13192,
+     "resolution_m": 0.5,
+     "source": "Vantor",
+     "share_of_new_roofs": 0.883,
+     "state": "present"
+    },
+    {
+     "date": "2025-11-02",
+     "release": 10842,
+     "resolution_m": 0.5,
+     "source": "Vantor",
+     "share_of_new_roofs": 1.0,
+     "state": "present"
+    }
+   ],
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-11-02",
+    "release": 10842,
+    "resolution_m": 0.5,
+    "source": "Vantor"
+   },
+   "status": "new_structures",
+   "new_structures": 2,
+   "new_roof_share": 0.29,
+   "roof_share_before": 0.123,
+   "roof_share_after": 0.333,
+   "first_seen_after": "2023-10-29",
+   "first_seen_before": "2025-04-10",
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0006_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 4047.4
+    },
+    "after": {
+     "file": "chips/CHG-0006_after.jpg",
+     "date": "2025-11-02",
+     "sharpness": 2307.3
+    }
+   },
+   "window_m": 218,
+   "seconds": 37
+  },
+  {
+   "unit_id": "CHG-0007",
+   "kind": "site",
+   "site_id": "CHG-0007",
+   "priority_rank": 7.0,
+   "cells": 493,
+   "cell_step_m": 7.0,
+   "snapshots": [
+    {
+     "date": "2022-02-19",
+     "release": 11475,
+     "resolution_m": 0.46,
+     "source": "Maxar",
+     "share_of_new_roofs": 0.0,
+     "state": "absent"
+    },
+    {
+     "date": "2023-02-04",
+     "release": 56102,
+     "resolution_m": 0.5,
+     "source": "Maxar",
+     "share_of_new_roofs": 0.0,
+     "state": "absent"
+    },
+    {
+     "date": "2023-10-29",
+     "release": 49849,
+     "resolution_m": 0.31,
+     "source": "Maxar",
+     "share_of_new_roofs": 0.0,
+     "state": "absent"
+    },
+    {
+     "date": "2025-04-10",
+     "release": 13192,
+     "resolution_m": 0.5,
+     "source": "Vantor",
+     "share_of_new_roofs": 0.304,
+     "state": "unclear"
+    },
+    {
+     "date": "2025-11-02",
+     "release": 10842,
+     "resolution_m": 0.5,
+     "source": "Vantor",
+     "share_of_new_roofs": 1.0,
+     "state": "present"
+    }
+   ],
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-11-02",
+    "release": 10842,
+    "resolution_m": 0.5,
+    "source": "Vantor"
+   },
+   "status": "new_structures",
+   "new_structures": 14,
+   "new_roof_share": 0.14,
+   "roof_share_before": 0.061,
+   "roof_share_after": 0.152,
+   "first_seen_after": "2023-10-29",
+   "first_seen_before": "2025-11-02",
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0007_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 2970.8
+    },
+    "after": {
+     "file": "chips/CHG-0007_after.jpg",
+     "date": "2025-11-02",
+     "sharpness": 2711.4
+    }
+   },
+   "window_m": 329,
+   "seconds": 37
+  },
+  {
+   "unit_id": "CHG-0008",
+   "kind": "site",
+   "site_id": "CHG-0008",
+   "priority_rank": 8.0,
+   "cells": 305,
+   "cell_step_m": 7.0,
+   "snapshots": [
+    {
+     "date": "2022-02-19",
+     "release": 11475,
+     "resolution_m": 0.46,
+     "source": "Maxar",
+     "share_of_new_roofs": 0.0,
+     "state": "absent"
+    },
+    {
+     "date": "2023-02-04",
+     "release": 56102,
+     "resolution_m": 0.5,
+     "source": "Maxar",
+     "share_of_new_roofs": 0.0,
+     "state": "absent"
+    },
+    {
+     "date": "2023-10-29",
+     "release": 49849,
+     "resolution_m": 0.31,
+     "source": "Maxar",
+     "share_of_new_roofs": 0.0,
+     "state": "absent"
+    },
+    {
+     "date": "2025-04-10",
+     "release": 13192,
+     "resolution_m": 0.5,
+     "source": "Vantor",
+     "share_of_new_roofs": 0.289,
+     "state": "unclear"
+    },
+    {
+     "date": "2025-11-02",
+     "release": 10842,
+     "resolution_m": 0.5,
+     "source": "Vantor",
+     "share_of_new_roofs": 1.0,
+     "state": "present"
+    }
+   ],
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-11-02",
+    "release": 10842,
+    "resolution_m": 0.5,
+    "source": "Vantor"
+   },
+   "status": "new_structures",
+   "new_structures": 6,
+   "new_roof_share": 0.148,
+   "roof_share_before": 0.082,
+   "roof_share_after": 0.239,
+   "first_seen_after": "2023-10-29",
+   "first_seen_before": "2025-11-02",
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0008_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 4173.1
+    },
+    "after": {
+     "file": "chips/CHG-0008_after.jpg",
+     "date": "2025-11-02",
+     "sharpness": 2221.9
+    }
+   },
+   "window_m": 217,
+   "seconds": 31
+  },
+  {
+   "unit_id": "CHG-0012",
+   "kind": "site",
+   "site_id": "CHG-0012",
+   "priority_rank": 12.0,
+   "cells": 341,
+   "cell_step_m": 7.0,
+   "snapshots": [
+    {
+     "date": "2022-02-19",
+     "release": 11475,
+     "resolution_m": 0.46,
+     "source": "Maxar",
+     "share_of_new_roofs": 0.0,
+     "state": "absent"
+    },
+    {
+     "date": "2023-02-04",
+     "release": 56102,
+     "resolution_m": 0.5,
+     "source": "Maxar",
+     "share_of_new_roofs": 0.0,
+     "state": "absent"
+    },
+    {
+     "date": "2023-10-29",
+     "release": 49849,
+     "resolution_m": 0.31,
+     "source": "Maxar",
+     "share_of_new_roofs": 0.0,
+     "state": "absent"
+    },
+    {
+     "date": "2025-04-10",
+     "release": 13192,
+     "resolution_m": 0.5,
+     "source": "Vantor",
+     "share_of_new_roofs": 0.203,
+     "state": "unclear"
+    },
+    {
+     "date": "2025-11-02",
+     "release": 10842,
+     "resolution_m": 0.5,
+     "source": "Vantor",
+     "share_of_new_roofs": 1.0,
+     "state": "present"
+    }
+   ],
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-11-02",
+    "release": 10842,
+    "resolution_m": 0.5,
+    "source": "Vantor"
+   },
+   "status": "new_structures",
+   "new_structures": 12,
+   "new_roof_share": 0.202,
+   "roof_share_before": 0.018,
+   "roof_share_after": 0.229,
+   "first_seen_after": "2023-10-29",
+   "first_seen_before": "2025-11-02",
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0012_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 1352.0
+    },
+    "after": {
+     "file": "chips/CHG-0012_after.jpg",
+     "date": "2025-11-02",
+     "sharpness": 4153.0
+    }
+   },
+   "window_m": 304,
+   "seconds": 32
+  },
+  {
+   "unit_id": "CHG-0013",
+   "kind": "site",
+   "site_id": "CHG-0013",
+   "priority_rank": 13.0,
+   "cells": 1500,
+   "cell_step_m": 17.9,
+   "snapshots": [
+    {
+     "date": "2022-02-19",
+     "release": 25982,
+     "resolution_m": 0.46,
+     "source": "Maxar"
+    },
+    {
+     "date": "2023-03-17",
+     "release": 52930,
+     "resolution_m": 0.5,
+     "source": "Maxar"
+    },
+    {
+     "date": "2024-06-18",
+     "release": 49849,
+     "resolution_m": 0.5,
+     "source": "Maxar"
+    },
+    {
+     "date": "2025-03-19",
+     "release": 13192,
+     "resolution_m": 0.31,
+     "source": "Vantor"
+    },
+    {
+     "date": "2025-09-12",
+     "release": 10842,
+     "resolution_m": 0.34,
+     "source": "Vantor"
+    }
+   ],
+   "before": {
+    "date": "2023-03-17",
+    "release": 52930,
+    "resolution_m": 0.5,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-09-12",
+    "release": 10842,
+    "resolution_m": 0.34,
+    "source": "Vantor"
+   },
+   "status": "not_checked_coarse",
+   "new_structures": 0,
+   "new_roof_share": null,
+   "roof_share_before": null,
+   "roof_share_after": null,
+   "first_seen_after": null,
+   "first_seen_before": null,
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0013_before.jpg",
+     "date": "2023-03-17",
+     "sharpness": 43.2
+    },
+    "after": {
+     "file": "chips/CHG-0013_after.jpg",
+     "date": "2025-09-12",
+     "sharpness": 5238.5
+    }
+   },
+   "window_m": 400,
+   "seconds": 53
+  },
+  {
+   "unit_id": "CHG-0014",
+   "kind": "site",
+   "site_id": "CHG-0014",
+   "priority_rank": 14.0,
+   "cells": 1500,
+   "cell_step_m": 7.2,
+   "snapshots": [
+    {
+     "date": "2022-02-19",
+     "release": 11475,
+     "resolution_m": 0.46,
+     "source": "Maxar",
+     "share_of_new_roofs": 0.0,
+     "state": "absent"
+    },
+    {
+     "date": "2022-11-10",
+     "release": 56102,
+     "resolution_m": 0.46,
+     "source": "Maxar",
+     "share_of_new_roofs": 0.0,
+     "state": "absent"
+    },
+    {
+     "date": "2023-10-29",
+     "release": 49849,
+     "resolution_m": 0.31,
+     "source": "Maxar",
+     "share_of_new_roofs": 0.0,
+     "state": "absent"
+    },
+    {
+     "date": "2025-04-10",
+     "release": 13192,
+     "resolution_m": 0.5,
+     "source": "Vantor",
+     "share_of_new_roofs": 0.436,
+     "state": "unclear"
+    },
+    {
+     "date": "2025-11-02",
+     "release": 10842,
+     "resolution_m": 0.5,
+     "source": "Vantor",
+     "share_of_new_roofs": 1.0,
+     "state": "present"
+    }
+   ],
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-11-02",
+    "release": 10842,
+    "resolution_m": 0.5,
+    "source": "Vantor"
+   },
+   "status": "new_structures",
+   "new_structures": 13,
+   "new_roof_share": 0.512,
+   "roof_share_before": 0.017,
+   "roof_share_after": 0.588,
+   "first_seen_after": "2023-10-29",
+   "first_seen_before": "2025-11-02",
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0014_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 3001.2
+    },
+    "after": {
+     "file": "chips/CHG-0014_after.jpg",
+     "date": "2025-11-02",
+     "sharpness": 4456.6
+    }
+   },
+   "window_m": 400,
+   "seconds": 65
+  },
+  {
+   "unit_id": "CHG-0015",
+   "kind": "site",
+   "site_id": "CHG-0015",
+   "priority_rank": 15.0,
+   "cells": 268,
+   "cell_step_m": 7.0,
+   "snapshots": [
+    {
+     "date": "2022-02-19",
+     "release": 11475,
+     "resolution_m": 0.46,
+     "source": "Maxar",
+     "share_of_new_roofs": 0.459,
+     "state": "unclear"
+    },
+    {
+     "date": "2023-02-04",
+     "release": 56102,
+     "resolution_m": 0.5,
+     "source": "Maxar",
+     "share_of_new_roofs": 0.008,
+     "state": "absent"
+    },
+    {
+     "date": "2023-10-29",
+     "release": 49849,
+     "resolution_m": 0.31,
+     "source": "Maxar",
+     "share_of_new_roofs": 0.0,
+     "state": "absent"
+    },
+    {
+     "date": "2025-04-10",
+     "release": 13192,
+     "resolution_m": 0.5,
+     "source": "Vantor",
+     "share_of_new_roofs": 0.615,
+     "state": "present"
+    },
+    {
+     "date": "2025-11-02",
+     "release": 10842,
+     "resolution_m": 0.5,
+     "source": "Vantor",
+     "share_of_new_roofs": 1.0,
+     "state": "present"
+    }
+   ],
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-11-02",
+    "release": 10842,
+    "resolution_m": 0.5,
+    "source": "Vantor"
+   },
+   "status": "new_structures",
+   "new_structures": 9,
+   "new_roof_share": 0.455,
+   "roof_share_before": 0.082,
+   "roof_share_after": 0.616,
+   "first_seen_after": "2023-10-29",
+   "first_seen_before": "2025-04-10",
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0015_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 2652.1
+    },
+    "after": {
+     "file": "chips/CHG-0015_after.jpg",
+     "date": "2025-11-02",
+     "sharpness": 5325.3
+    }
+   },
+   "window_m": 279,
+   "seconds": 34
+  },
+  {
+   "unit_id": "CHG-0016",
+   "kind": "site",
+   "site_id": "CHG-0016",
+   "priority_rank": 16.0,
+   "cells": 1500,
+   "cell_step_m": 20.6,
+   "snapshots": [
+    {
+     "date": "2022-02-19",
+     "release": 25982,
+     "resolution_m": 0.46,
+     "source": "Maxar"
+    },
+    {
+     "date": "2023-03-17",
+     "release": 52930,
+     "resolution_m": 0.5,
+     "source": "Maxar"
+    },
+    {
+     "date": "2023-10-05",
+     "release": 49849,
+     "resolution_m": 0.5,
+     "source": "Maxar"
+    },
+    {
+     "date": "2025-03-19",
+     "release": 13192,
+     "resolution_m": 0.31,
+     "source": "Vantor"
+    },
+    {
+     "date": "2025-09-12",
+     "release": 10842,
+     "resolution_m": 0.34,
+     "source": "Vantor"
+    }
+   ],
+   "before": {
+    "date": "2023-10-05",
+    "release": 49849,
+    "resolution_m": 0.5,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-09-12",
+    "release": 10842,
+    "resolution_m": 0.34,
+    "source": "Vantor"
+   },
+   "status": "not_checked_coarse",
+   "new_structures": 0,
+   "new_roof_share": null,
+   "roof_share_before": null,
+   "roof_share_after": null,
+   "first_seen_after": null,
+   "first_seen_before": null,
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0016_before.jpg",
+     "date": "2023-10-05",
+     "sharpness": 45.5
+    },
+    "after": {
+     "file": "chips/CHG-0016_after.jpg",
+     "date": "2025-09-12",
+     "sharpness": 557.0
+    }
+   },
+   "window_m": 400,
+   "seconds": 66
+  },
+  {
+   "unit_id": "CHG-0017",
+   "kind": "site",
+   "site_id": "CHG-0017",
+   "priority_rank": 17.0,
+   "cells": 1488,
+   "cell_step_m": 18.2,
+   "snapshots": [
+    {
+     "date": "2022-02-19",
+     "release": 25982,
+     "resolution_m": 0.46,
+     "source": "Maxar"
+    },
+    {
+     "date": "2023-03-17",
+     "release": 52930,
+     "resolution_m": 0.5,
+     "source": "Maxar"
+    },
+    {
+     "date": "2024-06-18",
+     "release": 49849,
+     "resolution_m": 0.5,
+     "source": "Maxar"
+    },
+    {
+     "date": "2025-03-19",
+     "release": 13192,
+     "resolution_m": 0.31,
+     "source": "Vantor"
+    },
+    {
+     "date": "2025-09-12",
+     "release": 10842,
+     "resolution_m": 0.34,
+     "source": "Vantor"
+    }
+   ],
+   "before": {
+    "date": "2023-03-17",
+    "release": 52930,
+    "resolution_m": 0.5,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-09-12",
+    "release": 10842,
+    "resolution_m": 0.34,
+    "source": "Vantor"
+   },
+   "status": "not_checked_coarse",
+   "new_structures": 0,
+   "new_roof_share": null,
+   "roof_share_before": null,
+   "roof_share_after": null,
+   "first_seen_after": null,
+   "first_seen_before": null,
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0017_before.jpg",
+     "date": "2023-03-17",
+     "sharpness": 10.2
+    },
+    "after": {
+     "file": "chips/CHG-0017_after.jpg",
+     "date": "2025-09-12",
+     "sharpness": 837.5
+    }
+   },
+   "window_m": 400,
+   "seconds": 56
+  },
+  {
+   "unit_id": "CHG-0018",
+   "kind": "site",
+   "site_id": "CHG-0018",
+   "priority_rank": 18.0,
+   "cells": 232,
+   "cell_step_m": 7.0,
+   "snapshots": [
+    {
+     "date": "2022-02-19",
+     "release": 25982,
+     "resolution_m": 0.46,
+     "source": "Maxar"
+    },
+    {
+     "date": "2023-03-17",
+     "release": 49849,
+     "resolution_m": 0.5,
+     "source": "Maxar"
+    },
+    {
+     "date": "2025-03-19",
+     "release": 13192,
+     "resolution_m": 0.31,
+     "source": "Vantor"
+    },
+    {
+     "date": "2025-09-12",
+     "release": 10842,
+     "resolution_m": 0.34,
+     "source": "Vantor"
+    }
+   ],
+   "before": {
+    "date": "2023-03-17",
+    "release": 49849,
+    "resolution_m": 0.5,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-09-12",
+    "release": 10842,
+    "resolution_m": 0.34,
+    "source": "Vantor"
+   },
+   "status": "not_checked_coarse",
+   "new_structures": 0,
+   "new_roof_share": null,
+   "roof_share_before": null,
+   "roof_share_after": null,
+   "first_seen_after": null,
+   "first_seen_before": null,
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0018_before.jpg",
+     "date": "2023-03-17",
+     "sharpness": 211.6
+    },
+    "after": {
+     "file": "chips/CHG-0018_after.jpg",
+     "date": "2025-09-12",
+     "sharpness": 1124.8
+    }
+   },
+   "window_m": 243,
+   "seconds": 31
+  },
+  {
+   "unit_id": "CHG-0019",
+   "kind": "site",
+   "site_id": "CHG-0019",
+   "priority_rank": 19.0,
+   "cells": 1493,
+   "cell_step_m": 12.9,
+   "snapshots": [
+    {
+     "date": "2022-02-19",
+     "release": 11475,
+     "resolution_m": 0.46,
+     "source": "Maxar",
+     "share_of_new_roofs": 0.0,
+     "state": "absent"
+    },
+    {
+     "date": "2022-11-01",
+     "release": 56102,
+     "resolution_m": 0.5,
+     "source": "Maxar",
+     "share_of_new_roofs": 0.0,
+     "state": "absent"
+    },
+    {
+     "date": "2023-10-29",
+     "release": 49849,
+     "resolution_m": 0.31,
+     "source": "Maxar",
+     "share_of_new_roofs": 0.0,
+     "state": "absent"
+    },
+    {
+     "date": "2025-04-10",
+     "release": 13192,
+     "resolution_m": 0.5,
+     "source": "Vantor",
+     "share_of_new_roofs": 0.0,
+     "state": "absent"
+    },
+    {
+     "date": "2025-11-02",
+     "release": 10842,
+     "resolution_m": 0.5,
+     "source": "Vantor",
+     "share_of_new_roofs": 1.0,
+     "state": "present"
+    }
+   ],
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-11-02",
+    "release": 10842,
+    "resolution_m": 0.5,
+    "source": "Vantor"
+   },
+   "status": "no_structure_visible",
+   "new_structures": 0,
+   "new_roof_share": 0.012,
+   "roof_share_before": 0.002,
+   "roof_share_after": 0.012,
+   "first_seen_after": null,
+   "first_seen_before": null,
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0019_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 1218.6
+    },
+    "after": {
+     "file": "chips/CHG-0019_after.jpg",
+     "date": "2025-11-02",
+     "sharpness": 2774.2
+    }
+   },
+   "window_m": 400,
+   "seconds": 59
+  },
+  {
+   "unit_id": "CHG-0020",
+   "kind": "site",
+   "site_id": "CHG-0020",
+   "priority_rank": 20.0,
+   "cells": 1482,
+   "cell_step_m": 10.6,
+   "snapshots": [
+    {
+     "date": "2022-02-19",
+     "release": 11475,
+     "resolution_m": 0.46,
+     "source": "Maxar",
+     "share_of_new_roofs": 0.0,
+     "state": "absent"
+    },
+    {
+     "date": "2022-11-01",
+     "release": 56102,
+     "resolution_m": 0.5,
+     "source": "Maxar",
+     "share_of_new_roofs": 0.0,
+     "state": "absent"
+    },
+    {
+     "date": "2023-10-29",
+     "release": 49849,
+     "resolution_m": 0.31,
+     "source": "Maxar",
+     "share_of_new_roofs": 0.0,
+     "state": "absent"
+    },
+    {
+     "date": "2025-04-10",
+     "release": 13192,
+     "resolution_m": 0.5,
+     "source": "Vantor",
+     "share_of_new_roofs": 0.0,
+     "state": "absent"
+    },
+    {
+     "date": "2025-11-02",
+     "release": 10842,
+     "resolution_m": 0.5,
+     "source": "Vantor",
+     "share_of_new_roofs": 1.0,
+     "state": "present"
+    }
+   ],
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-11-02",
+    "release": 10842,
+    "resolution_m": 0.5,
+    "source": "Vantor"
+   },
+   "status": "no_structure_visible",
+   "new_structures": 0,
+   "new_roof_share": 0.005,
+   "roof_share_before": 0.002,
+   "roof_share_after": 0.005,
+   "first_seen_after": null,
+   "first_seen_before": null,
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0020_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 1223.3
+    },
+    "after": {
+     "file": "chips/CHG-0020_after.jpg",
+     "date": "2025-11-02",
+     "sharpness": 2050.2
+    }
+   },
+   "window_m": 400,
+   "seconds": 51
+  },
+  {
+   "unit_id": "CHG-0021",
+   "kind": "site",
+   "site_id": "CHG-0021",
+   "priority_rank": 21.0,
+   "cells": 1487,
+   "cell_step_m": 15.5,
+   "snapshots": [
+    {
+     "date": "2022-02-19",
+     "release": 25982,
+     "resolution_m": 0.46,
+     "source": "Maxar"
+    },
+    {
+     "date": "2023-03-17",
+     "release": 52930,
+     "resolution_m": 0.5,
+     "source": "Maxar"
+    },
+    {
+     "date": "2023-10-05",
+     "release": 48925,
+     "resolution_m": 0.5,
+     "source": "Maxar"
+    },
+    {
+     "date": "2025-05-25",
+     "release": 22869,
+     "resolution_m": 0.34,
+     "source": "Vantor"
+    },
+    {
+     "date": "2025-09-01",
+     "release": 10842,
+     "resolution_m": 0.34,
+     "source": "Vantor"
+    }
+   ],
+   "before": {
+    "date": "2023-10-05",
+    "release": 48925,
+    "resolution_m": 0.5,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-09-01",
+    "release": 10842,
+    "resolution_m": 0.34,
+    "source": "Vantor"
+   },
+   "status": "not_checked_coarse",
+   "new_structures": 0,
+   "new_roof_share": null,
+   "roof_share_before": null,
+   "roof_share_after": null,
+   "first_seen_after": null,
+   "first_seen_before": null,
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0021_before.jpg",
+     "date": "2023-10-05",
+     "sharpness": 32.0
+    },
+    "after": {
+     "file": "chips/CHG-0021_after.jpg",
+     "date": "2025-09-01",
+     "sharpness": 17.5
+    }
+   },
+   "window_m": 400,
+   "seconds": 57
+  },
+  {
+   "unit_id": "CHG-0022",
+   "kind": "site",
+   "site_id": "CHG-0022",
+   "priority_rank": 22.0,
+   "cells": 170,
+   "cell_step_m": 7.0,
+   "snapshots": [
+    {
+     "date": "2022-02-19",
+     "release": 11475,
+     "resolution_m": 0.46,
+     "source": "Maxar",
+     "share_of_new_roofs": 0.019,
+     "state": "absent"
+    },
+    {
+     "date": "2023-02-04",
+     "release": 56102,
+     "resolution_m": 0.5,
+     "source": "Maxar",
+     "share_of_new_roofs": 0.0,
+     "state": "absent"
+    },
+    {
+     "date": "2023-10-29",
+     "release": 49849,
+     "resolution_m": 0.31,
+     "source": "Maxar",
+     "share_of_new_roofs": 0.0,
+     "state": "absent"
+    },
+    {
+     "date": "2025-04-10",
+     "release": 13192,
+     "resolution_m": 0.5,
+     "source": "Vantor",
+     "share_of_new_roofs": 0.173,
+     "state": "absent"
+    },
+    {
+     "date": "2025-11-02",
+     "release": 10842,
+     "resolution_m": 0.5,
+     "source": "Vantor",
+     "share_of_new_roofs": 1.0,
+     "state": "present"
+    }
+   ],
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-11-02",
+    "release": 10842,
+    "resolution_m": 0.5,
+    "source": "Vantor"
+   },
+   "status": "new_structures",
+   "new_structures": 1,
+   "new_roof_share": 0.306,
+   "roof_share_before": 0.018,
+   "roof_share_after": 0.341,
+   "first_seen_after": "2025-04-10",
+   "first_seen_before": "2025-11-02",
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0022_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 1562.9
+    },
+    "after": {
+     "file": "chips/CHG-0022_after.jpg",
+     "date": "2025-11-02",
+     "sharpness": 3502.2
+    }
+   },
+   "window_m": 218,
+   "seconds": 32
+  },
+  {
+   "unit_id": "CHG-0023",
+   "kind": "site",
+   "site_id": "CHG-0023",
+   "priority_rank": 23.0,
+   "cells": 933,
+   "cell_step_m": 7.0,
+   "snapshots": [
+    {
+     "date": "2022-02-19",
+     "release": 11475,
+     "resolution_m": 0.46,
+     "source": "Maxar",
+     "share_of_new_roofs": null,
+     "state": "unclear"
+    },
+    {
+     "date": "2022-11-10",
+     "release": 56102,
+     "resolution_m": 0.46,
+     "source": "Maxar",
+     "share_of_new_roofs": null,
+     "state": "unclear"
+    },
+    {
+     "date": "2023-10-29",
+     "release": 49849,
+     "resolution_m": 0.31,
+     "source": "Maxar",
+     "share_of_new_roofs": 0.0,
+     "state": "absent"
+    },
+    {
+     "date": "2025-03-19",
+     "release": 13192,
+     "resolution_m": 0.31,
+     "source": "Vantor",
+     "share_of_new_roofs": null,
+     "state": "unclear"
+    },
+    {
+     "date": "2025-09-12",
+     "release": 10842,
+     "resolution_m": 0.34,
+     "source": "Vantor",
+     "share_of_new_roofs": 1.0,
+     "state": "present"
+    }
+   ],
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-09-12",
+    "release": 10842,
+    "resolution_m": 0.34,
+    "source": "Vantor"
+   },
+   "status": "no_structure_visible",
+   "new_structures": 0,
+   "new_roof_share": 0.0,
+   "roof_share_before": 0.0,
+   "roof_share_after": 0.0,
+   "first_seen_after": null,
+   "first_seen_before": null,
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0023_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 823.5
+    },
+    "after": {
+     "file": "chips/CHG-0023_after.jpg",
+     "date": "2025-09-12",
+     "sharpness": 603.6
+    }
+   },
+   "window_m": 400,
+   "seconds": 36
+  },
+  {
+   "unit_id": "CHG-0024",
+   "kind": "site",
+   "site_id": "CHG-0024",
+   "priority_rank": 24.0,
+   "cells": 1497,
+   "cell_step_m": 14.5,
+   "snapshots": [
+    {
+     "date": "2022-02-19",
+     "release": 11475,
+     "resolution_m": 0.46,
+     "source": "Maxar"
+    },
+    {
+     "date": "2022-11-10",
+     "release": 56102,
+     "resolution_m": 0.46,
+     "source": "Maxar"
+    },
+    {
+     "date": "2023-10-29",
+     "release": 10842,
+     "resolution_m": 0.31,
+     "source": "Vantor"
+    }
+   ],
+   "before": null,
+   "after": null,
+   "status": "not_checked",
+   "new_structures": 0,
+   "new_roof_share": null,
+   "roof_share_before": null,
+   "roof_share_after": null,
+   "first_seen_after": null,
+   "first_seen_before": null,
+   "chips": {},
+   "seconds": 23
+  },
+  {
+   "unit_id": "CHG-0025",
+   "kind": "site",
+   "site_id": "CHG-0025",
+   "priority_rank": 25.0,
+   "cells": 1492,
+   "cell_step_m": 16.2,
+   "snapshots": [
+    {
+     "date": "2022-02-19",
+     "release": 25982,
+     "resolution_m": 0.46,
+     "source": "Maxar"
+    },
+    {
+     "date": "2023-03-17",
+     "release": 48925,
+     "resolution_m": 0.5,
+     "source": "Maxar"
+    },
+    {
+     "date": "2025-05-25",
+     "release": 22869,
+     "resolution_m": 0.34,
+     "source": "Vantor"
+    },
+    {
+     "date": "2025-09-01",
+     "release": 10842,
+     "resolution_m": 0.34,
+     "source": "Vantor"
+    }
+   ],
+   "before": {
+    "date": "2023-03-17",
+    "release": 48925,
+    "resolution_m": 0.5,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-09-01",
+    "release": 10842,
+    "resolution_m": 0.34,
+    "source": "Vantor"
+   },
+   "status": "not_checked_coarse",
+   "new_structures": 0,
+   "new_roof_share": null,
+   "roof_share_before": null,
+   "roof_share_after": null,
+   "first_seen_after": null,
+   "first_seen_before": null,
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0025_before.jpg",
+     "date": "2023-03-17",
+     "sharpness": 14.4
+    },
+    "after": {
+     "file": "chips/CHG-0025_after.jpg",
+     "date": "2025-09-01",
+     "sharpness": 16.4
+    }
+   },
+   "window_m": 400,
+   "seconds": 55
+  },
+  {
+   "unit_id": "CHG-0027",
+   "kind": "site",
+   "site_id": "CHG-0027",
+   "priority_rank": 27.0,
+   "cells": 1498,
+   "cell_step_m": 18.0,
+   "snapshots": [
+    {
+     "date": "2022-02-19",
+     "release": 11475,
+     "resolution_m": 0.46,
+     "source": "Maxar",
+     "share_of_new_roofs": null,
+     "state": "unclear"
+    },
+    {
+     "date": "2022-11-01",
+     "release": 56102,
+     "resolution_m": 0.5,
+     "source": "Maxar",
+     "share_of_new_roofs": null,
+     "state": "unclear"
+    },
+    {
+     "date": "2023-10-29",
+     "release": 49849,
+     "resolution_m": 0.31,
+     "source": "Maxar",
+     "share_of_new_roofs": 0.0,
+     "state": "absent"
+    },
+    {
+     "date": "2025-04-10",
+     "release": 13192,
+     "resolution_m": 0.5,
+     "source": "Vantor",
+     "share_of_new_roofs": null,
+     "state": "unclear"
+    },
+    {
+     "date": "2025-11-02",
+     "release": 10842,
+     "resolution_m": 0.5,
+     "source": "Vantor",
+     "share_of_new_roofs": 1.0,
+     "state": "present"
+    }
+   ],
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-11-02",
+    "release": 10842,
+    "resolution_m": 0.5,
+    "source": "Vantor"
+   },
+   "status": "earthworks_only",
+   "new_structures": 0,
+   "new_roof_share": 0.0,
+   "roof_share_before": 0.0,
+   "roof_share_after": 0.0,
+   "first_seen_after": null,
+   "first_seen_before": null,
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0027_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 1314.8
+    },
+    "after": {
+     "file": "chips/CHG-0027_after.jpg",
+     "date": "2025-11-02",
+     "sharpness": 1147.7
+    }
+   },
+   "window_m": 400,
+   "seconds": 49
+  },
+  {
+   "unit_id": "CHG-0029",
+   "kind": "site",
+   "site_id": "CHG-0029",
+   "priority_rank": 29.0,
+   "cells": 1500,
+   "cell_step_m": 16.5,
+   "snapshots": [
+    {
+     "date": "2022-02-19",
+     "release": 25982,
+     "resolution_m": 0.46,
+     "source": "Maxar"
+    },
+    {
+     "date": "2023-03-17",
+     "release": 52930,
+     "resolution_m": 0.5,
+     "source": "Maxar"
+    },
+    {
+     "date": "2024-06-18",
+     "release": 49849,
+     "resolution_m": 0.5,
+     "source": "Maxar"
+    },
+    {
+     "date": "2025-03-19",
+     "release": 13192,
+     "resolution_m": 0.31,
+     "source": "Vantor"
+    },
+    {
+     "date": "2025-09-12",
+     "release": 10842,
+     "resolution_m": 0.34,
+     "source": "Vantor"
+    }
+   ],
+   "before": {
+    "date": "2023-03-17",
+    "release": 52930,
+    "resolution_m": 0.5,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-09-12",
+    "release": 10842,
+    "resolution_m": 0.34,
+    "source": "Vantor"
+   },
+   "status": "not_checked_coarse",
+   "new_structures": 0,
+   "new_roof_share": null,
+   "roof_share_before": null,
+   "roof_share_after": null,
+   "first_seen_after": null,
+   "first_seen_before": null,
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0029_before.jpg",
+     "date": "2023-03-17",
+     "sharpness": 21.0
+    },
+    "after": {
+     "file": "chips/CHG-0029_after.jpg",
+     "date": "2025-09-12",
+     "sharpness": 591.4
+    }
+   },
+   "window_m": 400,
+   "seconds": 50
+  },
+  {
+   "unit_id": "CHG-0030",
+   "kind": "site",
+   "site_id": "CHG-0030",
+   "priority_rank": 30.0,
+   "cells": 1500,
+   "cell_step_m": 10.8,
+   "snapshots": [
+    {
+     "date": "2022-02-19",
+     "release": 11475,
+     "resolution_m": 0.46,
+     "source": "Maxar",
+     "share_of_new_roofs": 0.0,
+     "state": "absent"
+    },
+    {
+     "date": "2022-11-01",
+     "release": 56102,
+     "resolution_m": 0.5,
+     "source": "Maxar",
+     "share_of_new_roofs": 0.0,
+     "state": "absent"
+    },
+    {
+     "date": "2023-10-29",
+     "release": 49849,
+     "resolution_m": 0.31,
+     "source": "Maxar",
+     "share_of_new_roofs": 0.0,
+     "state": "absent"
+    },
+    {
+     "date": "2025-04-10",
+     "release": 13192,
+     "resolution_m": 0.5,
+     "source": "Vantor",
+     "share_of_new_roofs": 0.0,
+     "state": "absent"
+    },
+    {
+     "date": "2025-11-02",
+     "release": 10842,
+     "resolution_m": 0.5,
+     "source": "Vantor",
+     "share_of_new_roofs": 1.0,
+     "state": "present"
+    }
+   ],
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-11-02",
+    "release": 10842,
+    "resolution_m": 0.5,
+    "source": "Vantor"
+   },
+   "status": "no_structure_visible",
+   "new_structures": 0,
+   "new_roof_share": 0.002,
+   "roof_share_before": 0.0,
+   "roof_share_after": 0.002,
+   "first_seen_after": null,
+   "first_seen_before": null,
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0030_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 1367.2
+    },
+    "after": {
+     "file": "chips/CHG-0030_after.jpg",
+     "date": "2025-11-02",
+     "sharpness": 2388.0
+    }
+   },
+   "window_m": 400,
+   "seconds": 50
+  },
+  {
+   "unit_id": "CHG-0032",
+   "kind": "site",
+   "site_id": "CHG-0032",
+   "priority_rank": 32.0,
+   "cells": 1500,
+   "cell_step_m": 24.1,
+   "snapshots": [
+    {
+     "date": "2022-02-19",
+     "release": 11475,
+     "resolution_m": 0.46,
+     "source": "Maxar",
+     "share_of_new_roofs": null,
+     "state": "unclear"
+    },
+    {
+     "date": "2022-11-10",
+     "release": 56102,
+     "resolution_m": 0.46,
+     "source": "Maxar",
+     "share_of_new_roofs": null,
+     "state": "unclear"
+    },
+    {
+     "date": "2023-10-29",
+     "release": 49849,
+     "resolution_m": 0.31,
+     "source": "Maxar",
+     "share_of_new_roofs": 0.0,
+     "state": "absent"
+    },
+    {
+     "date": "2025-03-14",
+     "release": 13192,
+     "resolution_m": 0.31,
+     "source": "Vantor",
+     "share_of_new_roofs": null,
+     "state": "unclear"
+    },
+    {
+     "date": "2025-09-10",
+     "release": 10842,
+     "resolution_m": 0.34,
+     "source": "Vantor",
+     "share_of_new_roofs": 1.0,
+     "state": "present"
+    }
+   ],
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-09-10",
+    "release": 10842,
+    "resolution_m": 0.34,
+    "source": "Vantor"
+   },
+   "status": "no_structure_visible",
+   "new_structures": 0,
+   "new_roof_share": 0.0,
+   "roof_share_before": 0.0,
+   "roof_share_after": 0.0,
+   "first_seen_after": null,
+   "first_seen_before": null,
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0032_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 648.6
+    },
+    "after": {
+     "file": "chips/CHG-0032_after.jpg",
+     "date": "2025-09-10",
+     "sharpness": 374.8
+    }
+   },
+   "window_m": 400,
+   "seconds": 62
+  },
+  {
+   "unit_id": "CHG-0033",
+   "kind": "site",
+   "site_id": "CHG-0033",
+   "priority_rank": 33.0,
+   "cells": 1498,
+   "cell_step_m": 19.2,
+   "snapshots": [
+    {
+     "date": "2022-02-19",
+     "release": 11475,
+     "resolution_m": 0.46,
+     "source": "Maxar",
+     "share_of_new_roofs": 0.067,
+     "state": "absent"
+    },
+    {
+     "date": "2022-11-01",
+     "release": 56102,
+     "resolution_m": 0.5,
+     "source": "Maxar",
+     "share_of_new_roofs": 0.067,
+     "state": "absent"
+    },
+    {
+     "date": "2023-10-29",
+     "release": 49849,
+     "resolution_m": 0.31,
+     "source": "Maxar",
+     "share_of_new_roofs": 0.0,
+     "state": "absent"
+    },
+    {
+     "date": "2025-04-10",
+     "release": 13192,
+     "resolution_m": 0.5,
+     "source": "Vantor",
+     "share_of_new_roofs": 0.067,
+     "state": "absent"
+    },
+    {
+     "date": "2025-11-02",
+     "release": 10842,
+     "resolution_m": 0.5,
+     "source": "Vantor",
+     "share_of_new_roofs": 1.0,
+     "state": "present"
+    }
+   ],
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-11-02",
+    "release": 10842,
+    "resolution_m": 0.5,
+    "source": "Vantor"
+   },
+   "status": "earthworks_only",
+   "new_structures": 0,
+   "new_roof_share": 0.01,
+   "roof_share_before": 0.019,
+   "roof_share_after": 0.021,
+   "first_seen_after": null,
+   "first_seen_before": null,
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0033_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 949.1
+    },
+    "after": {
+     "file": "chips/CHG-0033_after.jpg",
+     "date": "2025-11-02",
+     "sharpness": 3338.5
+    }
+   },
+   "window_m": 400,
+   "seconds": 56
+  },
+  {
+   "unit_id": "CHG-0034",
+   "kind": "site",
+   "site_id": "CHG-0034",
+   "priority_rank": 34.0,
+   "cells": 1500,
+   "cell_step_m": 9.4,
+   "snapshots": [
+    {
+     "date": "2022-02-19",
+     "release": 25982,
+     "resolution_m": 0.46,
+     "source": "Maxar"
+    },
+    {
+     "date": "2023-03-17",
+     "release": 52930,
+     "resolution_m": 0.5,
+     "source": "Maxar"
+    },
+    {
+     "date": "2023-10-05",
+     "release": 48925,
+     "resolution_m": 0.5,
+     "source": "Maxar"
+    },
+    {
+     "date": "2025-05-25",
+     "release": 22869,
+     "resolution_m": 0.34,
+     "source": "Vantor"
+    },
+    {
+     "date": "2025-09-01",
+     "release": 10842,
+     "resolution_m": 0.34,
+     "source": "Vantor"
+    }
+   ],
+   "before": {
+    "date": "2023-10-05",
+    "release": 48925,
+    "resolution_m": 0.5,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-09-01",
+    "release": 10842,
+    "resolution_m": 0.34,
+    "source": "Vantor"
+   },
+   "status": "not_checked_coarse",
+   "new_structures": 0,
+   "new_roof_share": null,
+   "roof_share_before": null,
+   "roof_share_after": null,
+   "first_seen_after": null,
+   "first_seen_before": null,
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0034_before.jpg",
+     "date": "2023-10-05",
+     "sharpness": 44.8
+    },
+    "after": {
+     "file": "chips/CHG-0034_after.jpg",
+     "date": "2025-09-01",
+     "sharpness": 21.6
+    }
+   },
+   "window_m": 400,
+   "seconds": 53
+  },
+  {
+   "unit_id": "CHG-0035",
+   "kind": "site",
+   "site_id": "CHG-0035",
+   "priority_rank": 35.0,
+   "cells": 123,
+   "cell_step_m": 7.0,
+   "snapshots": [
+    {
+     "date": "2022-02-19",
+     "release": 25982,
+     "resolution_m": 0.46,
+     "source": "Maxar"
+    },
+    {
+     "date": "2023-03-17",
+     "release": 52930,
+     "resolution_m": 0.5,
+     "source": "Maxar"
+    },
+    {
+     "date": "2023-10-05",
+     "release": 49849,
+     "resolution_m": 0.5,
+     "source": "Maxar"
+    },
+    {
+     "date": "2025-03-19",
+     "release": 13192,
+     "resolution_m": 0.31,
+     "source": "Vantor"
+    },
+    {
+     "date": "2025-09-12",
+     "release": 10842,
+     "resolution_m": 0.34,
+     "source": "Vantor"
+    }
+   ],
+   "before": {
+    "date": "2023-10-05",
+    "release": 49849,
+    "resolution_m": 0.5,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-09-12",
+    "release": 10842,
+    "resolution_m": 0.34,
+    "source": "Vantor"
+   },
+   "status": "not_checked_coarse",
+   "new_structures": 0,
+   "new_roof_share": null,
+   "roof_share_before": null,
+   "roof_share_after": null,
+   "first_seen_after": null,
+   "first_seen_before": null,
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0035_before.jpg",
+     "date": "2023-10-05",
+     "sharpness": 55.9
+    },
+    "after": {
+     "file": "chips/CHG-0035_after.jpg",
+     "date": "2025-09-12",
+     "sharpness": 379.2
+    }
+   },
+   "window_m": 267,
+   "seconds": 31
+  },
+  {
+   "unit_id": "CHG-0036",
+   "kind": "site",
+   "site_id": "CHG-0036",
+   "priority_rank": 36.0,
+   "cells": 607,
+   "cell_step_m": 7.0,
+   "snapshots": [
+    {
+     "date": "2022-02-19",
+     "release": 11475,
+     "resolution_m": 0.46,
+     "source": "Maxar",
+     "share_of_new_roofs": 0.009,
+     "state": "absent"
+    },
+    {
+     "date": "2022-11-01",
+     "release": 56102,
+     "resolution_m": 0.5,
+     "source": "Maxar",
+     "share_of_new_roofs": 0.2,
+     "state": "unclear"
+    },
+    {
+     "date": "2023-10-29",
+     "release": 49849,
+     "resolution_m": 0.31,
+     "source": "Maxar",
+     "share_of_new_roofs": 0.0,
+     "state": "absent"
+    },
+    {
+     "date": "2025-04-10",
+     "release": 13192,
+     "resolution_m": 0.5,
+     "source": "Vantor",
+     "share_of_new_roofs": 0.557,
+     "state": "present"
+    },
+    {
+     "date": "2025-11-02",
+     "release": 10842,
+     "resolution_m": 0.5,
+     "source": "Vantor",
+     "share_of_new_roofs": 1.0,
+     "state": "present"
+    }
+   ],
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-11-02",
+    "release": 10842,
+    "resolution_m": 0.5,
+    "source": "Vantor"
+   },
+   "status": "new_structures",
+   "new_structures": 15,
+   "new_roof_share": 0.379,
+   "roof_share_before": 0.283,
+   "roof_share_after": 0.779,
+   "first_seen_after": "2023-10-29",
+   "first_seen_before": "2025-04-10",
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0036_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 2263.1
+    },
+    "after": {
+     "file": "chips/CHG-0036_after.jpg",
+     "date": "2025-11-02",
+     "sharpness": 3695.3
+    }
+   },
+   "window_m": 400,
+   "seconds": 46
+  },
+  {
+   "unit_id": "CHG-0037",
+   "kind": "site",
+   "site_id": "CHG-0037",
+   "priority_rank": 37.0,
+   "cells": 1498,
+   "cell_step_m": 7.3,
+   "snapshots": [
+    {
+     "date": "2022-02-19",
+     "release": 11475,
+     "resolution_m": 0.46,
+     "source": "Maxar",
+     "share_of_new_roofs": 0.0,
+     "state": "absent"
+    },
+    {
+     "date": "2022-11-01",
+     "release": 56102,
+     "resolution_m": 0.5,
+     "source": "Maxar",
+     "share_of_new_roofs": 0.0,
+     "state": "absent"
+    },
+    {
+     "date": "2023-10-29",
+     "release": 49849,
+     "resolution_m": 0.31,
+     "source": "Maxar",
+     "share_of_new_roofs": 0.0,
+     "state": "absent"
+    },
+    {
+     "date": "2025-04-10",
+     "release": 13192,
+     "resolution_m": 0.5,
+     "source": "Vantor",
+     "share_of_new_roofs": 0.0,
+     "state": "absent"
+    },
+    {
+     "date": "2025-11-02",
+     "release": 10842,
+     "resolution_m": 0.5,
+     "source": "Vantor",
+     "share_of_new_roofs": 1.0,
+     "state": "present"
+    }
+   ],
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-11-02",
+    "release": 10842,
+    "resolution_m": 0.5,
+    "source": "Vantor"
+   },
+   "status": "new_structures",
+   "new_structures": 15,
+   "new_roof_share": 0.044,
+   "roof_share_before": 0.007,
+   "roof_share_after": 0.046,
+   "first_seen_after": "2025-04-10",
+   "first_seen_before": "2025-11-02",
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0037_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 1879.4
+    },
+    "after": {
+     "file": "chips/CHG-0037_after.jpg",
+     "date": "2025-11-02",
+     "sharpness": 3531.5
+    }
+   },
+   "window_m": 400,
+   "seconds": 57
+  },
+  {
+   "unit_id": "CHG-0038",
+   "kind": "site",
+   "site_id": "CHG-0038",
+   "priority_rank": 38.0,
+   "cells": 1500,
+   "cell_step_m": 10.2,
+   "snapshots": [
+    {
+     "date": "2022-02-19",
+     "release": 25982,
+     "resolution_m": 0.46,
+     "source": "Maxar"
+    },
+    {
+     "date": "2023-03-17",
+     "release": 52930,
+     "resolution_m": 0.5,
+     "source": "Maxar"
+    },
+    {
+     "date": "2024-06-18",
+     "release": 49849,
+     "resolution_m": 0.5,
+     "source": "Maxar"
+    },
+    {
+     "date": "2025-03-19",
+     "release": 13192,
+     "resolution_m": 0.31,
+     "source": "Vantor"
+    },
+    {
+     "date": "2025-09-12",
+     "release": 10842,
+     "resolution_m": 0.34,
+     "source": "Vantor"
+    }
+   ],
+   "before": {
+    "date": "2023-03-17",
+    "release": 52930,
+    "resolution_m": 0.5,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-09-12",
+    "release": 10842,
+    "resolution_m": 0.34,
+    "source": "Vantor"
+   },
+   "status": "not_checked_coarse",
+   "new_structures": 0,
+   "new_roof_share": null,
+   "roof_share_before": null,
+   "roof_share_after": null,
+   "first_seen_after": null,
+   "first_seen_before": null,
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0038_before.jpg",
+     "date": "2023-03-17",
+     "sharpness": 13.4
+    },
+    "after": {
+     "file": "chips/CHG-0038_after.jpg",
+     "date": "2025-09-12",
+     "sharpness": 2788.6
+    }
+   },
+   "window_m": 400,
+   "seconds": 46
+  },
+  {
+   "unit_id": "CHG-0039",
+   "kind": "site",
+   "site_id": "CHG-0039",
+   "priority_rank": 39.0,
+   "cells": 42,
+   "cell_step_m": 7.0,
+   "snapshots": [
+    {
+     "date": "2022-02-19",
+     "release": 11475,
+     "resolution_m": 0.46,
+     "source": "Maxar",
+     "share_of_new_roofs": 0.0,
+     "state": "absent"
+    },
+    {
+     "date": "2023-02-04",
+     "release": 56102,
+     "resolution_m": 0.5,
+     "source": "Maxar",
+     "share_of_new_roofs": 0.0,
+     "state": "absent"
+    },
+    {
+     "date": "2023-10-29",
+     "release": 49849,
+     "resolution_m": 0.31,
+     "source": "Maxar",
+     "share_of_new_roofs": 0.0,
+     "state": "absent"
+    },
+    {
+     "date": "2025-04-10",
+     "release": 13192,
+     "resolution_m": 0.5,
+     "source": "Vantor",
+     "share_of_new_roofs": 0.0,
+     "state": "absent"
+    },
+    {
+     "date": "2025-11-02",
+     "release": 10842,
+     "resolution_m": 0.5,
+     "source": "Vantor",
+     "share_of_new_roofs": 1.0,
+     "state": "present"
+    }
+   ],
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-11-02",
+    "release": 10842,
+    "resolution_m": 0.5,
+    "source": "Vantor"
+   },
+   "status": "no_structure_visible",
+   "new_structures": 0,
+   "new_roof_share": 0.024,
+   "roof_share_before": 0.0,
+   "roof_share_after": 0.024,
+   "first_seen_after": null,
+   "first_seen_before": null,
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0039_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 1373.9
+    },
+    "after": {
+     "file": "chips/CHG-0039_after.jpg",
+     "date": "2025-11-02",
+     "sharpness": 2271.1
+    }
+   },
+   "window_m": 142,
+   "seconds": 46
+  },
+  {
+   "unit_id": "CHG-0040",
+   "kind": "site",
+   "site_id": "CHG-0040",
+   "priority_rank": 40.0,
+   "cells": 225,
+   "cell_step_m": 7.0,
+   "snapshots": [
+    {
+     "date": "2022-02-19",
+     "release": 25982,
+     "resolution_m": 0.46,
+     "source": "Maxar"
+    },
+    {
+     "date": "2023-03-17",
+     "release": 48925,
+     "resolution_m": 0.5,
+     "source": "Maxar"
+    },
+    {
+     "date": "2025-05-25",
+     "release": 22869,
+     "resolution_m": 0.34,
+     "source": "Vantor"
+    },
+    {
+     "date": "2025-09-01",
+     "release": 10842,
+     "resolution_m": 0.34,
+     "source": "Vantor"
+    }
+   ],
+   "before": {
+    "date": "2023-03-17",
+    "release": 48925,
+    "resolution_m": 0.5,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-09-01",
+    "release": 10842,
+    "resolution_m": 0.34,
+    "source": "Vantor"
+   },
+   "status": "not_checked_coarse",
+   "new_structures": 0,
+   "new_roof_share": null,
+   "roof_share_before": null,
+   "roof_share_after": null,
+   "first_seen_after": null,
+   "first_seen_before": null,
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0040_before.jpg",
+     "date": "2023-03-17",
+     "sharpness": 146.9
+    },
+    "after": {
+     "file": "chips/CHG-0040_after.jpg",
+     "date": "2025-09-01",
+     "sharpness": 76.8
+    }
+   },
+   "window_m": 281,
+   "seconds": 58
+  },
+  {
+   "unit_id": "CHG-0041",
+   "kind": "site",
+   "site_id": "CHG-0041",
+   "priority_rank": 41.0,
+   "cells": 1500,
+   "cell_step_m": 12.8,
+   "snapshots": [
+    {
+     "date": "2022-02-19",
+     "release": 11475,
+     "resolution_m": 0.46,
+     "source": "Maxar",
+     "share_of_new_roofs": 0.0,
+     "state": "absent"
+    },
+    {
+     "date": "2022-11-10",
+     "release": 56102,
+     "resolution_m": 0.46,
+     "source": "Maxar",
+     "share_of_new_roofs": 0.0,
+     "state": "absent"
+    },
+    {
+     "date": "2023-10-29",
+     "release": 49849,
+     "resolution_m": 0.31,
+     "source": "Maxar",
+     "share_of_new_roofs": 0.0,
+     "state": "absent"
+    },
+    {
+     "date": "2025-03-19",
+     "release": 13192,
+     "resolution_m": 0.31,
+     "source": "Vantor",
+     "share_of_new_roofs": 0.385,
+     "state": "unclear"
+    },
+    {
+     "date": "2025-09-12",
+     "release": 10842,
+     "resolution_m": 0.34,
+     "source": "Vantor",
+     "share_of_new_roofs": 1.0,
+     "state": "present"
+    }
+   ],
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-09-12",
+    "release": 10842,
+    "resolution_m": 0.34,
+    "source": "Vantor"
+   },
+   "status": "no_structure_visible",
+   "new_structures": 0,
+   "new_roof_share": 0.017,
+   "roof_share_before": 0.003,
+   "roof_share_after": 0.018,
+   "first_seen_after": null,
+   "first_seen_before": null,
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0041_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 1986.0
+    },
+    "after": {
+     "file": "chips/CHG-0041_after.jpg",
+     "date": "2025-09-12",
+     "sharpness": 1859.9
+    }
+   },
+   "window_m": 400,
+   "seconds": 91
+  },
+  {
+   "unit_id": "CHG-0042",
+   "kind": "site",
+   "site_id": "CHG-0042",
+   "priority_rank": 42.0,
+   "cells": 519,
+   "cell_step_m": 7.0,
+   "snapshots": [
+    {
+     "date": "2022-02-19",
+     "release": 11475,
+     "resolution_m": 0.46,
+     "source": "Maxar",
+     "share_of_new_roofs": 0.0,
+     "state": "absent"
+    },
+    {
+     "date": "2022-11-01",
+     "release": 56102,
+     "resolution_m": 0.5,
+     "source": "Maxar",
+     "share_of_new_roofs": 0.0,
+     "state": "absent"
+    },
+    {
+     "date": "2023-10-29",
+     "release": 49849,
+     "resolution_m": 0.31,
+     "source": "Maxar",
+     "share_of_new_roofs": 0.0,
+     "state": "absent"
+    },
+    {
+     "date": "2025-04-10",
+     "release": 13192,
+     "resolution_m": 0.5,
+     "source": "Vantor",
+     "share_of_new_roofs": 0.0,
+     "state": "absent"
+    },
+    {
+     "date": "2025-11-02",
+     "release": 10842,
+     "resolution_m": 0.5,
+     "source": "Vantor",
+     "share_of_new_roofs": 1.0,
+     "state": "present"
+    }
+   ],
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-11-02",
+    "release": 10842,
+    "resolution_m": 0.5,
+    "source": "Vantor"
+   },
+   "status": "new_structures",
+   "new_structures": 18,
+   "new_roof_share": 0.089,
+   "roof_share_before": 0.017,
+   "roof_share_after": 0.089,
+   "first_seen_after": "2025-04-10",
+   "first_seen_before": "2025-11-02",
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0042_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 2733.5
+    },
+    "after": {
+     "file": "chips/CHG-0042_after.jpg",
+     "date": "2025-11-02",
+     "sharpness": 4347.8
+    }
+   },
+   "window_m": 400,
+   "seconds": 64
+  },
+  {
+   "unit_id": "CHG-0044",
+   "kind": "site",
+   "site_id": "CHG-0044",
+   "priority_rank": 44.0,
+   "cells": 168,
+   "cell_step_m": 7.0,
+   "snapshots": [
+    {
+     "date": "2022-02-19",
+     "release": 11475,
+     "resolution_m": 0.46,
+     "source": "Maxar",
+     "share_of_new_roofs": null,
+     "state": "unclear"
+    },
+    {
+     "date": "2022-11-10",
+     "release": 56102,
+     "resolution_m": 0.46,
+     "source": "Maxar",
+     "share_of_new_roofs": null,
+     "state": "unclear"
+    },
+    {
+     "date": "2023-10-29",
+     "release": 49849,
+     "resolution_m": 0.31,
+     "source": "Maxar",
+     "share_of_new_roofs": 0.0,
+     "state": "absent"
+    },
+    {
+     "date": "2025-03-19",
+     "release": 13192,
+     "resolution_m": 0.31,
+     "source": "Vantor",
+     "share_of_new_roofs": null,
+     "state": "unclear"
+    },
+    {
+     "date": "2025-09-12",
+     "release": 10842,
+     "resolution_m": 0.34,
+     "source": "Vantor",
+     "share_of_new_roofs": 1.0,
+     "state": "present"
+    }
+   ],
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-09-12",
+    "release": 10842,
+    "resolution_m": 0.34,
+    "source": "Vantor"
+   },
+   "status": "no_structure_visible",
+   "new_structures": 0,
+   "new_roof_share": 0.0,
+   "roof_share_before": 0.0,
+   "roof_share_after": 0.0,
+   "first_seen_after": null,
+   "first_seen_before": null,
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0044_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 669.9
+    },
+    "after": {
+     "file": "chips/CHG-0044_after.jpg",
+     "date": "2025-09-12",
+     "sharpness": 898.7
+    }
+   },
+   "window_m": 279,
+   "seconds": 50
+  },
+  {
+   "unit_id": "CHG-0045",
+   "kind": "site",
+   "site_id": "CHG-0045",
+   "priority_rank": 45.0,
+   "cells": 1499,
+   "cell_step_m": 19.0,
+   "snapshots": [
+    {
+     "date": "2022-02-19",
+     "release": 11475,
+     "resolution_m": 0.46,
+     "source": "Maxar",
+     "share_of_new_roofs": null,
+     "state": "unclear"
+    },
+    {
+     "date": "2022-11-01",
+     "release": 56102,
+     "resolution_m": 0.5,
+     "source": "Maxar",
+     "share_of_new_roofs": null,
+     "state": "unclear"
+    },
+    {
+     "date": "2023-10-29",
+     "release": 49849,
+     "resolution_m": 0.31,
+     "source": "Maxar",
+     "share_of_new_roofs": 0.0,
+     "state": "absent"
+    },
+    {
+     "date": "2025-04-10",
+     "release": 13192,
+     "resolution_m": 0.5,
+     "source": "Vantor",
+     "share_of_new_roofs": null,
+     "state": "unclear"
+    },
+    {
+     "date": "2025-11-02",
+     "release": 10842,
+     "resolution_m": 0.5,
+     "source": "Vantor",
+     "share_of_new_roofs": 1.0,
+     "state": "present"
+    }
+   ],
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-11-02",
+    "release": 10842,
+    "resolution_m": 0.5,
+    "source": "Vantor"
+   },
+   "status": "earthworks_only",
+   "new_structures": 0,
+   "new_roof_share": 0.0,
+   "roof_share_before": 0.0,
+   "roof_share_after": 0.0,
+   "first_seen_after": null,
+   "first_seen_before": null,
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0045_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 4573.5
+    },
+    "after": {
+     "file": "chips/CHG-0045_after.jpg",
+     "date": "2025-11-02",
+     "sharpness": 1275.5
+    }
+   },
+   "window_m": 400,
+   "seconds": 74
+  },
+  {
+   "unit_id": "CHG-0046",
+   "kind": "site",
+   "site_id": "CHG-0046",
+   "priority_rank": 46.0,
+   "cells": 1497,
+   "cell_step_m": 13.6,
+   "snapshots": [
+    {
+     "date": "2022-02-19",
+     "release": 25982,
+     "resolution_m": 0.46,
+     "source": "Maxar"
+    },
+    {
+     "date": "2023-03-17",
+     "release": 52930,
+     "resolution_m": 0.5,
+     "source": "Maxar"
+    },
+    {
+     "date": "2023-10-29",
+     "release": 49849,
+     "resolution_m": 0.31,
+     "source": "Maxar"
+    },
+    {
+     "date": "2025-03-19",
+     "release": 13192,
+     "resolution_m": 0.31,
+     "source": "Vantor"
+    },
+    {
+     "date": "2025-09-12",
+     "release": 10842,
+     "resolution_m": 0.34,
+     "source": "Vantor"
+    }
+   ],
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-09-12",
+    "release": 10842,
+    "resolution_m": 0.34,
+    "source": "Vantor"
+   },
+   "status": "not_checked_coarse",
+   "new_structures": 0,
+   "new_roof_share": null,
+   "roof_share_before": null,
+   "roof_share_after": null,
+   "first_seen_after": null,
+   "first_seen_before": null,
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0046_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 36.4
+    },
+    "after": {
+     "file": "chips/CHG-0046_after.jpg",
+     "date": "2025-09-12",
+     "sharpness": 555.4
+    }
+   },
+   "window_m": 400,
+   "seconds": 77
+  },
+  {
+   "unit_id": "CHG-0047",
+   "kind": "site",
+   "site_id": "CHG-0047",
+   "priority_rank": 47.0,
+   "cells": 944,
+   "cell_step_m": 7.0,
+   "snapshots": [
+    {
+     "date": "2022-02-19",
+     "release": 11475,
+     "resolution_m": 0.46,
+     "source": "Maxar",
+     "share_of_new_roofs": 0.0,
+     "state": "absent"
+    },
+    {
+     "date": "2022-11-01",
+     "release": 56102,
+     "resolution_m": 0.5,
+     "source": "Maxar",
+     "share_of_new_roofs": 0.0,
+     "state": "absent"
+    },
+    {
+     "date": "2023-10-29",
+     "release": 49849,
+     "resolution_m": 0.31,
+     "source": "Maxar",
+     "share_of_new_roofs": 0.0,
+     "state": "absent"
+    },
+    {
+     "date": "2025-04-10",
+     "release": 13192,
+     "resolution_m": 0.5,
+     "source": "Vantor",
+     "share_of_new_roofs": 0.0,
+     "state": "absent"
+    },
+    {
+     "date": "2025-11-02",
+     "release": 10842,
+     "resolution_m": 0.5,
+     "source": "Vantor",
+     "share_of_new_roofs": 1.0,
+     "state": "present"
+    }
+   ],
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-11-02",
+    "release": 10842,
+    "resolution_m": 0.5,
+    "source": "Vantor"
+   },
+   "status": "no_structure_visible",
+   "new_structures": 0,
+   "new_roof_share": 0.004,
+   "roof_share_before": 0.005,
+   "roof_share_after": 0.004,
+   "first_seen_after": null,
+   "first_seen_before": null,
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0047_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 1620.4
+    },
+    "after": {
+     "file": "chips/CHG-0047_after.jpg",
+     "date": "2025-11-02",
+     "sharpness": 2697.3
+    }
+   },
+   "window_m": 400,
+   "seconds": 71
+  },
+  {
+   "unit_id": "CHG-0048",
+   "kind": "site",
+   "site_id": "CHG-0048",
+   "priority_rank": 48.0,
+   "cells": 1500,
+   "cell_step_m": 16.0,
+   "snapshots": [
+    {
+     "date": "2022-02-19",
+     "release": 25982,
+     "resolution_m": 0.46,
+     "source": "Maxar"
+    },
+    {
+     "date": "2023-03-17",
+     "release": 52930,
+     "resolution_m": 0.5,
+     "source": "Maxar"
+    },
+    {
+     "date": "2024-06-18",
+     "release": 49849,
+     "resolution_m": 0.5,
+     "source": "Maxar"
+    },
+    {
+     "date": "2025-03-19",
+     "release": 13192,
+     "resolution_m": 0.31,
+     "source": "Vantor"
+    },
+    {
+     "date": "2025-09-12",
+     "release": 10842,
+     "resolution_m": 0.34,
+     "source": "Vantor"
+    }
+   ],
+   "before": {
+    "date": "2023-03-17",
+    "release": 52930,
+    "resolution_m": 0.5,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-09-12",
+    "release": 10842,
+    "resolution_m": 0.34,
+    "source": "Vantor"
+   },
+   "status": "not_checked_coarse",
+   "new_structures": 0,
+   "new_roof_share": null,
+   "roof_share_before": null,
+   "roof_share_after": null,
+   "first_seen_after": null,
+   "first_seen_before": null,
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0048_before.jpg",
+     "date": "2023-03-17",
+     "sharpness": 9.7
+    },
+    "after": {
+     "file": "chips/CHG-0048_after.jpg",
+     "date": "2025-09-12",
+     "sharpness": 621.2
+    }
+   },
+   "window_m": 400,
+   "seconds": 64
+  },
+  {
+   "unit_id": "CHG-0005-C1",
+   "kind": "zone_cell",
+   "site_id": "CHG-0005",
+   "priority_rank": 5.0,
+   "cells": 1264,
+   "cell_step_m": 7.0,
+   "snapshots": [
+    {
+     "date": "2022-02-19",
+     "release": 11475,
+     "resolution_m": 0.46,
+     "source": "Maxar",
+     "share_of_new_roofs": 0.0,
+     "state": "absent"
+    },
+    {
+     "date": "2022-08-12",
+     "release": 56102,
+     "resolution_m": 0.46,
+     "source": "Maxar",
+     "share_of_new_roofs": 0.0,
+     "state": "absent"
+    },
+    {
+     "date": "2023-10-29",
+     "release": 49849,
+     "resolution_m": 0.31,
+     "source": "Maxar",
+     "share_of_new_roofs": 0.0,
+     "state": "absent"
+    },
+    {
+     "date": "2025-03-19",
+     "release": 13192,
+     "resolution_m": 0.31,
+     "source": "Vantor",
+     "share_of_new_roofs": 0.444,
+     "state": "unclear"
+    },
+    {
+     "date": "2025-09-12",
+     "release": 10842,
+     "resolution_m": 0.34,
+     "source": "Vantor",
+     "share_of_new_roofs": 1.0,
+     "state": "present"
+    }
+   ],
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-09-12",
+    "release": 10842,
+    "resolution_m": 0.34,
+    "source": "Vantor"
+   },
+   "status": "new_structures",
+   "new_structures": 14,
+   "new_roof_share": 0.036,
+   "roof_share_before": 0.0,
+   "roof_share_after": 0.036,
+   "first_seen_after": "2023-10-29",
+   "first_seen_before": "2025-09-12",
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0005-C1_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 759.7
+    },
+    "after": {
+     "file": "chips/CHG-0005-C1_after.jpg",
+     "date": "2025-09-12",
+     "sharpness": 2502.8
+    }
+   },
+   "window_m": 344,
+   "seconds": 16
+  },
+  {
+   "unit_id": "CHG-0005-C2",
+   "kind": "zone_cell",
+   "site_id": "CHG-0005",
+   "priority_rank": 5.0,
+   "cells": 1161,
+   "cell_step_m": 7.0,
+   "snapshots": [
+    {
+     "date": "2022-02-19",
+     "release": 25982,
+     "resolution_m": 0.46,
+     "source": "Maxar"
+    },
+    {
+     "date": "2023-03-17",
+     "release": 52930,
+     "resolution_m": 0.5,
+     "source": "Maxar"
+    },
+    {
+     "date": "2024-06-18",
+     "release": 49849,
+     "resolution_m": 0.5,
+     "source": "Maxar"
+    },
+    {
+     "date": "2025-03-19",
+     "release": 13192,
+     "resolution_m": 0.31,
+     "source": "Vantor"
+    },
+    {
+     "date": "2025-09-12",
+     "release": 10842,
+     "resolution_m": 0.34,
+     "source": "Vantor"
+    }
+   ],
+   "before": {
+    "date": "2023-03-17",
+    "release": 52930,
+    "resolution_m": 0.5,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-09-12",
+    "release": 10842,
+    "resolution_m": 0.34,
+    "source": "Vantor"
+   },
+   "status": "not_checked_coarse",
+   "new_structures": 0,
+   "new_roof_share": null,
+   "roof_share_before": null,
+   "roof_share_after": null,
+   "first_seen_after": null,
+   "first_seen_before": null,
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0005-C2_before.jpg",
+     "date": "2023-03-17",
+     "sharpness": 18.2
+    },
+    "after": {
+     "file": "chips/CHG-0005-C2_after.jpg",
+     "date": "2025-09-12",
+     "sharpness": 2775.3
+    }
+   },
+   "window_m": 344,
+   "seconds": 41
+  },
+  {
+   "unit_id": "CHG-0009-C1",
+   "kind": "zone_cell",
+   "site_id": "CHG-0009",
+   "priority_rank": 9.0,
+   "cells": 1296,
+   "cell_step_m": 7.0,
+   "snapshots": [
+    {
+     "date": "2022-02-19",
+     "release": 25982,
+     "resolution_m": 0.46,
+     "source": "Maxar"
+    },
+    {
+     "date": "2023-03-17",
+     "release": 52930,
+     "resolution_m": 0.5,
+     "source": "Maxar"
+    },
+    {
+     "date": "2024-06-18",
+     "release": 49849,
+     "resolution_m": 0.5,
+     "source": "Maxar"
+    },
+    {
+     "date": "2025-03-19",
+     "release": 13192,
+     "resolution_m": 0.31,
+     "source": "Vantor"
+    },
+    {
+     "date": "2025-09-12",
+     "release": 10842,
+     "resolution_m": 0.34,
+     "source": "Vantor"
+    }
+   ],
+   "before": {
+    "date": "2023-03-17",
+    "release": 52930,
+    "resolution_m": 0.5,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-09-12",
+    "release": 10842,
+    "resolution_m": 0.34,
+    "source": "Vantor"
+   },
+   "status": "not_checked_coarse",
+   "new_structures": 0,
+   "new_roof_share": null,
+   "roof_share_before": null,
+   "roof_share_after": null,
+   "first_seen_after": null,
+   "first_seen_before": null,
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0009-C1_before.jpg",
+     "date": "2023-03-17",
+     "sharpness": 13.4
+    },
+    "after": {
+     "file": "chips/CHG-0009-C1_after.jpg",
+     "date": "2025-09-12",
+     "sharpness": 5750.9
+    }
+   },
+   "window_m": 344,
+   "seconds": 43
+  },
+  {
+   "unit_id": "CHG-0009-C2",
+   "kind": "zone_cell",
+   "site_id": "CHG-0009",
+   "priority_rank": 9.0,
+   "cells": 1294,
+   "cell_step_m": 7.0,
+   "snapshots": [
+    {
+     "date": "2022-02-19",
+     "release": 25982,
+     "resolution_m": 0.46,
+     "source": "Maxar"
+    },
+    {
+     "date": "2023-03-17",
+     "release": 52930,
+     "resolution_m": 0.5,
+     "source": "Maxar"
+    },
+    {
+     "date": "2024-06-18",
+     "release": 49849,
+     "resolution_m": 0.5,
+     "source": "Maxar"
+    },
+    {
+     "date": "2025-03-19",
+     "release": 13192,
+     "resolution_m": 0.31,
+     "source": "Vantor"
+    },
+    {
+     "date": "2025-09-12",
+     "release": 10842,
+     "resolution_m": 0.34,
+     "source": "Vantor"
+    }
+   ],
+   "before": {
+    "date": "2023-03-17",
+    "release": 52930,
+    "resolution_m": 0.5,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-09-12",
+    "release": 10842,
+    "resolution_m": 0.34,
+    "source": "Vantor"
+   },
+   "status": "not_checked_coarse",
+   "new_structures": 0,
+   "new_roof_share": null,
+   "roof_share_before": null,
+   "roof_share_after": null,
+   "first_seen_after": null,
+   "first_seen_before": null,
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0009-C2_before.jpg",
+     "date": "2023-03-17",
+     "sharpness": 22.7
+    },
+    "after": {
+     "file": "chips/CHG-0009-C2_after.jpg",
+     "date": "2025-09-12",
+     "sharpness": 4701.2
+    }
+   },
+   "window_m": 344,
+   "seconds": 39
+  },
+  {
+   "unit_id": "CHG-0010-C1",
+   "kind": "zone_cell",
+   "site_id": "CHG-0010",
+   "priority_rank": 10.0,
+   "cells": 1282,
+   "cell_step_m": 7.0,
+   "snapshots": [
+    {
+     "date": "2022-02-19",
+     "release": 11475,
+     "resolution_m": 0.46,
+     "source": "Maxar",
+     "share_of_new_roofs": null,
+     "state": "unclear"
+    },
+    {
+     "date": "2022-08-06",
+     "release": 56102,
+     "resolution_m": 0.31,
+     "source": "Maxar",
+     "share_of_new_roofs": null,
+     "state": "unclear"
+    },
+    {
+     "date": "2023-10-29",
+     "release": 49849,
+     "resolution_m": 0.31,
+     "source": "Maxar",
+     "share_of_new_roofs": 0.0,
+     "state": "absent"
+    },
+    {
+     "date": "2025-03-19",
+     "release": 13192,
+     "resolution_m": 0.31,
+     "source": "Vantor",
+     "share_of_new_roofs": null,
+     "state": "unclear"
+    },
+    {
+     "date": "2025-09-12",
+     "release": 10842,
+     "resolution_m": 0.34,
+     "source": "Vantor",
+     "share_of_new_roofs": 1.0,
+     "state": "present"
+    }
+   ],
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-09-12",
+    "release": 10842,
+    "resolution_m": 0.34,
+    "source": "Vantor"
+   },
+   "status": "no_structure_visible",
+   "new_structures": 0,
+   "new_roof_share": 0.0,
+   "roof_share_before": 0.003,
+   "roof_share_after": 0.001,
+   "first_seen_after": null,
+   "first_seen_before": null,
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0010-C1_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 908.4
+    },
+    "after": {
+     "file": "chips/CHG-0010-C1_after.jpg",
+     "date": "2025-09-12",
+     "sharpness": 1604.0
+    }
+   },
+   "window_m": 344,
+   "seconds": 38
+  },
+  {
+   "unit_id": "CHG-0010-C2",
+   "kind": "zone_cell",
+   "site_id": "CHG-0010",
+   "priority_rank": 10.0,
+   "cells": 1237,
+   "cell_step_m": 7.0,
+   "snapshots": [
+    {
+     "date": "2022-02-19",
+     "release": 11475,
+     "resolution_m": 0.46,
+     "source": "Maxar",
+     "share_of_new_roofs": null,
+     "state": "unclear"
+    },
+    {
+     "date": "2022-08-06",
+     "release": 56102,
+     "resolution_m": 0.31,
+     "source": "Maxar",
+     "share_of_new_roofs": null,
+     "state": "unclear"
+    },
+    {
+     "date": "2023-10-29",
+     "release": 49849,
+     "resolution_m": 0.31,
+     "source": "Maxar",
+     "share_of_new_roofs": 0.0,
+     "state": "absent"
+    },
+    {
+     "date": "2025-03-19",
+     "release": 13192,
+     "resolution_m": 0.31,
+     "source": "Vantor",
+     "share_of_new_roofs": null,
+     "state": "unclear"
+    },
+    {
+     "date": "2025-09-12",
+     "release": 10842,
+     "resolution_m": 0.34,
+     "source": "Vantor",
+     "share_of_new_roofs": 1.0,
+     "state": "present"
+    }
+   ],
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-09-12",
+    "release": 10842,
+    "resolution_m": 0.34,
+    "source": "Vantor"
+   },
+   "status": "no_structure_visible",
+   "new_structures": 0,
+   "new_roof_share": 0.0,
+   "roof_share_before": 0.0,
+   "roof_share_after": 0.0,
+   "first_seen_after": null,
+   "first_seen_before": null,
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0010-C2_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 869.8
+    },
+    "after": {
+     "file": "chips/CHG-0010-C2_after.jpg",
+     "date": "2025-09-12",
+     "sharpness": 652.8
+    }
+   },
+   "window_m": 344,
+   "seconds": 38
+  },
+  {
+   "unit_id": "CHG-0011-C1",
+   "kind": "zone_cell",
+   "site_id": "CHG-0011",
+   "priority_rank": 11.0,
+   "cells": 1296,
+   "cell_step_m": 7.0,
+   "snapshots": [
+    {
+     "date": "2022-02-19",
+     "release": 11475,
+     "resolution_m": 0.46,
+     "source": "Maxar",
+     "share_of_new_roofs": null,
+     "state": "unclear"
+    },
+    {
+     "date": "2022-08-06",
+     "release": 56102,
+     "resolution_m": 0.31,
+     "source": "Maxar",
+     "share_of_new_roofs": null,
+     "state": "unclear"
+    },
+    {
+     "date": "2023-10-29",
+     "release": 49849,
+     "resolution_m": 0.31,
+     "source": "Maxar",
+     "share_of_new_roofs": 0.0,
+     "state": "absent"
+    },
+    {
+     "date": "2025-03-19",
+     "release": 13192,
+     "resolution_m": 0.31,
+     "source": "Vantor",
+     "share_of_new_roofs": null,
+     "state": "unclear"
+    },
+    {
+     "date": "2025-09-12",
+     "release": 10842,
+     "resolution_m": 0.34,
+     "source": "Vantor",
+     "share_of_new_roofs": 1.0,
+     "state": "present"
+    }
+   ],
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-09-12",
+    "release": 10842,
+    "resolution_m": 0.34,
+    "source": "Vantor"
+   },
+   "status": "earthworks_only",
+   "new_structures": 0,
+   "new_roof_share": 0.0,
+   "roof_share_before": 0.0,
+   "roof_share_after": 0.0,
+   "first_seen_after": null,
+   "first_seen_before": null,
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0011-C1_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 392.9
+    },
+    "after": {
+     "file": "chips/CHG-0011-C1_after.jpg",
+     "date": "2025-09-12",
+     "sharpness": 1838.0
+    }
+   },
+   "window_m": 344,
+   "seconds": 38
+  },
+  {
+   "unit_id": "CHG-0011-C2",
+   "kind": "zone_cell",
+   "site_id": "CHG-0011",
+   "priority_rank": 11.0,
+   "cells": 1294,
+   "cell_step_m": 7.0,
+   "snapshots": [
+    {
+     "date": "2022-02-19",
+     "release": 11475,
+     "resolution_m": 0.46,
+     "source": "Maxar",
+     "share_of_new_roofs": null,
+     "state": "unclear"
+    },
+    {
+     "date": "2022-08-06",
+     "release": 56102,
+     "resolution_m": 0.31,
+     "source": "Maxar",
+     "share_of_new_roofs": null,
+     "state": "unclear"
+    },
+    {
+     "date": "2023-10-29",
+     "release": 49849,
+     "resolution_m": 0.31,
+     "source": "Maxar",
+     "share_of_new_roofs": 0.0,
+     "state": "absent"
+    },
+    {
+     "date": "2025-03-19",
+     "release": 13192,
+     "resolution_m": 0.31,
+     "source": "Vantor",
+     "share_of_new_roofs": null,
+     "state": "unclear"
+    },
+    {
+     "date": "2025-09-12",
+     "release": 10842,
+     "resolution_m": 0.34,
+     "source": "Vantor",
+     "share_of_new_roofs": 1.0,
+     "state": "present"
+    }
+   ],
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-09-12",
+    "release": 10842,
+    "resolution_m": 0.34,
+    "source": "Vantor"
+   },
+   "status": "earthworks_only",
+   "new_structures": 0,
+   "new_roof_share": 0.0,
+   "roof_share_before": 0.0,
+   "roof_share_after": 0.0,
+   "first_seen_after": null,
+   "first_seen_before": null,
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0011-C2_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 472.1
+    },
+    "after": {
+     "file": "chips/CHG-0011-C2_after.jpg",
+     "date": "2025-09-12",
+     "sharpness": 1794.2
+    }
+   },
+   "window_m": 344,
+   "seconds": 40
+  },
+  {
+   "unit_id": "CHG-0026-C1",
+   "kind": "zone_cell",
+   "site_id": "CHG-0026",
+   "priority_rank": 26.0,
+   "cells": 1296,
+   "cell_step_m": 7.0,
+   "snapshots": [
+    {
+     "date": "2022-02-19",
+     "release": 25982,
+     "resolution_m": 0.46,
+     "source": "Maxar"
+    },
+    {
+     "date": "2023-03-17",
+     "release": 52930,
+     "resolution_m": 0.5,
+     "source": "Maxar"
+    },
+    {
+     "date": "2023-10-05",
+     "release": 49849,
+     "resolution_m": 0.5,
+     "source": "Maxar"
+    },
+    {
+     "date": "2025-03-19",
+     "release": 13192,
+     "resolution_m": 0.31,
+     "source": "Vantor"
+    },
+    {
+     "date": "2025-09-12",
+     "release": 10842,
+     "resolution_m": 0.34,
+     "source": "Vantor"
+    }
+   ],
+   "before": {
+    "date": "2023-10-05",
+    "release": 49849,
+    "resolution_m": 0.5,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-09-12",
+    "release": 10842,
+    "resolution_m": 0.34,
+    "source": "Vantor"
+   },
+   "status": "not_checked_coarse",
+   "new_structures": 0,
+   "new_roof_share": null,
+   "roof_share_before": null,
+   "roof_share_after": null,
+   "first_seen_after": null,
+   "first_seen_before": null,
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0026-C1_before.jpg",
+     "date": "2023-10-05",
+     "sharpness": 19.6
+    },
+    "after": {
+     "file": "chips/CHG-0026-C1_after.jpg",
+     "date": "2025-09-12",
+     "sharpness": 337.5
+    }
+   },
+   "window_m": 344,
+   "seconds": 42
+  },
+  {
+   "unit_id": "CHG-0026-C2",
+   "kind": "zone_cell",
+   "site_id": "CHG-0026",
+   "priority_rank": 26.0,
+   "cells": 1241,
+   "cell_step_m": 7.0,
+   "snapshots": [
+    {
+     "date": "2022-02-19",
+     "release": 25982,
+     "resolution_m": 0.46,
+     "source": "Maxar"
+    },
+    {
+     "date": "2023-03-17",
+     "release": 52930,
+     "resolution_m": 0.5,
+     "source": "Maxar"
+    },
+    {
+     "date": "2023-10-05",
+     "release": 49849,
+     "resolution_m": 0.5,
+     "source": "Maxar"
+    },
+    {
+     "date": "2025-03-19",
+     "release": 13192,
+     "resolution_m": 0.31,
+     "source": "Vantor"
+    },
+    {
+     "date": "2025-09-12",
+     "release": 10842,
+     "resolution_m": 0.34,
+     "source": "Vantor"
+    }
+   ],
+   "before": {
+    "date": "2023-10-05",
+    "release": 49849,
+    "resolution_m": 0.5,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-09-12",
+    "release": 10842,
+    "resolution_m": 0.34,
+    "source": "Vantor"
+   },
+   "status": "not_checked_coarse",
+   "new_structures": 0,
+   "new_roof_share": null,
+   "roof_share_before": null,
+   "roof_share_after": null,
+   "first_seen_after": null,
+   "first_seen_before": null,
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0026-C2_before.jpg",
+     "date": "2023-10-05",
+     "sharpness": 51.2
+    },
+    "after": {
+     "file": "chips/CHG-0026-C2_after.jpg",
+     "date": "2025-09-12",
+     "sharpness": 412.5
+    }
+   },
+   "window_m": 344,
+   "seconds": 41
+  },
+  {
+   "unit_id": "CHG-0028-C1",
+   "kind": "zone_cell",
+   "site_id": "CHG-0028",
+   "priority_rank": 28.0,
+   "cells": 943,
+   "cell_step_m": 7.0,
+   "snapshots": [
+    {
+     "date": "2022-05-17",
+     "release": 45134,
+     "resolution_m": 0.31,
+     "source": "Maxar"
+    },
+    {
+     "date": "2023-03-17",
+     "release": 49849,
+     "resolution_m": 0.5,
+     "source": "Maxar"
+    }
+   ],
+   "before": null,
+   "after": null,
+   "status": "not_checked",
+   "new_structures": 0,
+   "new_roof_share": null,
+   "roof_share_before": null,
+   "roof_share_after": null,
+   "first_seen_after": null,
+   "first_seen_before": null,
+   "chips": {},
+   "seconds": 9
+  },
+  {
+   "unit_id": "CHG-0028-C2",
+   "kind": "zone_cell",
+   "site_id": "CHG-0028",
+   "priority_rank": 28.0,
+   "cells": 666,
+   "cell_step_m": 7.0,
+   "snapshots": [
+    {
+     "date": "2022-05-17",
+     "release": 45134,
+     "resolution_m": 0.31,
+     "source": "Maxar",
+     "share_of_new_roofs": null,
+     "state": "unclear"
+    },
+    {
+     "date": "2023-03-17",
+     "release": 56102,
+     "resolution_m": 0.5,
+     "source": "Maxar",
+     "share_of_new_roofs": 0.0,
+     "state": "absent"
+    },
+    {
+     "date": "2024-06-25",
+     "release": 49849,
+     "resolution_m": 0.46,
+     "source": "Maxar",
+     "share_of_new_roofs": 1.0,
+     "state": "present"
+    }
+   ],
+   "before": {
+    "date": "2023-03-17",
+    "release": 56102,
+    "resolution_m": 0.5,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2024-06-25",
+    "release": 49849,
+    "resolution_m": 0.46,
+    "source": "Maxar"
+   },
+   "status": "earthworks_only",
+   "new_structures": 0,
+   "new_roof_share": 0.0,
+   "roof_share_before": 0.003,
+   "roof_share_after": 0.003,
+   "first_seen_after": null,
+   "first_seen_before": null,
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0028-C2_before.jpg",
+     "date": "2023-03-17",
+     "sharpness": 132.1
+    },
+    "after": {
+     "file": "chips/CHG-0028-C2_after.jpg",
+     "date": "2024-06-25",
+     "sharpness": 132.1
+    }
+   },
+   "window_m": 343,
+   "seconds": 19
+  },
+  {
+   "unit_id": "CHG-0031-C1",
+   "kind": "zone_cell",
+   "site_id": "CHG-0031",
+   "priority_rank": 31.0,
+   "cells": 1232,
+   "cell_step_m": 7.0,
+   "snapshots": [
+    {
+     "date": "2022-02-19",
+     "release": 25982,
+     "resolution_m": 0.46,
+     "source": "Maxar"
+    },
+    {
+     "date": "2023-03-17",
+     "release": 48925,
+     "resolution_m": 0.5,
+     "source": "Maxar"
+    },
+    {
+     "date": "2025-05-25",
+     "release": 22869,
+     "resolution_m": 0.34,
+     "source": "Vantor"
+    },
+    {
+     "date": "2025-09-01",
+     "release": 10842,
+     "resolution_m": 0.34,
+     "source": "Vantor"
+    }
+   ],
+   "before": {
+    "date": "2023-03-17",
+    "release": 48925,
+    "resolution_m": 0.5,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-09-01",
+    "release": 10842,
+    "resolution_m": 0.34,
+    "source": "Vantor"
+   },
+   "status": "not_checked_coarse",
+   "new_structures": 0,
+   "new_roof_share": null,
+   "roof_share_before": null,
+   "roof_share_after": null,
+   "first_seen_after": null,
+   "first_seen_before": null,
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0031-C1_before.jpg",
+     "date": "2023-03-17",
+     "sharpness": 27.5
+    },
+    "after": {
+     "file": "chips/CHG-0031-C1_after.jpg",
+     "date": "2025-09-01",
+     "sharpness": 21.6
+    }
+   },
+   "window_m": 344,
+   "seconds": 44
+  },
+  {
+   "unit_id": "CHG-0031-C2",
+   "kind": "zone_cell",
+   "site_id": "CHG-0031",
+   "priority_rank": 31.0,
+   "cells": 1240,
+   "cell_step_m": 7.0,
+   "snapshots": [
+    {
+     "date": "2022-02-19",
+     "release": 25982,
+     "resolution_m": 0.46,
+     "source": "Maxar"
+    },
+    {
+     "date": "2023-03-17",
+     "release": 48925,
+     "resolution_m": 0.5,
+     "source": "Maxar"
+    },
+    {
+     "date": "2025-05-25",
+     "release": 22869,
+     "resolution_m": 0.34,
+     "source": "Vantor"
+    },
+    {
+     "date": "2025-09-01",
+     "release": 10842,
+     "resolution_m": 0.34,
+     "source": "Vantor"
+    }
+   ],
+   "before": {
+    "date": "2023-03-17",
+    "release": 48925,
+    "resolution_m": 0.5,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-09-01",
+    "release": 10842,
+    "resolution_m": 0.34,
+    "source": "Vantor"
+   },
+   "status": "not_checked_coarse",
+   "new_structures": 0,
+   "new_roof_share": null,
+   "roof_share_before": null,
+   "roof_share_after": null,
+   "first_seen_after": null,
+   "first_seen_before": null,
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0031-C2_before.jpg",
+     "date": "2023-03-17",
+     "sharpness": 20.6
+    },
+    "after": {
+     "file": "chips/CHG-0031-C2_after.jpg",
+     "date": "2025-09-01",
+     "sharpness": 10.7
+    }
+   },
+   "window_m": 344,
+   "seconds": 40
+  },
+  {
+   "unit_id": "DEV-01",
+   "kind": "dev_point",
+   "site_id": null,
+   "priority_rank": null,
+   "cells": 160,
+   "cell_step_m": 7.0,
+   "snapshots": [
+    {
+     "date": "2022-02-19",
+     "release": 25982,
+     "resolution_m": 0.46,
+     "source": "Maxar"
+    },
+    {
+     "date": "2023-03-17",
+     "release": 52930,
+     "resolution_m": 0.5,
+     "source": "Maxar"
+    },
+    {
+     "date": "2023-10-05",
+     "release": 48925,
+     "resolution_m": 0.5,
+     "source": "Maxar"
+    },
+    {
+     "date": "2025-05-25",
+     "release": 22869,
+     "resolution_m": 0.34,
+     "source": "Vantor"
+    },
+    {
+     "date": "2025-09-01",
+     "release": 10842,
+     "resolution_m": 0.34,
+     "source": "Vantor"
+    }
+   ],
+   "before": {
+    "date": "2023-10-05",
+    "release": 48925,
+    "resolution_m": 0.5,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-09-01",
+    "release": 10842,
+    "resolution_m": 0.34,
+    "source": "Vantor"
+   },
+   "status": "not_checked_coarse",
+   "new_structures": 0,
+   "new_roof_share": null,
+   "roof_share_before": null,
+   "roof_share_after": null,
+   "first_seen_after": null,
+   "first_seen_before": null,
+   "chips": {
+    "before": {
+     "file": "chips/DEV-01_before.jpg",
+     "date": "2023-10-05",
+     "sharpness": 53.6
+    },
+    "after": {
+     "file": "chips/DEV-01_after.jpg",
+     "date": "2025-09-01",
+     "sharpness": 51.3
+    }
+   },
+   "window_m": 155,
+   "seconds": 35
+  },
+  {
+   "unit_id": "DEV-02",
+   "kind": "dev_point",
+   "site_id": null,
+   "priority_rank": null,
+   "cells": 159,
+   "cell_step_m": 7.0,
+   "snapshots": [
+    {
+     "date": "2022-02-19",
+     "release": 25982,
+     "resolution_m": 0.46,
+     "source": "Maxar"
+    },
+    {
+     "date": "2023-03-17",
+     "release": 52930,
+     "resolution_m": 0.5,
+     "source": "Maxar"
+    },
+    {
+     "date": "2023-10-05",
+     "release": 48925,
+     "resolution_m": 0.5,
+     "source": "Maxar"
+    },
+    {
+     "date": "2025-05-25",
+     "release": 22869,
+     "resolution_m": 0.34,
+     "source": "Vantor"
+    },
+    {
+     "date": "2025-09-01",
+     "release": 10842,
+     "resolution_m": 0.34,
+     "source": "Vantor"
+    }
+   ],
+   "before": {
+    "date": "2023-10-05",
+    "release": 48925,
+    "resolution_m": 0.5,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-09-01",
+    "release": 10842,
+    "resolution_m": 0.34,
+    "source": "Vantor"
+   },
+   "status": "not_checked_coarse",
+   "new_structures": 0,
+   "new_roof_share": null,
+   "roof_share_before": null,
+   "roof_share_after": null,
+   "first_seen_after": null,
+   "first_seen_before": null,
+   "chips": {
+    "before": {
+     "file": "chips/DEV-02_before.jpg",
+     "date": "2023-10-05",
+     "sharpness": 137.2
+    },
+    "after": {
+     "file": "chips/DEV-02_after.jpg",
+     "date": "2025-09-01",
+     "sharpness": 32.2
+    }
+   },
+   "window_m": 155,
+   "seconds": 30
+  },
+  {
+   "unit_id": "DEV-03",
+   "kind": "dev_point",
+   "site_id": null,
+   "priority_rank": null,
+   "cells": 160,
+   "cell_step_m": 7.0,
+   "snapshots": [
+    {
+     "date": "2022-02-19",
+     "release": 25982,
+     "resolution_m": 0.46,
+     "source": "Maxar"
+    },
+    {
+     "date": "2023-03-17",
+     "release": 48925,
+     "resolution_m": 0.5,
+     "source": "Maxar"
+    },
+    {
+     "date": "2025-05-25",
+     "release": 22869,
+     "resolution_m": 0.34,
+     "source": "Vantor"
+    },
+    {
+     "date": "2025-09-01",
+     "release": 10842,
+     "resolution_m": 0.34,
+     "source": "Vantor"
+    }
+   ],
+   "before": {
+    "date": "2023-03-17",
+    "release": 48925,
+    "resolution_m": 0.5,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-09-01",
+    "release": 10842,
+    "resolution_m": 0.34,
+    "source": "Vantor"
+   },
+   "status": "not_checked_coarse",
+   "new_structures": 0,
+   "new_roof_share": null,
+   "roof_share_before": null,
+   "roof_share_after": null,
+   "first_seen_after": null,
+   "first_seen_before": null,
+   "chips": {
+    "before": {
+     "file": "chips/DEV-03_before.jpg",
+     "date": "2023-03-17",
+     "sharpness": 12.0
+    },
+    "after": {
+     "file": "chips/DEV-03_after.jpg",
+     "date": "2025-09-01",
+     "sharpness": 21.3
+    }
+   },
+   "window_m": 155,
+   "seconds": 42
+  },
+  {
+   "unit_id": "DEV-04",
+   "kind": "dev_point",
+   "site_id": null,
+   "priority_rank": null,
+   "cells": 159,
+   "cell_step_m": 7.0,
+   "snapshots": [
+    {
+     "date": "2022-02-19",
+     "release": 11475,
+     "resolution_m": 0.46,
+     "source": "Maxar",
+     "share_of_new_roofs": null,
+     "state": "unclear"
+    },
+    {
+     "date": "2022-08-06",
+     "release": 56102,
+     "resolution_m": 0.31,
+     "source": "Maxar",
+     "share_of_new_roofs": null,
+     "state": "unclear"
+    },
+    {
+     "date": "2023-10-29",
+     "release": 49849,
+     "resolution_m": 0.31,
+     "source": "Maxar",
+     "share_of_new_roofs": 0.0,
+     "state": "absent"
+    },
+    {
+     "date": "2025-03-19",
+     "release": 13192,
+     "resolution_m": 0.31,
+     "source": "Vantor",
+     "share_of_new_roofs": null,
+     "state": "unclear"
+    },
+    {
+     "date": "2025-09-12",
+     "release": 10842,
+     "resolution_m": 0.34,
+     "source": "Vantor",
+     "share_of_new_roofs": 1.0,
+     "state": "present"
+    }
+   ],
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-09-12",
+    "release": 10842,
+    "resolution_m": 0.34,
+    "source": "Vantor"
+   },
+   "status": "no_structure_visible",
+   "new_structures": 0,
+   "new_roof_share": 0.0,
+   "roof_share_before": 0.0,
+   "roof_share_after": 0.0,
+   "first_seen_after": null,
+   "first_seen_before": null,
+   "chips": {
+    "before": {
+     "file": "chips/DEV-04_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 2731.7
+    },
+    "after": {
+     "file": "chips/DEV-04_after.jpg",
+     "date": "2025-09-12",
+     "sharpness": 520.3
+    }
+   },
+   "window_m": 155,
+   "seconds": 28
+  },
+  {
+   "unit_id": "DEV-05",
+   "kind": "dev_point",
+   "site_id": null,
+   "priority_rank": null,
+   "cells": 159,
+   "cell_step_m": 7.0,
+   "snapshots": [
+    {
+     "date": "2022-02-19",
+     "release": 11475,
+     "resolution_m": 0.46,
+     "source": "Maxar",
+     "share_of_new_roofs": 0.429,
+     "state": "unclear"
+    },
+    {
+     "date": "2023-02-04",
+     "release": 56102,
+     "resolution_m": 0.5,
+     "source": "Maxar",
+     "share_of_new_roofs": 0.0,
+     "state": "absent"
+    },
+    {
+     "date": "2023-10-29",
+     "release": 49849,
+     "resolution_m": 0.31,
+     "source": "Maxar",
+     "share_of_new_roofs": 0.0,
+     "state": "absent"
+    },
+    {
+     "date": "2025-04-10",
+     "release": 13192,
+     "resolution_m": 0.5,
+     "source": "Vantor",
+     "share_of_new_roofs": 0.429,
+     "state": "unclear"
+    },
+    {
+     "date": "2025-11-02",
+     "release": 10842,
+     "resolution_m": 0.5,
+     "source": "Vantor",
+     "share_of_new_roofs": 1.0,
+     "state": "present"
+    }
+   ],
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-11-02",
+    "release": 10842,
+    "resolution_m": 0.5,
+    "source": "Vantor"
+   },
+   "status": "new_structures",
+   "new_structures": 2,
+   "new_roof_share": 0.044,
+   "roof_share_before": 0.075,
+   "roof_share_after": 0.101,
+   "first_seen_after": "2023-10-29",
+   "first_seen_before": "2025-11-02",
+   "chips": {
+    "before": {
+     "file": "chips/DEV-05_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 1294.1
+    },
+    "after": {
+     "file": "chips/DEV-05_after.jpg",
+     "date": "2025-11-02",
+     "sharpness": 3509.9
+    }
+   },
+   "window_m": 155,
+   "seconds": 30
+  },
+  {
+   "unit_id": "DEV-06",
+   "kind": "dev_point",
+   "site_id": null,
+   "priority_rank": null,
+   "cells": 160,
+   "cell_step_m": 7.0,
+   "snapshots": [
+    {
+     "date": "2022-02-19",
+     "release": 25982,
+     "resolution_m": 0.46,
+     "source": "Maxar"
+    },
+    {
+     "date": "2023-03-17",
+     "release": 48925,
+     "resolution_m": 0.5,
+     "source": "Maxar"
+    },
+    {
+     "date": "2025-05-25",
+     "release": 22869,
+     "resolution_m": 0.34,
+     "source": "Vantor"
+    },
+    {
+     "date": "2025-09-01",
+     "release": 10842,
+     "resolution_m": 0.34,
+     "source": "Vantor"
+    }
+   ],
+   "before": {
+    "date": "2023-03-17",
+    "release": 48925,
+    "resolution_m": 0.5,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-09-01",
+    "release": 10842,
+    "resolution_m": 0.34,
+    "source": "Vantor"
+   },
+   "status": "not_checked_coarse",
+   "new_structures": 0,
+   "new_roof_share": null,
+   "roof_share_before": null,
+   "roof_share_after": null,
+   "first_seen_after": null,
+   "first_seen_before": null,
+   "chips": {
+    "before": {
+     "file": "chips/DEV-06_before.jpg",
+     "date": "2023-03-17",
+     "sharpness": 238.8
+    },
+    "after": {
+     "file": "chips/DEV-06_after.jpg",
+     "date": "2025-09-01",
+     "sharpness": 123.3
+    }
+   },
+   "window_m": 155,
+   "seconds": 35
+  },
+  {
+   "unit_id": "DEV-07",
+   "kind": "dev_point",
+   "site_id": null,
+   "priority_rank": null,
+   "cells": 159,
+   "cell_step_m": 7.0,
+   "snapshots": [
+    {
+     "date": "2022-02-19",
+     "release": 11475,
+     "resolution_m": 0.46,
+     "source": "Maxar",
+     "share_of_new_roofs": null,
+     "state": "unclear"
+    },
+    {
+     "date": "2022-11-10",
+     "release": 56102,
+     "resolution_m": 0.46,
+     "source": "Maxar",
+     "share_of_new_roofs": null,
+     "state": "unclear"
+    },
+    {
+     "date": "2023-10-29",
+     "release": 49849,
+     "resolution_m": 0.31,
+     "source": "Maxar",
+     "share_of_new_roofs": 0.0,
+     "state": "absent"
+    },
+    {
+     "date": "2025-03-18",
+     "release": 13192,
+     "resolution_m": 0.46,
+     "source": "Vantor",
+     "share_of_new_roofs": null,
+     "state": "unclear"
+    },
+    {
+     "date": "2025-09-12",
+     "release": 10842,
+     "resolution_m": 0.34,
+     "source": "Vantor",
+     "share_of_new_roofs": 1.0,
+     "state": "present"
+    }
+   ],
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-09-12",
+    "release": 10842,
+    "resolution_m": 0.34,
+    "source": "Vantor"
+   },
+   "status": "no_structure_visible",
+   "new_structures": 0,
+   "new_roof_share": 0.0,
+   "roof_share_before": 0.0,
+   "roof_share_after": 0.0,
+   "first_seen_after": null,
+   "first_seen_before": null,
+   "chips": {
+    "before": {
+     "file": "chips/DEV-07_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 3361.8
+    },
+    "after": {
+     "file": "chips/DEV-07_after.jpg",
+     "date": "2025-09-12",
+     "sharpness": 334.5
+    }
+   },
+   "window_m": 155,
+   "seconds": 44
+  },
+  {
+   "unit_id": "DEV-08",
+   "kind": "dev_point",
+   "site_id": null,
+   "priority_rank": null,
+   "cells": 160,
+   "cell_step_m": 7.0,
+   "snapshots": [
+    {
+     "date": "2022-05-17",
+     "release": 45134,
+     "resolution_m": 0.31,
+     "source": "Maxar",
+     "share_of_new_roofs": null,
+     "state": "unclear"
+    },
+    {
+     "date": "2023-03-17",
+     "release": 56102,
+     "resolution_m": 0.5,
+     "source": "Maxar",
+     "share_of_new_roofs": 0.0,
+     "state": "absent"
+    },
+    {
+     "date": "2024-06-25",
+     "release": 49849,
+     "resolution_m": 0.46,
+     "source": "Maxar",
+     "share_of_new_roofs": 1.0,
+     "state": "present"
+    }
+   ],
+   "before": {
+    "date": "2023-03-17",
+    "release": 56102,
+    "resolution_m": 0.5,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2024-06-25",
+    "release": 49849,
+    "resolution_m": 0.46,
+    "source": "Maxar"
+   },
+   "status": "existing_structures",
+   "new_structures": 0,
+   "new_roof_share": 0.0,
+   "roof_share_before": 0.069,
+   "roof_share_after": 0.069,
+   "first_seen_after": null,
+   "first_seen_before": null,
+   "chips": {
+    "before": {
+     "file": "chips/DEV-08_before.jpg",
+     "date": "2023-03-17",
+     "sharpness": 260.9
+    },
+    "after": {
+     "file": "chips/DEV-08_after.jpg",
+     "date": "2024-06-25",
+     "sharpness": 260.9
+    }
+   },
+   "window_m": 155,
+   "seconds": 12
+  }
+ ]
+}
