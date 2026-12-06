@@ -168,7 +168,8 @@
   .col.right { right: calc(var(--fi) + var(--pad)); width: var(--rw); }
   .brand { display: flex; align-items: center; gap: 11px; margin-top: 6px; }
   .brand img { width: 38px; height: 38px; flex: none; }
-  .brand b { font: 500 20px/1 var(--mono); letter-spacing: .3em; color: #fff; white-space: nowrap; }
+  .brand b { font: 700 19px/1 Inter, system-ui, sans-serif; letter-spacing: .16em; color: #fff; white-space: nowrap; min-width: 0; }
+  .brand b span { font-weight: 500; }
   .brand b span { color: var(--accent); }
   h1 { margin: 14px 0 0; font: 600 15px/1.25 var(--sans); color: #fff; }
   .aoi { margin-top: 5px; font: 10.5px/1.6 var(--mono); letter-spacing: .08em; color: var(--ink-2); text-transform: uppercase; }
@@ -292,7 +293,7 @@
   @media (max-width: 1440px) {
     :root { --fi: 10px; --pad: 12px; --lw: 244px; --rw: 330px; --gap: 12px; }
     .frame::before, .frame::after { display: none; }
-    .brand b { font-size: 18px; } .brand img { width: 34px; height: 34px; }
+    .brand b { font-size: 17px; letter-spacing: .12em; } .brand img { width: 34px; height: 34px; }
     .pop { left: calc(var(--fi) + var(--pad)); right: calc(var(--fi) + var(--pad)); max-width: 1040px; margin: 0 auto; }
   }
   /* Tablets and phones: map on top, queue and controls below, the page scrolls. */
