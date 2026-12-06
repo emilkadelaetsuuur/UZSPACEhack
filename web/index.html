@@ -369,6 +369,7 @@
       <span class="micro">For developers, GIS and insurers</span>
       <button class="btn" type="button" data-pop="market" id="marketBtn" hidden>Market view <span id="marketSum">growth 2023 → 2025</span></button>
       <button class="btn" type="button" data-pop="api" id="apiBtn" hidden>Data API <span>static JSON · GeoJSON · v1</span></button>
+      <a class="btn" href="concept.html" style="text-decoration:none">Plan on the ground <span>concept demo · 3D</span></a>
     </div>
     <div class="foot" id="foot">Contains modified Copernicus Sentinel data [2023, 2025]. Sentinel-2B L2A, 2023-08-17 and 2025-08-16, orbit R034, tile 42TWL. Roads: © OpenStreetMap contributors, ODbL (context only). Sub-metre pairs: Esri World Imagery Wayback (Maxar, Vantor, Earthstar Geographics). <span id="repo"></span></div>
   </div>
@@ -1187,7 +1188,7 @@ function renderCard() {
   }).join('');
   const gs = groundSay(p);
   $('card').innerHTML = `
-    <div class="ctitle"><div><h2>${p.site_id}</h2><p>Rank ${fmt(p.priority_rank)} of ${fmt(state.sites.length)} · score ${p.score.toFixed(2)}</p></div><span class="badge">requires_review</span></div>
+    <div class="ctitle"><div><h2>${p.site_id}</h2><p>Rank ${fmt(p.priority_rank)} of ${fmt(state.sites.length)} · score ${p.score.toFixed(2)} · <a href="concept.html?site=${p.site_id}" title="Concept demo: a made-up building plan on this site, in 3D">plan a building here (demo)</a></p></div><span class="badge">requires_review</span></div>
     ${s2Pair(p.site_id)}
     <dl class="kv sum">
       <dt>Change</dt><dd>${TYPES[p.change_type]}${p.scale === 'zone' ? ' <span class="smt zone">ZONE</span>' : ''}<span class="gl">${TYPE_HOW[p.change_type]}</span></dd>

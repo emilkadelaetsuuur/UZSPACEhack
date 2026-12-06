@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GOD EYE · Concept demo: a planned building on the ground</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<style>
+  :root { --bg: #0b0d10; --panel: #111418; --line: #262c33; --fg: #eef1f4; --mut: #8d99a6; --plan: #ffd60a; --site: #57e77d; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--fg); font: 14px/1.45 Inter, system-ui, sans-serif; }
+  #map { position: fixed; inset: 0; }
+  .panel { position: fixed; top: 12px; left: 12px; bottom: 12px; width: 340px; overflow-y: auto; background: rgba(17, 20, 24, .94);
+    border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; z-index: 2; }
+  .brand { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .brand b { font: 700 15px/1 Inter, sans-serif; letter-spacing: .12em; }
+  .brand a { color: var(--mut); font-size: 12px; text-decoration: none; }
+  .brand a:hover { color: var(--fg); }
+  h1 { font-size: 17px; margin: 10px 0 4px; }
+  .demo { border: 1px dashed var(--plan); color: var(--plan); border-radius: 6px; padding: 7px 9px; font-size: 12px; margin: 8px 0 12px; }
+  .lab { font: 500 10.5px/1 'JetBrains Mono', monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--mut); margin: 14px 0 6px; }
+  .row { display: flex; gap: 6px; flex-wrap: wrap; }
+  button, .file { background: #1a1f25; color: var(--fg); border: 1px solid var(--line); border-radius: 6px; padding: 7px 10px; font: inherit; font-size: 13px; cursor: pointer; }
+  button[aria-pressed="true"] { background: var(--fg); color: #0b0d10; border-color: var(--fg); }
+  button:hover, .file:hover { border-color: #4a545e; }
+  input[type="text"] { background: #0b0d10; color: var(--fg); border: 1px solid var(--line); border-radius: 6px; padding: 7px 9px; font: 13px 'JetBrains Mono', monospace; width: 120px; }
+  input[type="range"] { width: 100%; accent-color: var(--plan); }
+  .sl { display: grid; grid-template-columns: 70px 1fr 44px; align-items: center; gap: 8px; font-size: 13px; color: var(--mut); }
+  .sl output { color: var(--fg); text-align: right; font-family: 'JetBrains Mono', monospace; font-size: 12px; }
+  .hint { color: var(--mut); font-size: 12.5px; margin: 6px 0 0; }
+  .facts { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; font-size: 13px; }
+  .facts span:nth-child(even) { text-align: right; font-family: 'JetBrains Mono', monospace; }
+  .key { display: inline-block; width: 14px; height: 3px; vertical-align: middle; margin-right: 6px; }
+  ul { margin: 6px 0 0; padding-left: 18px; color: #cfd5db; font-size: 13px; }
+  li { margin: 4px 0; }
+  .file input { display: none; }
+  .err { color: #ff8a80; font-size: 12px; }
+  .maplibregl-ctrl-attrib { font-size: 10px; }
+  @media (max-width: 700px) { .panel { top: auto; left: 8px; right: 8px; width: auto; height: 46vh; } }
+</style>
+</head>
+<body>
+<div id="map"></div>
+<aside class="panel">
+  <div class="brand"><b>GOD EYE</b><a href="index.html">← Review map</a></div>
+  <h1>A planned building on the real ground</h1>
+  <div class="demo"><b>Concept demo.</b> The building plans here are made up for the demo: no real project, permit, developer or owner. Nothing on this page is part of the review queue or its numbers.</div>
+
+  <div class="lab">1 · Place</div>
+  <div class="row"><input type="text" id="siteId" value="CHG-0027" aria-label="Site id"><button type="button" id="openSite">Open site</button></div>
+  <p class="hint">The <span class="key" style="background:var(--site)"></span>green outline is the change GOD EYE found between Aug 2023 and Aug 2025. Click the map to put the plan anywhere.</p>
+
+  <div class="lab">2 · Plan from the developer (demo)</div>
+  <div class="row" id="plans"></div>
+  <div class="row" style="margin-top:6px"><label class="file">Upload a plan (GeoJSON)<input type="file" id="upload" accept=".json,.geojson"></label></div>
+  <div id="upErr" class="err"></div>
+
+  <div class="lab">3 · Adjust</div>
+  <div class="sl"><span>Floors</span><input type="range" id="floors" min="1" max="16" value="2"><output id="floorsV">2</output></div>
+  <div class="sl"><span>Rotate</span><input type="range" id="rot" min="0" max="179" value="0"><output id="rotV">0°</output></div>
+  <div class="row" style="margin-top:8px"><button type="button" id="view3d" aria-pressed="true">3D view</button><button type="button" id="view2d" aria-pressed="false">From above</button></div>
+
+  <div class="lab">Plan against what the satellite saw</div>
+  <div class="facts" id="facts"></div>
+  <p class="hint"><span class="key" style="background:var(--plan)"></span>yellow: the plan's footprint on the ground.</p>
+
+  <div class="lab">How this could pay (idea)</div>
+  <ul>
+    <li><b>Developers</b>: show buyers and investors the planned building on the real plot, before the first brick.</li>
+    <li><b>The city</b>: the approved plan is uploaded once; every new satellite image is compared with it, and construction outside the approved outline goes to the review queue.</li>
+    <li><b>Pricing</b>: per project for developers, per area and month for the city.</li>
+  </ul>
+  <p class="hint">Imagery: Esri World Imagery, current, not dated. Outline: GOD EYE, Sentinel-2.</p>
+</aside>
+
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="https://unpkg.com/@turf/turf@7.1.0/turf.min.js"></script>
+<script>
+'use strict';
+const $ = (id) => document.getElementById(id);
+const API = '../api/v1/';
+const FLOOR = 3.2;   // metres per floor (demo)
+// demo plans in local metres (x east, y north, centred on 0,0); each polygon is one building part
+const PLANS = {
+  house: { label: 'House', floors: 2, zoom: 18.6, parts: [[[-6, -5], [6, -5], [6, 1], [1, 1], [1, 5], [-6, 5]]] },
+  town: { label: 'Townhouses', floors: 3, zoom: 18.3, parts: [0, 1, 2, 3].map((i) => { const x = -16 + i * 8, d = i % 2 ? 1 : 0; return [[x, -5 + d], [x + 8, -5 + d], [x + 8, 5 + d], [x, 5 + d]]; }) },
+  block: { label: 'Apartment block', floors: 9, zoom: 17.7, parts: [[[-30, -7.5], [30, -7.5], [30, 7.5], [-30, 7.5]]] },
+  campus: { label: 'Block + wing', floors: 12, zoom: 17.5, parts: [[[-24, -7.5], [24, -7.5], [24, 7.5], [-24, 7.5]], [[9, 7.5], [24, 7.5], [24, 37.5], [9, 37.5]]] },
+};
+const st = { plan: 'house', center: null, rot: 0, floors: 2, site: null, upload: null };
+
+const map = new maplibregl.Map({
+  container: 'map', center: [69.374, 41.345], zoom: 17, pitch: 60, bearing: -25, maxPitch: 75,
+  style: { version: 8,
+    sources: { esri: { type: 'raster', tileSize: 256, maxzoom: 19,
+      tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],
+      attribution: 'Imagery © Esri, Maxar, Earthstar Geographics · Concept demo by GOD EYE' } },
+    layers: [{ id: 'esri', type: 'raster', source: 'esri' }] },
+});
+map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'bottom-right');
+
+function toLngLat([x, y]) {
+  const a = st.rot * Math.PI / 180, c = Math.cos(a), s = Math.sin(a);
+  const xr = x * c - y * s, yr = x * s + y * c, [lon, lat] = st.center;
+  return [lon + xr / (111320 * Math.cos(lat * Math.PI / 180)), lat + yr / 110540];
+}
+function footprint() {   // array of GeoJSON polygons on the ground
+  if (st.upload) return st.upload;
+  return PLANS[st.plan].parts.map((ring) => { const r = ring.map(toLngLat); return turf.polygon([[...r, r[0]]]); });
+}
+function render() {
+  if (!st.center || !map.getSource('plan')) return;
+  const fp = footprint(), floors = [];
+  fp.forEach((poly) => {
+    for (let i = 0; i < st.floors; i++) floors.push(turf.feature(poly.geometry, { base: i * FLOOR, top: i * FLOOR + FLOOR - 0.25, c: i % 2 ? '#d9d5cc' : '#ece9e2' }));
+    floors.push(turf.feature(poly.geometry, { base: st.floors * FLOOR - 0.25, top: st.floors * FLOOR + 0.35, c: '#5b6168' }));
+  });
+  map.getSource('plan').setData(turf.featureCollection(floors));
+  map.getSource('foot').setData(turf.featureCollection(fp));
+  facts(fp);
+}
+function facts(fp) {
+  const area = fp.reduce((s, p) => s + turf.area(p), 0);
+  let inside = null;
+  if (st.site) {
+    inside = 0;
+    fp.forEach((p) => { const x = turf.intersect(turf.featureCollection([p, st.site])); if (x) inside += turf.area(x); });
+  }
+  const fmt = (n) => Math.round(n).toLocaleString('en-US');
+  const rows = [['Footprint', `${fmt(area)} m²`], ['Floors × height', `${st.floors} × ${FLOOR} m = ${(st.floors * FLOOR).toFixed(1)} m`],
+    ['Floor area (gross)', `${fmt(area * st.floors)} m²`]];
+  if (st.site) {
+    rows.push(['Site found by GOD EYE', `${st.site.properties.site_id}`]);
+    rows.push(['Plan inside the changed area', `${Math.round(inside / area * 100)}%`]);
+    rows.push(['Plan outside it', `${fmt(area - inside)} m²`]);
+  }
+  $('facts').innerHTML = rows.map(([a, b]) => `<span>${a}</span><span>${b}</span>`).join('');
+}
+function planButtons() {
+  $('plans').innerHTML = Object.entries(PLANS).map(([k, p]) => `<button type="button" data-plan="${k}" aria-pressed="${!st.upload && k === st.plan}">${p.label} · ${p.floors} fl.</button>`).join('');
+  document.querySelectorAll('[data-plan]').forEach((b) => b.addEventListener('click', () => {
+    st.plan = b.dataset.plan; st.upload = null; st.floors = PLANS[st.plan].floors; $('floors').value = st.floors; $('floorsV').value = st.floors;
+    $('upErr').textContent = ''; planButtons(); render();
+    if (st.center) map.easeTo({ center: st.center, zoom: PLANS[st.plan].zoom });
+  }));
+}
+async function openSite(id) {
+  id = id.trim().toUpperCase();
+  try {
+    const r = await fetch(`${API}sites/${encodeURIComponent(id)}.json`);
+    if (!r.ok) throw new Error('not found');
+    const f = await r.json();
+    st.site = f;
+    map.getSource('site').setData(f);
+    st.center = [f.properties.lon, f.properties.lat];   // the queue's point for the site, inside it
+    map.jumpTo({ center: st.center, zoom: PLANS[st.plan].zoom });
+    history.replaceState(null, '', `?site=${id}`);
+    render();
+  } catch (e) { $('facts').innerHTML = `<span class="err">No site ${id.replace(/[<>&"]/g, '')}</span><span></span>`; }
+}
+$('openSite').addEventListener('click', () => openSite($('siteId').value));
+$('siteId').addEventListener('keydown', (e) => { if (e.key === 'Enter') openSite($('siteId').value); });
+$('floors').addEventListener('input', (e) => { st.floors = +e.target.value; $('floorsV').value = st.floors; render(); });
+$('rot').addEventListener('input', (e) => { st.rot = +e.target.value; $('rotV').value = st.rot + '°'; if (!st.upload) render(); });
+$('view3d').addEventListener('click', () => { map.easeTo({ pitch: 60, bearing: -25 }); $('view3d').setAttribute('aria-pressed', 'true'); $('view2d').setAttribute('aria-pressed', 'false'); });
+$('view2d').addEventListener('click', () => { map.easeTo({ pitch: 0, bearing: 0 }); $('view2d').setAttribute('aria-pressed', 'true'); $('view3d').setAttribute('aria-pressed', 'false'); });
+$('upload').addEventListener('change', async (e) => {
+  const file = e.target.files[0]; if (!file) return;
+  try {
+    const g = JSON.parse(await file.text());
+    const polys = [];
+    turf.flattenEach(g, (f) => { if (f.geometry && f.geometry.type === 'Polygon') polys.push(turf.polygon(f.geometry.coordinates)); });
+    if (!polys.length) throw new Error('no polygon');
+    st.upload = polys; st.center = turf.centroid(turf.featureCollection(polys)).geometry.coordinates;
+    $('upErr').textContent = ''; planButtons(); map.jumpTo({ center: st.center }); render();
+  } catch (err) { $('upErr').textContent = 'Could not read the file: a GeoJSON polygon in longitude/latitude is expected.'; }
+});
+map.on('click', (e) => { if (st.upload) return; st.center = [e.lngLat.lng, e.lngLat.lat]; render(); });
+let ready = false;
+function init() {
+  if (ready || !map.isStyleLoaded()) return;
+  ready = true;
+  map.addSource('site', { type: 'geojson', data: turf.featureCollection([]) });
+  map.addSource('foot', { type: 'geojson', data: turf.featureCollection([]) });
+  map.addSource('plan', { type: 'geojson', data: turf.featureCollection([]) });
+  map.addLayer({ id: 'site-fill', type: 'fill', source: 'site', paint: { 'fill-color': '#57e77d', 'fill-opacity': 0.08 } });
+  map.addLayer({ id: 'site-casing', type: 'line', source: 'site', paint: { 'line-color': '#000', 'line-width': 5, 'line-opacity': 0.6 } });
+  map.addLayer({ id: 'site-line', type: 'line', source: 'site', paint: { 'line-color': '#57e77d', 'line-width': 2.5 } });
+  map.addLayer({ id: 'foot-line', type: 'line', source: 'foot', paint: { 'line-color': '#ffd60a', 'line-width': 2, 'line-dasharray': [2, 1] } });
+  map.addLayer({ id: 'plan-3d', type: 'fill-extrusion', source: 'plan', paint: {
+    'fill-extrusion-color': ['get', 'c'], 'fill-extrusion-base': ['get', 'base'], 'fill-extrusion-height': ['get', 'top'],
+    'fill-extrusion-opacity': 0.95, 'fill-extrusion-vertical-gradient': true } });
+  planButtons();
+  const id = new URLSearchParams(location.search).get('site') || 'CHG-0027';
+  $('siteId').value = id;
+  openSite(id);
+}
+map.on('styledata', init);   // the style is inline: start as soon as it is parsed, not after every tile has loaded
+map.on('load', init);
+</script>
+</body>
+</html>

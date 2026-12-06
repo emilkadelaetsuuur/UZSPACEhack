@@ -487,6 +487,12 @@ These two are built on top of the core task for developers, investors, GIS compa
 
 [`newtashkent/api_client.py`](newtashkent/api_client.py) (standard library only) answers the insurer's question "which candidate sites lie within R metres of this point?": `python newtashkent/api_client.py 41.3244 69.4289 500`. On that example it returns 19 sites within 500 m, nearest first; the point lies inside CHG-0006. The `hires_*` fields derive from Esri World Imagery Wayback, whose terms apply to their use.
 
+**Concept demo: a planned building on the ground** ([`web/concept.html`](web/concept.html), linked from the map and from every site card). A sketch of how the project could be paid for, not part of the analysis. It puts a building plan in 3D on the current Esri imagery of a chosen site (MapLibre GL, Turf), with floors and rotation. It then reports the footprint and how much of it lies inside the change GOD EYE found. The four plans are made up for the demo; there is no real project, permit, developer or owner. A plan can also be uploaded as a GeoJSON polygon. The idea behind it:
+- a developer shows buyers the planned building on the real plot;
+- a city uploads the approved outline once, and construction outside it on later images goes to the review queue.
+
+Nothing on that page changes a site, the queue or any figure.
+
 ### 6.2 AI note: local vision-language model (not evidence)
 
 A second opinion on the sub-metre pair, built and run by the team, shown in the site card as **AI note (local VLM, not evidence)** and as an **AI disagrees** filter above the queue. It never detects changes, never removes a site and never changes `confidence`, `priority_rank` or `status = requires_review`.

@@ -19,6 +19,7 @@
 /web/*
 !/web/index.html
 !/web/logo-mark.svg
+!/web/concept.html
 
 # Tuning by-products and caches
 outputs/dev_quicklook.png
