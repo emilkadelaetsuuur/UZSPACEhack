@@ -161,6 +161,8 @@
   .seg { display: flex; border: 1px solid var(--hair-2); border-radius: 7px; background: rgba(0, 0, 0, .82); padding: 3px; gap: 2px; }
   .seg button { height: 24px; padding: 0 10px; border: 0; border-radius: 4px; background: none; color: var(--ink-2); font: 500 10.5px var(--mono); letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; }
   .seg button:hover { color: #fff; }
+  .seg #go3d { color: var(--ring); }
+  .seg #go3d:hover { color: #fff; }
   .seg button[aria-pressed="true"] { background: var(--paper); color: var(--paper-ink); font-weight: 700; }
 
   .col { position: fixed; z-index: 5; top: calc(var(--fi) + 18px); bottom: calc(var(--fi) + 18px); display: flex; flex-direction: column; min-height: 0; }
@@ -332,6 +334,7 @@
     <div class="seg s2" role="group" aria-label="Image under the sites" title="Photo: true colour. Ground cover: the detection rule's surface classes laid over the photo of the same date">
       <span class="lbl">Show</span><button type="button" data-img="photo" aria-pressed="true">Photo</button><button type="button" data-img="ground" aria-pressed="false">Ground cover</button><button type="button" data-img="soil" aria-pressed="false" hidden title="Topsoil texture from SoilGrids 2.0, a global model at 250 m: an estimate, not a survey">Soil</button>
     </div>
+    <div class="seg" role="group" aria-label="Concept demo"><button type="button" id="go3d" title="Concept demo: a made-up building plan in 3D on the selected site, or on a cleared plot">3D plan · demo</button></div>
   </div>
   <div class="legends"><div class="legend" id="gridLegend" hidden></div><div class="legend" id="groundLegend" hidden></div><div class="legend" id="soilLegend" hidden></div></div>
   <div class="vhrnote" id="vhrNote" hidden>Sharp layer: Esri World Imagery, <b>today</b>. Zoom out to compare 2023 and 2025.</div>
@@ -716,6 +719,7 @@ function setImage(kind) {
   setSoil(kind === 'soil');
 }
 document.querySelectorAll('[data-img]').forEach((b) => b.addEventListener('click', () => setImage(b.dataset.img)));
+$('go3d').addEventListener('click', () => { location.href = 'concept.html' + (state.selected ? '?site=' + encodeURIComponent(state.selected) : ''); });
 // ---- Soil (soil.py): topsoil texture from SoilGrids 2.0 (ISRIC), a global model on a 250 m grid. Reference only:
 // an estimate, not a survey or a lab test; never in the score. Built-up land and water have no value (transparent).
 map.createPane('soil').style.zIndex = 266;
