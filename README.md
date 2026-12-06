@@ -356,7 +356,7 @@ The ladder runs after the frozen Sentinel-2 run.
 
 - **Reading.** The model sees one soil across New Tashkent. Its clay estimate changes by about 4 points over the whole area, but at any single point it is unsure by tens of points. It cannot tell one plot from another, so the map has one colour and nearly every card shows the same numbers.
 - **What it is not.** It is not a soil survey or a laboratory analysis. It also gives no bearing capacity, subsidence risk (loess) or contamination, and no permission to build. A real soil analysis needs samples on the ground.
-- **Kept apart from the score.** The layer is reference only: it changes no site, score, confidence, rank or sample-check figure. On the map it is a third background next to the photo and the ground cover, with the uncertainty in its legend; the card shows the site's values marked "model".
+- **Kept apart from the score.** The layer is reference only: it changes no site, score, confidence, rank or sample-check figure. On the map it is a third background next to the photo and the ground cover, with the uncertainty in its legend; the card shows the site's values marked "model". The data API carries the same values per site (`soil_*` in `sites/{site_id}.json`, with the 90% range) and the area summary (`soil/summary.json`), each with this caveat.
 
 ## 5. Dependencies and installation
 
@@ -431,7 +431,7 @@ python -m venv .venv-hires                                                      
    python newtashkent/ground_check.py --score   # scores outputs/ground_check_labels.csv (the eye labels) into outputs/ground_check.json
    ```
 
-   **Soil layer** (optional, section 4.11): `python newtashkent/soil.py` (core environment + GDAL; reads SoilGrids from files.isric.org, cached in `data/_cache/soilgrids/`) writes `data/newtashkent/soil.png`, `soil.json`, `outputs/soil_sites.csv` and `soil_summary.json`.
+   **Soil layer** (optional, section 4.11): `python newtashkent/soil.py` (core environment + GDAL; reads SoilGrids from files.isric.org, cached in `data/_cache/soilgrids/`) writes `data/newtashkent/soil.png`, `soil.json`, `outputs/soil_sites.csv` and `soil_summary.json`. Run it before `build_api.py`, which adds the soil fields to the API.
 6. **Filter trial for DEV-03** (development points only, about a minute): `python newtashkent/filter_trial.py` writes `outputs/filter_trial.json`.
 7. **Tuning mode** (development points only; the 26 validation points are not read):
 
@@ -487,11 +487,14 @@ These two are built on top of the core task for developers, investors, GIS compa
 |---|---|
 | `index.json`, `openapi.json` | catalogue (endpoints, fields, rules, licences) and an OpenAPI 3.0 description |
 | `sites.geojson` | all sites, exact 10 m pixel polygons in EPSG:4326, core fields |
-| `sites/{site_id}.json` | one site: polygon, every queue field, growth inside the site |
+| `sites/{site_id}.json` | one site: polygon, every queue field, growth inside the site, topsoil reference (`soil_*`) |
 | `cells/{cell_id}.json` | one cell: growth figures and the sites touching it, with bounding boxes (point lookup without a database) |
 | `market/summary.json`, `market/grid.geojson`, `ground/summary.json` | market view and ground-cover shares |
+| `soil/summary.json` | topsoil reference for the area from SoilGrids 2.0 (section 4.11); not in the score |
 
 [`newtashkent/api_client.py`](newtashkent/api_client.py) (standard library only) answers the insurer's question "which candidate sites lie within R metres of this point?": `python newtashkent/api_client.py 41.3244 69.4289 500`. On that example it returns 19 sites within 500 m, nearest first; the point lies inside CHG-0006. The `hires_*` fields derive from Esri World Imagery Wayback, whose terms apply to their use.
+
+**Trip links for inspectors** ([`web/index.html`](web/index.html)). Above the queue, *Route: top 10* opens the first 10 sites of the list as it is filtered as one route in Google Maps (*Yandex* in Yandex Maps). The route starts at the first site and always goes on to the nearest site not yet in it. Every card has *Google Maps* and *Yandex Maps* links to the site's point (`lat`, `lon`, inside the polygon). They plan a trip only: the queue order, the sites and every figure stay the same, and only the sites' coordinates go to the map service.
 
 **Concept demo: a planned building on the ground** ([`web/concept.html`](web/concept.html), linked from the map and from every site card). A sketch of how the project could be paid for, not part of the analysis. It puts a building plan in 3D (five made-up plans with windows, roofs, yard and trees, and a dimensioned plan drawing) on the current Esri imagery of a chosen site (MapLibre GL, Turf), with floors and rotation. It then reports the footprint and how much of it lies inside the change Arasaka Vision found. The five plans are made up for the demo; there is no real project, permit, developer or owner. A plan can also be uploaded as a GeoJSON polygon. The idea behind it:
 - a developer shows buyers the planned building on the real plot;
