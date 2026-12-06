@@ -1,0 +1,91 @@
+id,eye,note
+G01,green,trees
+G02,bare,sand by the river
+G03,sparse,thin grass on soil
+G04,built,yard between buildings
+G05,unclear,"road edge, canal and grass"
+G06,sparse,"pale field, rows"
+G07,water,pond
+G08,green,vegetation rows
+G09,water,pond
+G10,built,paving by an industrial roof
+G11,green,
+G12,built,yard and roofs
+G13,bare,sand
+G14,residue,stubble rows
+G15,built,paved courtyard
+G16,green,orchard
+G17,built,roof and paving
+G18,bare,ploughed field
+G19,unclear,river bank and water
+G20,bare,soil strip by a road
+G21,green,crop rows
+G22,unclear,tree and roof
+G23,water,river
+G24,sparse,field
+G25,residue,stubble
+G26,green,lawn in a courtyard
+G27,built,roof
+G28,unclear,gravel bank between channels
+G29,water,pond
+G30,green,trees along a canal
+G31,bare,graded ground by a highway
+G32,sparse,field edge
+G33,built,packed yard with sheds
+G34,unclear,garden between roofs
+G35,water,canal
+G36,bare,fallow field
+G37,green,
+G38,bare,pale field
+G39,bare,pale field with tracks
+G40,water,river
+G41,bare,soil with dry grass
+G42,unclear,wet bank and plants
+G43,bare,garden soil
+G44,water,pond
+G45,bare,ploughed field
+G46,residue,stubble
+G47,bare,pale ground
+G48,sparse,field
+G49,green,crop rows
+G50,unclear,channel and bank
+G51,green,crop rows
+G52,sparse,dry ground by a canal
+G53,bare,pale field
+G54,water,river
+G55,bare,dry ground with tracks
+G56,built,concrete canal lining
+G57,green,trees
+G58,residue,stubble
+G59,sparse,pale green field
+G60,water,concrete canal
+G61,green,crop
+G62,green,grass bank
+G63,built,white roof
+G64,built,village roofs
+G65,unclear,river shore
+G66,residue,harvested field
+G67,built,shaded yard
+G68,green,crop rows and a track
+G69,built,roofs
+G70,residue,stubble
+G71,water,river
+G72,sparse,young orchard on soil
+G73,sparse,grey-green shrubs
+G74,built,concrete
+G75,green,crop
+G76,sparse,shrub line
+G77,bare,pale field
+G78,built,packed ground by a road
+G79,green,pale crop
+G80,unclear,track and a tree
+G81,residue,stubble rows
+G82,green,crop rows
+G83,unclear,track with tree shadow
+G84,water,pond
+G85,green,crop
+G86,green,orchard
+G87,bare,sand bank
+G88,sparse,field
+G89,sparse,field
+G90,built,packed gravel yard

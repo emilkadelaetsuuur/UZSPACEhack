@@ -101,6 +101,10 @@
   .glook .sw { display: flex; align-items: center; gap: 3px; flex: none; color: var(--ink-3); }
   .glook .sw i { display: block; width: 12px; height: 12px; border-radius: 2px; } .glook .sw .ar { margin: 0 3px; }
   .glook b { color: #fff; font-weight: 600; }
+  .gacc { margin-top: 9px; font-size: 11px; line-height: 1.45; color: var(--ink-2); } .gacc b { color: #fff; font-weight: 600; }
+  #soilLegend { pointer-events: auto; width: 340px; max-width: calc(100vw - 48px); padding: 10px 12px 10px; font: 400 12px/1.4 var(--sans); }
+  #soilLegend .gh h4 { margin: 0; font: 600 13px var(--sans); letter-spacing: 0; text-transform: none; color: #fff; }
+  #soilLegend .gi { margin: 3px 0 9px; font-size: 11.5px; color: var(--ink-2); } #soilLegend .gsrc { margin-top: 8px; font-size: 10.5px; color: var(--ink-3); }
   /* ground cover: the class colours over a grey photo, so green vegetation is not read against green fields underneath */
   #map.gmode .leaflet-images-pane, #map.gmode .leaflet-img2-pane { filter: grayscale(1) brightness(.7) contrast(1.1); }
   /* the classes are categories: zoomed in, each display pixel keeps its class colour instead of a blend of two neighbours */
@@ -110,8 +114,8 @@
   /* under the cursor: 2023 class → 2025 class, and a badge when they differ */
   .legend .read { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--hair); min-height: 58px; color: var(--ink-2); }
   .legend .read .rh { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; font-size: 9.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
-  .legend .read .badge { padding: 0 6px; border-radius: 3px; font-weight: 700; line-height: 16px; border: 1px solid var(--hair-2); color: var(--ink-2); }
-  .legend .read .badge.chg { border-color: #fff; color: #000; background: #fff; }
+  .legend .read .rb { padding: 0 6px; border-radius: 3px; font-weight: 700; line-height: 16px; border: 1px solid var(--hair-2); color: var(--ink-2); background: none; }
+  .legend .read .rb.chg { border-color: #fff; color: #000; background: #fff; }
   .legend .read .rv { display: grid; grid-template-columns: 1fr 16px 1fr; align-items: end; gap: 6px; }
   .legend .read .rv .ar { text-align: center; color: var(--ink-3); padding-bottom: 1px; }
   .legend .read .y { display: block; font-size: 10.5px; color: var(--ink-3); }
@@ -325,10 +329,10 @@
       <button type="button" data-mode="p1">2023</button><button type="button" data-mode="swipe" aria-pressed="true">Swipe</button><button type="button" data-mode="p2">2025</button>
     </div>
     <div class="seg s2" role="group" aria-label="Image under the sites" title="Photo: true colour. Ground cover: the detection rule's surface classes laid over the photo of the same date">
-      <span class="lbl">Show</span><button type="button" data-img="photo" aria-pressed="true">Photo</button><button type="button" data-img="ground" aria-pressed="false">Ground cover</button>
+      <span class="lbl">Show</span><button type="button" data-img="photo" aria-pressed="true">Photo</button><button type="button" data-img="ground" aria-pressed="false">Ground cover</button><button type="button" data-img="soil" aria-pressed="false" hidden title="Topsoil texture from SoilGrids 2.0, a global model at 250 m: an estimate, not a survey">Soil</button>
     </div>
   </div>
-  <div class="legends"><div class="legend" id="gridLegend" hidden></div><div class="legend" id="groundLegend" hidden></div></div>
+  <div class="legends"><div class="legend" id="gridLegend" hidden></div><div class="legend" id="groundLegend" hidden></div><div class="legend" id="soilLegend" hidden></div></div>
   <div class="vhrnote" id="vhrNote" hidden>Sharp layer: Esri World Imagery, <b>today</b>. Zoom out to compare 2023 and 2025.</div>
 </div>
 
@@ -504,6 +508,16 @@ function setMode(mode) {
   layoutBadgesSoon();   // the swipe knob comes and goes with the mode
 }
 map.on('move zoomend resize viewreset', clipLater);
+function keepSwipeOnImage() {
+  if (state.mode !== 'swipe' || !state.meta) return;
+  const b = state.meta.image_bounds, W = map.getSize().x;
+  const lo = Math.max(0, map.latLngToContainerPoint(L.latLng(b[0])).x), hi = Math.min(W, map.latLngToContainerPoint(L.latLng(b[1])).x);
+  const x = swipeX();
+  if (hi - lo < 80 || (x >= lo + 24 && x <= hi - 24)) return;
+  $('swipe').value = Math.round((lo + hi) / 2 / W * 1000);
+  clipLater(); layoutBadgesSoon();
+}
+map.on('moveend', keepSwipeOnImage);
 // Zoomed in, swap to the 5 m display images (Lanczos + light sharpening) once both have loaded in the background.
 // Display only: the analysis uses the original 10 m pixels.
 const SHARP_ZOOM = 13.5;
@@ -585,7 +599,6 @@ const crgb = (c) => c.rgb || (c.rgb = [1, 3, 5].map((i) => parseInt(c.hex.slice(
 const rgba = (c) => `rgba(${crgb(c).join(',')},${c.alpha})`;
 function setGround(on) {
   state.ground = on;
-  document.querySelectorAll('[data-img]').forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.img === 'ground') === on)));
   if (on && !state.g1) {
     const b = state.meta.image_bounds, [y1, y2] = years(), v = state.meta.ground.v ? `?v=${state.meta.ground.v}` : '';
     state.g1 = L.imageOverlay(`${DATA}ground_${y1}.png${v}`, b, { pane: 'ground1', opacity: state.gOpacity, interactive: false }).addTo(map);
@@ -634,6 +647,7 @@ function renderGround() {
     <div class="read" id="groundRead"></div>
     <div class="gfull">
       <label class="op"><span>Layer opacity</span><input type="range" id="gOpacity" min="20" max="100" step="5" value="${Math.round(state.gOpacity * 100)}"><output id="gOpv">${Math.round(state.gOpacity * 100)}%</output></label>
+      <div id="gAcc"></div>
       <p class="gsrc">Sentinel-2, 10 m: the detection rule's own surface classes. Surface only, not soil type or permission to build. The map merges patches under 1,000 m²; the figures count every pixel.</p>
     </div>`;
   // minimised, the legend keeps only the cursor readout, so it covers less of the map
@@ -645,6 +659,7 @@ function renderGround() {
   L1.querySelector('.gcls').addEventListener('mouseover', (e) => { const r = e.target.closest('.gc[data-k]'); focus(r ? r.dataset.k : null); });
   L1.querySelector('.gcls').addEventListener('mouseleave', () => focus(null));
   $('gOpacity').addEventListener('input', (e) => { state.gOpacity = e.target.value / 100; $('gOpv').textContent = e.target.value + '%'; [state.g1, state.g2].forEach((l) => l && l.setOpacity(state.gOpacity)); });
+  renderGAcc();
   groundRead(null);
 }
 // readout: the class under the cursor on both dates, read from the displayed images (one pixel at a time)
@@ -680,17 +695,96 @@ function groundRead(v) {
   if (!v || (!v[0] && !v[1])) { el.innerHTML = '<div class="rh"><span>Under the cursor</span></div><span class="none">Point at the map to see what covered that spot in both years.</span>'; return; }
   const [y1, y2] = years(), changed = v[0] && v[1] && v[0].key !== v[1].key;
   const k = (y, c) => `<div><span class="y">${y}</span>${c ? `<span class="c"><span class="k" style="background:${rgba(c)}"></span>${esc(c.label)}</span>` : '<span class="c none">no data (cloud or shadow)</span>'}</div>`;
-  el.innerHTML = `<div class="rh"><span>Under the cursor</span>${v[0] && v[1] ? `<span class="badge${changed ? ' chg' : ''}">${changed ? 'changed' : 'no change'}</span>` : ''}</div>
+  el.innerHTML = `<div class="rh"><span>Under the cursor</span>${v[0] && v[1] ? `<span class="rb${changed ? ' chg' : ''}">${changed ? 'changed' : 'no change'}</span>` : ''}</div>
     <div class="rv">${k(y1, v[0])}<span class="ar">→</span>${k(y2, v[1])}</div>`;
 }
 let readAt = null, readTimer = 0;
 map.on('mousemove', (e) => {
   if (!state.ground) return;
   readAt = e.latlng;
-  if (!readTimer) readTimer = setTimeout(() => { readTimer = 0; try { groundRead(groundAt(readAt)); } catch (err) { groundRead(null); } }, 40);
+  if (!readTimer) readTimer = setTimeout(() => { readTimer = 0; if (!readAt) return; try { groundRead(groundAt(readAt)); } catch (err) { groundRead(null); } }, 40);
 });
-map.on('mouseout', () => { if (state.ground) groundRead(null); });
-document.querySelectorAll('[data-img]').forEach((b) => b.addEventListener('click', () => setGround(b.dataset.img === 'ground')));
+function groundReadOff() { clearTimeout(readTimer); readTimer = 0; readAt = null; if (state.ground) groundRead(null); }
+map.on('mouseout', groundReadOff);
+$('swipe').addEventListener('pointerenter', groundReadOff);
+// the image under the sites: photo, ground cover (two dates) or soil (one model layer, no date)
+function setImage(kind) {
+  document.querySelectorAll('[data-img]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.img === kind)));
+  setGround(kind === 'ground');
+  setSoil(kind === 'soil');
+}
+document.querySelectorAll('[data-img]').forEach((b) => b.addEventListener('click', () => setImage(b.dataset.img)));
+// ---- Soil (soil.py): topsoil texture from SoilGrids 2.0 (ISRIC), a global model on a 250 m grid. Reference only:
+// an estimate, not a survey or a lab test; never in the score. Built-up land and water have no value (transparent).
+map.createPane('soil').style.zIndex = 266;
+const TEXDESC = { sand: 'Mostly sand', loamy_sand: 'Sand with a little silt and clay', sandy_loam: 'Mostly sand, some silt and clay',
+  loam: 'An even mix of sand, silt and clay', silt_loam: 'Mostly silt, like the loess of the Tashkent plain', silt: 'Almost all silt',
+  sandy_clay_loam: 'Sand and clay', clay_loam: 'Clay with sand and silt', silty_clay_loam: 'Silt with more clay',
+  sandy_clay: 'Clay with much sand', silty_clay: 'Clay and silt', clay: 'Mostly clay' };
+function setSoil(on) {
+  state.soilOn = on;
+  if (on && !state.soilLayer && state.soil) state.soilLayer = L.imageOverlay(`${DATA}soil.png?v=${state.soil.v}`, state.meta.image_bounds, { pane: 'soil', opacity: 0.55, interactive: false });
+  if (state.soilLayer) { if (on) state.soilLayer.addTo(map); else map.removeLayer(state.soilLayer); }
+  $('soilLegend').hidden = !on;
+  map.getContainer().classList.toggle('gmode', on || !!state.ground);
+  soilRead(null);
+}
+function renderSoil() {
+  const s = state.soil;
+  if (!s) return;
+  document.querySelector('[data-img="soil"]').hidden = false;
+  const m = s.median, w = s.median_90pct_interval_width_pct_points, r = s.aoi_range_5_95;
+  $('soilLegend').innerHTML = `<div class="gh"><h4>Soil · model estimate</h4></div>
+    <p class="gi">Topsoil, 0–30 cm, from SoilGrids 2.0: a global model on a 250 m grid, learned from soil profiles elsewhere and satellite data. An estimate, not a soil survey or a lab test of New Tashkent.</p>
+    <div class="gcls"><div class="gc hd"><span></span><span>Texture class (USDA)</span><span class="v">share</span><span class="dl"></span></div>
+    ${s.classes.map((c) => `<div class="gc"><span class="k" style="background:${c.hex}"></span><span class="nm"><b>${esc(c.label)}</b><small>${TEXDESC[c.key] || ''}</small></span><span class="v"><b>${c.share < 0.005 ? '&lt;1' : Math.round(c.share * 100)}%</b></span><span class="dl"></span></div>`).join('')}</div>
+    <div class="glook"><span>Typical here: clay <b>${Math.round(m.clay)}%</b>, sand ${Math.round(m.sand)}%, silt ${Math.round(m.silt)}%, pH ${m.phh2o.toFixed(2)}, organic carbon ${m.soc.toFixed(1)}%.</span></div>
+    ${r ? `<p class="gi"><b>One soil everywhere, as far as the model can tell.</b> Across the area its clay estimate moves only between ${Math.round(r.clay[0])}% and ${Math.round(r.clay[1])}%, while at any one point its own 90% range for clay is about ${Math.round(w.clay)} points wide. It cannot tell one plot from another, so the map has one colour and the card shows the same numbers for nearly every site.</p>` : ''}
+    <div class="read" id="soilRead"></div>
+    <p class="gsrc">Blank on the map: SoilGrids has no value for built-up land and water (${Math.round(s.aoi_share_with_value * 100)}% of the area has one). Reference only, not in the score; not bearing capacity or permission to build. SoilGrids 2.0, ISRIC – World Soil Information, CC BY 4.0.</p>`;
+}
+function soilAt(ll) {
+  const im = state.soilLayer && state.soilLayer.getElement();
+  if (!im || !im.complete || !im.naturalWidth) return null;
+  const bnd = state.meta.image_bounds, crs = L.CRS.EPSG3857;
+  const p = crs.project(ll), sw = crs.project(L.latLng(bnd[0])), ne = crs.project(L.latLng(bnd[1]));
+  const fx = (p.x - sw.x) / (ne.x - sw.x), fy = (ne.y - p.y) / (ne.y - sw.y);
+  if (!(fx >= 0 && fx < 1 && fy >= 0 && fy < 1)) return null;
+  pctx.clearRect(0, 0, 1, 1);
+  pctx.drawImage(im, Math.floor(fx * im.naturalWidth), Math.floor(fy * im.naturalHeight), 1, 1, 0, 0, 1, 1);
+  const d = pctx.getImageData(0, 0, 1, 1).data;
+  if (d[3] < 128) return 'none';
+  let best = null, bd = Infinity;
+  for (const c of state.soil.classes) {
+    const [r, g, b] = [1, 3, 5].map((i) => parseInt(c.hex.slice(i, i + 2), 16));
+    const e = (d[0] - r) ** 2 + (d[1] - g) ** 2 + (d[2] - b) ** 2;
+    if (e < bd) { bd = e; best = c; }
+  }
+  return best;
+}
+function soilRead(c) {
+  const el = $('soilRead');
+  if (!el) return;
+  el.innerHTML = `<div class="rh"><span>Under the cursor</span></div>${!c ? '<span class="none">Point at the map to read the texture class.</span>'
+    : c === 'none' ? '<span class="none">No value here: built-up land or water in SoilGrids.</span>'
+    : `<span class="c"><span class="k" style="background:${c.hex}"></span>${esc(c.label)}</span>`}`;
+}
+map.on('mousemove', (e) => { if (state.soilOn && state.soil) { try { soilRead(soilAt(e.latlng)); } catch (err) { soilRead(null); } } });
+map.on('mouseout', () => { if (state.soilOn) soilRead(null); });
+$('swipe').addEventListener('pointerenter', () => { if (state.soilOn) soilRead(null); });
+function soilRow(p) {
+  const r = state.soil && state.soil.sites[p.site_id];
+  if (!r) return '';
+  const [tex, clay, sand, silt, soc, ph, q05, q95] = r;
+  return `<dt>Soil</dt><dd>${esc(tex)} <span class="micro">model</span><span class="gl">Topsoil 0–30 cm, SoilGrids 250 m estimate: clay ${clay}% (90% range ${q05}–${q95}%), sand ${sand}%, silt ${silt}%, pH ${ph}, organic carbon ${soc}%. Not a survey; not in the score</span></dd>`;
+}
+// ---- how accurate the ground cover is (ground_check.py): WorldCover, OSM buildings, an eye check of 90 pixels
+function renderGAcc() {
+  const el = $('gAcc'), g = state.gcheck;
+  if (!el || !g || !g.eye_check) return;
+  const e = g.eye_check, wc = g.worldcover.agreement_by_class, osm = g.osm_buildings['2025'];
+  el.innerHTML = `<div class="gacc"><b>How accurate</b> · an eye check of 90 random pixels on sharp photos: about <b>${Math.round(e.overall_area_weighted_grouped * 100)}%</b> fall in the right group (built, open ground, vegetation, water), about <b>${Math.round(e.overall_area_weighted * 100)}%</b> in the exact class. Built-like is usually built (${Math.round(wc.built.share * 100)}% is built-up in ESA WorldCover) but light roofs are missed: ${Math.round(osm.share * 100)}% of pixels inside OSM buildings read built-like, most of the rest bare ground. <a href="#" data-pop="method">Method</a></div>`;
+}
 
 // ---- market view (newtashkent/market.py) and the static data API (newtashkent/build_api.py): extensions ----------
 const API = '../api/v1/';
@@ -1101,6 +1195,7 @@ function renderCard() {
       ${gs ? gs.map(([y, t]) => `<dt>${y}</dt><dd>${t}</dd>`).join('') : ''}
       ${p.field_share == null ? '' : `<dt>Spring green</dt><dd>${share(p.field_share)} of the site${greenAgain(p) ? ' · <b>reads like a field</b>' : ''} <span class="micro">hint</span><span class="gl">Green again in spring 2025 and 2026 (Sentinel-2): fields are, building sites are not. Not in the score (Method)</span></dd>`}
       ${p.s1_mean_dvv_db == null ? '' : `<dt>Radar</dt><dd>${p.s1_mean_dvv_db > 0 ? '+' : ''}${p.s1_mean_dvv_db} dB <span class="micro">reference only</span><span class="gl">Sentinel-1 change, Aug 2023 to Aug 2025. Not in the score: fields change as much (Method)</span></dd>`}
+      ${soilRow(p)}
       <dt>Confidence</dt><dd><span class="conf" style="color:${CONF[p.confidence]}">${p.confidence}</span><span class="gl">${confWhy(p)}</span></dd>
       <dt>Location</dt><dd>${p.lat}, ${p.lon}</dd>
     </dl>
@@ -1360,6 +1455,28 @@ function renderCheck() {
     </ul>`;
   $('checkSum').textContent = `${count(val, 'category', 'supported_detection')} found · ${count(val, 'category', 'false_positive')} false alarm · ${count(val, 'category', 'missed_change')} missed`;
 }
+// Method: how accurate the ground-cover classes are (ground_check.py); rules written before the run
+function gAccMethod() {
+  const g = state.gcheck;
+  if (!g || !g.eye_check) return '';
+  const e = g.eye_check.by_class, wc = g.worldcover.agreement_by_class, sh = state.meta.ground.share['2025'];
+  const lab = Object.fromEntries(state.meta.ground.classes.map((c) => [c.key, c.label]));
+  const pc = (x) => Math.round(x * 100) + '%';
+  const rows = ['built', 'bare', 'residue', 'green', 'sparse', 'water'].map((k) => {
+    const r = e[k], n = r.pixels - r.unclear;
+    return `<tr><td>${esc(lab[k])}</td><td class="n">${pc(sh[k])}</td><td class="n">${pc(wc[k].share)}</td><td class="n">${r.agree} of ${n}</td><td class="n">${r.agree_grouped} of ${n}</td></tr>`;
+  }).join('');
+  const o = g.osm_buildings;
+  return `<h4>How accurate the ground cover is</h4>
+    <p>Three checks of the classes themselves, rules written before the run (<code>ground_check.py</code>, <a href="${OUTPUTS}ground_check.json">ground_check.json</a>). Each 10 m pixel as classified, not the smoothed map.</p>
+    <table class="t"><tr><th>Class</th><th class="n">Share 2025</th><th class="n">WorldCover agrees</th><th class="n">Eye: same class</th><th class="n">Eye: same group</th></tr>${rows}</table>
+    <ul>
+      <li><b>ESA WorldCover 2021</b> (10 m, an independent map with errors of its own, two years older): agreement counted as built-like = built-up, water = water, vegetation = tree, grass or cropland, open ground = cropland, grass or bare. Over ${fmt(g.worldcover.pixels_compared)} pixels of 2023: <b>${pc(g.worldcover.overall_agreement)}</b>. Built-like is built-up in WorldCover ${pc(wc.built.share)} of the time, but it covers only ${pc(wc.built.recall)} of WorldCover's built-up: ${pc(g.worldcover.cross_table.bare['built-up'] / g.worldcover.cross_table.bare._pixels)} of our bare-ground pixels are built-up there.</li>
+      <li><b>OpenStreetMap buildings</b> (the pack's, 100 m² or more, pixels wholly inside): ${pc(o['2025'].share)} read built-like in 2025 (${pc(o['2023'].share)} in 2023); most of the rest read bare ground. Light and flat roofs look like bare loess to these thresholds.</li>
+      <li><b>Eye check</b>: 15 random pixels per class (seed 20261206) on Esri Wayback captures of September 2025, within 30 days of the Sentinel-2 date, labelled blind from <a href="${OUTPUTS}ground_check_sheet_1.jpg">sheet 1</a>, <a href="${OUTPUTS}ground_check_sheet_2.jpg">2</a> and <a href="${OUTPUTS}ground_check_sheet_3.jpg">3</a>; ${g.eye_check.unclear} of 90 were mixed and left out. Weighted by the share of each class: <b>${pc(g.eye_check.overall_area_weighted)}</b> in the exact class, <b>${pc(g.eye_check.overall_area_weighted_grouped)}</b> in the right group (built · open ground · vegetation · water). With 15 pixels a class, each figure is uncertain by about ±20 points. <b>The labels were made by the coding agent, an AI-assisted first pass to be confirmed by a team member.</b></li>
+      <li><b>Reading.</b> Dense vegetation and built-like are mostly right. Bare ground and stubble are often confused with each other (and the photos are a few weeks later than the Sentinel-2 date, after more harvest), and sparse vegetation is often a green field. The real weakness for this task: a third or more of the bare-ground class is village roofs and yards. Detection itself is the change between the two dates; these classes set the change type and the field filter, so a roof read as bare ground makes a site look like earthworks or other change rather than a building footprint.</li>
+    </ul>`;
+}
 function renderMethod() {
   const s = state.meta.summary, P = s.params;
   const rej = Object.entries(s.rejected_by_reason).map(([r, n]) => `<li>${esc(r)}: <b>${fmt(n)}</b></li>`).join('');
@@ -1369,6 +1486,7 @@ function renderMethod() {
     <p>Copernicus Sentinel-2B L2A, <b>${state.meta.period_1}</b> and <b>${state.meta.period_2}</b> (orbit R034, tile 42TWL, cloud-free), six bands on the 10 m grid, reflectance = DN / 10,000, NoData 65535. Scenes: <code>${state.meta.scenes.join('</code>, <code>')}</code>. Pixels are used only where both dates are valid and the Scene Classification Layer is vegetation, not-vegetated, dark area or unclassified (cloud, shadow, water and snow are dropped).</p>
     <p><b>Display only.</b> The map shows B04/B03/B02 with one per-band stretch for both dates (${state.meta.display.stretch_percentiles.join('–')} percentile, gamma ${state.meta.display.gamma}). When zoomed in it switches to images resampled to 5 m display pixels (Lanczos) with light sharpening; cut-outs are enlarged the same way. This makes 10 m pixels easier to read but adds no detail. Past zoom ${S2_MAX_ZOOM} the map shows the current Esri World Imagery instead, with a note. Site outlines on the map and on all cut-outs are smoothed for display (the 10 m pixel staircase removed); a zone start cell is drawn as its 250 m square. Holes smaller than the 1,000&nbsp;m² minimum mapping unit are filled in drawn outlines: they are a few pixels the change rule did not flag, for example the shadow of a new building, which is darker in 2025. Detection, areas and every file in <code>outputs/</code> use the exact 10 m pixel polygons.</p>
     <p><b>Ground cover</b> (Image → Ground cover) lays the surface classes the rule already uses, with the same thresholds, over the photo of each date: built-like (SWIR1/Red &lt; ${P.BUILT_RATIO}, NDVI &lt; ${P.BUILT_NDVI}, NDTI &lt; ${P.BUILT_NDTI}), harvested field or stubble (crop residue: NDTI &gt; ${P.RESIDUE_NDTI}, NDVI &lt; ${P.RESIDUE_NDVI}), bare ground (NDVI &lt; ${P.BARE_NDVI}), dense vegetation (NDVI &gt; ${P.CROP_NDVI}), sparse vegetation (the rest), and water from the scene classification. Nothing was tuned for it. On the map, patches smaller than the MMU (1,000 m²) are merged into their surroundings and corners are rounded on the 5 m display grid; the legend shares and the site card's <i>Ground cover inside the site</i> use every 10 m pixel, and the readout under the cursor reads the map as drawn. It shows why fields are filtered (crop → stubble or bare ground) and what covered a site before and after. It is the surface only: not soil type, bearing capacity or permission to build.</p>
+    ${gAccMethod()}
     <h4>Detection rule</h4>
     <p>A pixel changed when the change-vector magnitude over the six bands exceeds <b>${P.T_MAG}</b> and mean visible reflectance rose by more than <b>${P.T_VIS}</b>: new roofs, concrete and graded soil are brighter than what they replaced. Pixels are grouped <b>8-connected</b> without buffer merging; groups under <b>${P.MMU_PX} pixels = 1,000 m²</b> are dropped. Areas are computed in <b>EPSG:32642</b>; lat/lon is the polygon's representative point.</p>
     <h4>False-positive filter (whole patches, never silent)</h4>
@@ -1438,6 +1556,8 @@ async function init() {
     $('subBtn').hidden = false; $('subSum').textContent = `${checked.length} places · ${checked.filter((r) => r.status === 'new_structures').length} with new roofs`;
     renderHiresSummary();
   }
+  state.soil = await fetch(DATA + 'soil.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  state.gcheck = await fetch(OUTPUTS + 'ground_check.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
   const photos = await fetch(HIRES + 'photos.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
   if (photos && photos.sites_list) {
     state.photosMeta = photos;
@@ -1505,7 +1625,7 @@ async function init() {
   toggleLayer('sites', true); toggleLayer('cells', true); toggleLayer('points', true); toggleLayer('rejected', false); toggleLayer('hires', false);
   groundCrisp();
   map.on('zoomend', autoSharp); autoSharp();
-  chipFilters(); drawSites(); renderCheck(); renderMethod(); renderExports(); renderGround();
+  chipFilters(); drawSites(); renderCheck(); renderMethod(); renderExports(); renderGround(); renderSoil();
   const m = location.hash.match(/site=(CHG-\d+)/); if (m && state.byId.has(m[1])) select(m[1], true);
   // a link to another site opened in the same tab (only the hash changes): follow it
   window.addEventListener('hashchange', () => {

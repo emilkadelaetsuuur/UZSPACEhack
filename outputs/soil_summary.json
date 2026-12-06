@@ -1,0 +1,49 @@
+{
+ "source": "SoilGrids 2.0, ISRIC - World Soil Information (files.isric.org/soilgrids/latest), CC BY 4.0",
+ "what": "model estimate on a 250 m grid, topsoil 0-30 cm (0-5, 5-15, 15-30 cm weighted 5:10:15); not a survey or a lab analysis",
+ "aoi_share_with_value": 0.846,
+ "texture_share_of_aoi_with_value": {
+  "Clay loam": 0.9989,
+  "Silty clay loam": 0.0011
+ },
+ "median": {
+  "clay": 31.57,
+  "sand": 22.02,
+  "silt": 46.42,
+  "soc": 1.51,
+  "phh2o": 7.35
+ },
+ "median_90pct_interval_width_pct_points": {
+  "clay": 72.2,
+  "sand": 36.5
+ },
+ "aoi_range_5_95": {
+  "clay": [
+   29.53,
+   34.08
+  ],
+  "sand": [
+   20.97,
+   23.17
+  ],
+  "silt": [
+   43.73,
+   48.53
+  ],
+  "soc": [
+   1.34,
+   1.73
+  ],
+  "phh2o": [
+   7.18,
+   7.4
+  ]
+ },
+ "sites": 5587,
+ "sites_with_value": 4327,
+ "site_texture_counts": {
+  "Clay loam": 4320,
+  "Silty clay loam": 7
+ },
+ "used_for_ranking": false
+}

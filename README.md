@@ -84,6 +84,8 @@ Also: [What existed before the start](#what-existed-before-the-start) · [Reposi
 | Zones (`scale = zone`, 100 ha or more) | 10 sites, 3,511.14 ha; Sentinel-2 ranks 5, 9, 10, 11, 26, 28, 31, 43, 258, 313 |
 | Sub-metre check (evidence ladder) | 40 sites and 14 zone start cells. Sites: new structures 11 · structures already there 1 · no structure visible 11 · earthworks only 3 · not checked (coarse imagery) 13 · not checked (no pair) 1; 141 new roofed structures in all. Start cells: new structures 1 · no structure visible 2 · earthworks only 3 · not checked (coarse imagery) 7 · not checked (no pair) 1 |
 | Sub-metre photos only (`photos.py`) | 152 more sites up to rank 200 (`scale = site`, not checked by `hires.py`); a before/after pair for 142, none usable for 10. No model and no status: not in the score, the confidence or the order |
+| Ground cover accuracy (`ground_check.py`, section 4.11) | Eye check of 90 random pixels: 49% in the exact class, 76% in the right group; ESA WorldCover agrees on 80%; 57% of pixels inside OSM buildings read built-like. Bare ground is often a village roof or yard |
+| Soil (`soil.py`, SoilGrids 2.0 model, section 4.11) | Topsoil 0–30 cm: clay loam on 99.9% of the area with a value; median clay 32%, sand 22%, silt 46%, pH 7.35, organic carbon 1.5%. Across the area the clay estimate moves only from 30% to 34%, while its 90% interval at one point is 72 points wide, so it cannot tell plots apart. 85% of the area has a value (none on built-up land or water); 4,327 of 5,587 sites. Reference only, not in the score |
 | Confidence, Sentinel-2 alone | high 501 · medium 3,120 · uncertain 1,966 |
 | Confidence after the ladder | high 495 · medium 3,117 · uncertain 1,975 (11 values changed, 42 ranks moved) |
 | Sample check, 26 points | 9 supported · 1 false positive · 1 missed · 9 correctly unchanged · 6 uncertain |
@@ -310,11 +312,45 @@ The ladder runs after the frozen Sentinel-2 run.
 | Copernicus Sentinel-1 RTC (gamma0), Microsoft Planetary Computer, collection `sentinel-1-rtc` | `s1.py`: radar change per pixel and site, for reference (the pack's optional extension) | Copernicus Data Policy, free and open. "Contains modified Copernicus Sentinel data [2023, 2025]". Read with Planetary Computer's anonymous token, no account |
 | Copernicus Sentinel-2 L2A, Microsoft Planetary Computer, collection `sentinel-2-l2a` (dates beyond the pack) | `seasons.py`: green in spring 2025 and spring 2026 | Copernicus Data Policy. "Contains modified Copernicus Sentinel data [2025, 2026]" |
 | Esri World Imagery Wayback | Sub-metre pairs and dates (`hires.py`, `photos.py`, `reference_review.py`, `roof_check.py`); cut-outs on the live map | Esri, Maxar, Vantor, Earthstar Geographics and the GIS User Community. The cut-outs are not committed. *TODO: confirm the terms of use for this purpose* |
+| ESA WorldCover 2021 v200, Microsoft Planetary Computer, collection `esa-worldcover` | `ground_check.py`: an independent reference for the ground-cover classes | © ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by the ESA WorldCover consortium, CC BY 4.0 |
+| SoilGrids 2.0, ISRIC – World Soil Information (files.isric.org) | `soil.py`: modelled topsoil texture, pH, organic carbon (reference layer) | CC BY 4.0 |
 | Esri World Imagery (current) | Optional "sub-metre reference" layer on the map, visual context only | as above |
 | torchvision ResNet-18, ImageNet weights | Starting point of the roof model (trained before the hackathon) | BSD-3-Clause |
 | Leaflet 1.9.4 | Web map | BSD-2-Clause |
 | IBM Plex Sans, JetBrains Mono | Web fonts | SIL Open Font License 1.1 |
 | NumPy, SciPy, pandas, Shapely, rasterio, GeoPandas, pyogrio, PyTorch, OpenCV, requests | Processing | BSD-3-Clause, except pyogrio and pyproj (MIT), Pillow (MIT-CMU), OpenCV and requests (Apache-2.0) |
+
+### 4.11 How accurate the ground cover is, and the soil layer
+
+**Ground cover accuracy** ([`ground_check.py`](newtashkent/ground_check.py), [`outputs/ground_check.json`](outputs/ground_check.json), the sample and the labels in [`ground_check_sample.csv`](outputs/ground_check_sample.csv) and [`ground_check_labels.csv`](outputs/ground_check_labels.csv); contact sheets [`1`](https://godeye.moddai.uz/outputs/ground_check_sheet_1.jpg), [`2`](https://godeye.moddai.uz/outputs/ground_check_sheet_2.jpg), [`3`](https://godeye.moddai.uz/outputs/ground_check_sheet_3.jpg) on the site, not committed: archive cut-outs). The **Ground cover** layer shows the detection rule's own surface classes. Their accuracy had not been measured; three checks were written into the script before it ran. Each uses the 10 m pixels as classified, not the smoothed map.
+
+| Class | Share of the AOI, 2025 | ESA WorldCover 2021 agrees (2023 pixels) | Eye check: same class | Eye check: same group |
+|---|---|---|---|---|
+| Built-like surface | 7% | 71% | 9 of 13 | 9 of 13 |
+| Bare ground | 24% | 54% | 4 of 15 | 7 of 15 |
+| Harvested field, stubble | 19% | 93% | 3 of 13 | 10 of 13 |
+| Vegetation, dense | 34% | 94% | 12 of 15 | 14 of 15 |
+| Vegetation, sparse | 16% | 61% | 5 of 14 | 12 of 14 |
+| Water | 0% | 78% | 7 of 10 | 7 of 10 |
+
+- **ESA WorldCover 2021 v200** (10 m, an independent global map with errors of its own, two years older; Planetary Computer, anonymous). Agreement: built-like = built-up; water = water or wetland; dense vegetation = tree, shrub, grass, cropland or wetland; bare ground, stubble and sparse vegetation = cropland, bare/sparse, grass or shrub. Over 5,269,995 pixels, **80%** agree. Built-like is built-up in WorldCover 71% of the time, but covers only 20% of WorldCover's built-up: **44% of our bare-ground pixels are built-up there.**
+- **OpenStreetMap buildings** (the pack's, 100 m² or more, pixels wholly inside): 57% read built-like in 2025 (50% in 2023); most of the rest read bare ground. Light flat roofs look like bare loess to these thresholds (the roof model check in 4.7 found the same kind of roof hard).
+- **Eye check.** 15 random pixels per 2025 class (seed 20261206) on Esri Wayback captures of 2025-09-01 to 2025-09-12, within 30 days of the Sentinel-2 date (later captures were skipped: fields change). The cut-outs show a 50 m window with the 10 m pixel outlined and an id only, so the label was given blind. 10 of 90 were mixed and left out. Weighted by each class's share of the area: **49% in the exact class, 76% in the right group** (built · open ground = bare and stubble · vegetation = dense and sparse · water). With 15 pixels per class each figure is uncertain by about ±20 points (Wilson intervals in the JSON). **The labels were made by the coding agent viewing the cut-outs: an AI-assisted first pass, to be confirmed by a team member.**
+- **Reading.** Dense vegetation and built-like are mostly right. Bare ground and stubble are confused with each other, sparse vegetation is often a green field, and the photos are a few weeks after the Sentinel-2 date, after more harvest. The weakness that matters here: a third or more of the bare-ground class is village roofs and yards. Detection itself is the change between the two dates; the classes set the change type and the field filter, so a roof read as bare ground makes a site look like earthworks or other change rather than a building footprint. Nothing was re-tuned after this check.
+
+**Soil layer** ([`soil.py`](newtashkent/soil.py), [`outputs/soil_summary.json`](outputs/soil_summary.json), [`outputs/soil_sites.csv`](outputs/soil_sites.csv), `data/newtashkent/soil.json` and `soil.png`). There is no soil survey in the pack, and no soil sample was taken. The only open source that covers the area is **SoilGrids 2.0** (ISRIC): a global machine-learning model that predicts soil properties on a 250 m grid from soil profiles elsewhere and environmental covariates. `soil.py` reads its mean prediction at 0–5, 5–15 and 15–30 cm, averages them with weights 5:10:15 (the layer thicknesses) and converts the units (clay, sand and silt g/kg to %, organic carbon dg/kg to %, pH ×10 to pH). The 5% and 95% quantiles of clay and sand, averaged the same way, give a 90% prediction interval per cell. The texture class comes from the USDA texture triangle on the mean sand, silt and clay. Each site gets the mean over its 10 m pixels (each takes the value of its 250 m cell) and the share of the site with no value.
+
+| | Value |
+|---|---|
+| Area with a SoilGrids value | 85% (built-up land and water have none) |
+| Texture class | clay loam 99.9%, silty clay loam 0.1% of the area with a value; sites: clay loam 4,320, silty clay loam 7 |
+| Median, topsoil 0–30 cm | clay 32% · sand 22% · silt 46% · pH 7.35 · organic carbon 1.5% |
+| Spread across the area (5th–95th percentile of cells) | clay 30–34% · sand 21–23% · silt 44–49% · pH 7.2–7.4 · organic carbon 1.3–1.7% |
+| Width of the 90% interval at one cell (median) | clay 72 points · sand 37 points |
+
+- **Reading.** The model sees one soil across New Tashkent. Its clay estimate changes by about 4 points over the whole area, but at any single point it is unsure by tens of points. It cannot tell one plot from another, so the map has one colour and nearly every card shows the same numbers.
+- **What it is not.** It is not a soil survey or a laboratory analysis. It also gives no bearing capacity, subsidence risk (loess) or contamination, and no permission to build. A real soil analysis needs samples on the ground.
+- **Kept apart from the score.** The layer is reference only: it changes no site, score, confidence, rank or sample-check figure. On the map it is a third background next to the photo and the ground cover, with the uncertainty in its legend; the card shows the site's values marked "model".
 
 ## 5. Dependencies and installation
 
@@ -381,6 +417,15 @@ python -m venv .venv-hires                                                      
    Without the weights or network access, `python newtashkent/hires.py --collect` rebuilds `outputs/hires_sites.csv` and `data/newtashkent_hires/results.json` from the committed per-place records in `data/newtashkent_hires/units/` (it still needs the packages from `requirements-hires.txt`).
 
 5. **Independent look at the reference labels** (optional, section 4.6): `python newtashkent/reference_review.py --images` fetches the archive pairs (network, cached in `data/_review/`, not committed); `python newtashkent/reference_review.py` writes the contact sheets and `outputs/reference_review.csv`/`.json` from the recorded labels. **Roof model check** (optional, section 4.7): `python newtashkent/roof_check.py`.
+   **Ground cover accuracy** (optional, section 4.11; two environments, rules fixed in the script before the run):
+
+   ```bash
+   python newtashkent/ground_check.py           # core environment + GDAL: WorldCover and OSM checks, draws the candidates (Planetary Computer, no account)
+   python newtashkent/ground_check.py --photos  # hires environment: capture dates, blind cut-outs and contact sheets (Esri Wayback, cached)
+   python newtashkent/ground_check.py --score   # scores outputs/ground_check_labels.csv (the eye labels) into outputs/ground_check.json
+   ```
+
+   **Soil layer** (optional, section 4.11): `python newtashkent/soil.py` (core environment + GDAL; reads SoilGrids from files.isric.org, cached in `data/_cache/soilgrids/`) writes `data/newtashkent/soil.png`, `soil.json`, `outputs/soil_sites.csv` and `soil_summary.json`.
 6. **Filter trial for DEV-03** (development points only, about a minute): `python newtashkent/filter_trial.py` writes `outputs/filter_trial.json`.
 7. **Tuning mode** (development points only; the 26 validation points are not read):
 
@@ -484,6 +529,7 @@ A second opinion on the sub-metre pair, built and run by the team, shown in the 
 - **The sub-metre step uses one neural network:** the ResNet-18 roof model. It was fine-tuned before the hackathon by an agent-written pipeline on sub-metre imagery of other districts (section "What existed before the start"). In this repository it only answers "is there a roof in this 10 m cell" on archive images; every count and date is computed from those answers by geometry and fixed rules.
 - **The AI note uses a local vision-language model** (section 6.2). The team built the chips, ran the model and took the decision to keep it out of the queue. Its scripts came to this repository from the team on 2026-12-05; the agent changed only the paths, the defaults (the frozen settings) and an import, and joined the answers to the map. The run on the 7 sites that entered the first 40 after the re-ranking was done by the team on its machine the same day, with the same frozen prompt; the agent copied its answers, chip list and cache in, leaving out the team's construction-stage answers, which the team has not checked yet.
 - **The visual labels of the reference review** (section 4.6) and the look at the roof model's disagreements (section 4.7) were made by the coding agent viewing the archive cut-outs, not by a person. They are marked "AI-assisted first pass, to be confirmed by a team member" in every row and never change the official sample check, the queue or the rank.
+- **The eye labels of the ground-cover check** (section 4.11, `outputs/ground_check_labels.csv`) were also made by the coding agent viewing blind cut-outs. They measure the accuracy of the classes only and are marked as a first pass to be confirmed by a team member.
 - **No AI-generated text or image is used as evidence** for any site.
 
 ---
@@ -511,7 +557,7 @@ The hackathon platform opened on 2026-12-05 at 12:00 (UTC+5). Everything in the 
 ## Repository layout
 
 ```
-newtashkent/             core task, evidence ladder (zones, hires, s1, seasons), checks (roof_check, reference_review),
+newtashkent/             core task, evidence ladder (zones, hires, s1, seasons), checks (roof_check, reference_review, ground_check), soil (reference layer),
                          market view, data API and AI note: scripts and requirements
 outputs/                 required files, run summaries, ladder, market and AI-note files (written by the scripts)
 api/v1/                  static data API, generated by build_api.py (not committed)

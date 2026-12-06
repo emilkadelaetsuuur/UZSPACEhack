@@ -1,0 +1,319 @@
+{
+ "rules": "How accurate is the ground-cover layer? Three checks of the per-pixel surface classes (ground.py), rules written before the run.\n\nThe classes are the detection rule's own (built-like, bare ground, crop residue, dense and sparse vegetation, plus water\nfrom the scene classification), on the 10 m Sentinel-2 grid, unsmoothed (the map merges small patches for display only).\nNothing here is tuned and nothing here changes a class, a site, the queue or the sample check.\n\nA. ESA WorldCover 2021 v200 (10 m, an independent global map, with errors of its own; Planetary Computer, collection\n   esa-worldcover, anonymous token). Compared with our 2023-08-17 classes inside the AOI, valid pixels only.\n     built-like  agrees with Built-up (50). Precision = our built-like pixels that WorldCover calls built-up;\n                 recall = WorldCover built-up pixels that we call built-like.\n     water       agrees with Permanent water (80) or Herbaceous wetland (90); precision and recall as above.\n     dense veg.  agrees with Tree (10), Shrub (20), Grass (30), Cropland (40) or Wetland (90).\n     bare, stubble, sparse veg.  agree with Cropland (40), Bare / sparse vegetation (60), Grass (30) or Shrub (20).\n   Known in advance: WorldCover is two years older (2021), so real change 2021-2023 counts as disagreement; its\n   Cropland is land use, so bare soil and stubble in August are expected to fall in it. The full cross-table is written.\n\nB. OpenStreetMap buildings (the pack's 03_context/osm_buildings.gpkg): pixels whose whole 10 m square lies inside an\n   OSM building of 100 m2 or more (the roof_check.py rule). Share of them called built-like on each date. Recall only:\n   OSM is incomplete and paving, packed ground and gravel are built-like too, so it says nothing about precision.\n\nC. Eye check on sub-metre photos (the coding agent looks; an AI-assisted first pass, to be confirmed by a team member).\n   Stratified random sample, seed 20261206: our 2025-08-16 class, 15 pixels per class, inside the AOI, valid.\n   Photo: Esri World Imagery Wayback release 10842 (2026-05-28), whose captures here include 2025-09-01, -09-10 and\n   -09-12 at 0.34 m. A pixel is used only if the capture at it is within 30 days of 2025-08-16 (checked in a random\n   candidate order per class until 15 are found); later captures (2025-11-02) are skipped: fields change by then.\n   The sheets show a 50 m window with the 10 m pixel outlined and an id only, shuffled, so the label is given blind.\n   Label = what covers most of the 10 m square: built (roof, paving, packed ground, gravel), bare (bare soil:\n   ploughed, graded), residue (straw, stubble, dry harvested field), green (dense green plants), sparse (thin plants\n   on soil), water, or unclear. Scored strictly (same class) and grouped: built | open ground (bare + residue) |\n   vegetation (green + sparse) | water. Per class: share of our pixels the eye agrees with, with a 95% Wilson interval.\n\nRun (two environments: the first needs GDAL and the pack, the second the hires.py packages and the network):\n  python newtashkent/ground_check.py              A and B; draws the candidate pixels -> outputs/ground_check.json\n  python newtashkent/ground_check.py --photos     C: capture dates, cut-outs, blind contact sheets (outputs/ground_check_sheet_*.jpg)\n  python newtashkent/ground_check.py --score      C: scores outputs/ground_check_labels.csv (the eye labels) into the JSON\nWrites: outputs/ground_check.json, outputs/ground_check_sample.csv, outputs/ground_check_labels.csv (by hand),\n        outputs/ground_check_sheet_*.jpg (archive cut-outs: published on the site, not committed)\n",
+ "classes": {
+  "built": "Built-like surface",
+  "bare": "Bare ground",
+  "residue": "Harvested field, stubble",
+  "green": "Vegetation, dense",
+  "sparse": "Vegetation, sparse",
+  "water": "Water"
+ },
+ "worldcover": {
+  "source": "ESA WorldCover 2021 v200, Planetary Computer collection esa-worldcover",
+  "items": [
+   "ESA_WorldCover_10m_2021_v200_N39E069"
+  ],
+  "our_date": "2023-08-17",
+  "pixels_compared": 5269995,
+  "agreement_by_class": {
+   "built": {
+    "pixels": 302867,
+    "agree": 215277,
+    "share": 0.711,
+    "reference_pixels": 1073494,
+    "recall": 0.201
+   },
+   "bare": {
+    "pixels": 935065,
+    "agree": 503224,
+    "share": 0.538
+   },
+   "residue": {
+    "pixels": 895620,
+    "agree": 832142,
+    "share": 0.929
+   },
+   "green": {
+    "pixels": 2289359,
+    "agree": 2143111,
+    "share": 0.936
+   },
+   "sparse": {
+    "pixels": 838877,
+    "agree": 514437,
+    "share": 0.613
+   },
+   "water": {
+    "pixels": 8207,
+    "agree": 6420,
+    "share": 0.782,
+    "reference_pixels": 44783,
+    "recall": 0.143
+   }
+  },
+  "overall_agreement": 0.8,
+  "cross_table": {
+   "built": {
+    "tree": 3069,
+    "grass": 13676,
+    "cropland": 15788,
+    "built-up": 215277,
+    "bare/sparse": 45998,
+    "water": 9052,
+    "wetland": 7,
+    "_pixels": 302867
+   },
+   "bare": {
+    "tree": 9711,
+    "shrub": 3,
+    "grass": 113418,
+    "cropland": 345185,
+    "built-up": 412430,
+    "bare/sparse": 44618,
+    "water": 9690,
+    "wetland": 10,
+    "_pixels": 935065
+   },
+   "residue": {
+    "tree": 21457,
+    "shrub": 69,
+    "grass": 298982,
+    "cropland": 524740,
+    "built-up": 32515,
+    "bare/sparse": 8351,
+    "water": 9504,
+    "wetland": 2,
+    "_pixels": 895620
+   },
+   "green": {
+    "tree": 277460,
+    "shrub": 13,
+    "grass": 323462,
+    "cropland": 1542136,
+    "built-up": 138364,
+    "bare/sparse": 1880,
+    "water": 6004,
+    "wetland": 40,
+    "_pixels": 2289359
+   },
+   "sparse": {
+    "tree": 45523,
+    "shrub": 9,
+    "grass": 119084,
+    "cropland": 389188,
+    "built-up": 274863,
+    "bare/sparse": 6156,
+    "water": 4049,
+    "wetland": 5,
+    "_pixels": 838877
+   },
+   "water": {
+    "tree": 238,
+    "grass": 687,
+    "cropland": 182,
+    "built-up": 45,
+    "bare/sparse": 635,
+    "water": 6419,
+    "wetland": 1,
+    "_pixels": 8207
+   }
+  },
+  "worldcover_share": {
+   "tree": 0.0678,
+   "shrub": 0.0,
+   "grass": 0.165,
+   "cropland": 0.5346,
+   "built-up": 0.2037,
+   "bare/sparse": 0.0204,
+   "water": 0.0085,
+   "wetland": 0.0
+  }
+ },
+ "osm_buildings": {
+  "buildings_100m2": 54558,
+  "2023": {
+   "pixels_inside_buildings": 28696,
+   "called_built_like": 14424,
+   "share": 0.503,
+   "called_instead": {
+    "bare": 10328,
+    "residue": 1185,
+    "green": 1270,
+    "sparse": 1488,
+    "water": 1
+   }
+  },
+  "2025": {
+   "pixels_inside_buildings": 28697,
+   "called_built_like": 16450,
+   "share": 0.573,
+   "called_instead": {
+    "bare": 10061,
+    "residue": 945,
+    "green": 190,
+    "sparse": 1016,
+    "water": 35
+   }
+  }
+ },
+ "eye_check_sample": {
+  "release": 10842,
+  "release_date": "2026-05-28",
+  "within_days": 30,
+  "per_class": 15,
+  "kept": 90,
+  "candidates_looked_at": {
+   "bare": 25,
+   "built": 40,
+   "green": 18,
+   "residue": 16,
+   "sparse": 29,
+   "water": 47
+  },
+  "captures": {
+   "2025-09-01": 43,
+   "2025-09-12": 41,
+   "2025-09-10": 6
+  }
+ },
+ "eye_check": {
+  "labelled_by": "the coding agent viewing the cut-outs blind (AI-assisted first pass, to be confirmed by a team member)",
+  "pixels": 90,
+  "unclear": 10,
+  "by_class": {
+   "built": {
+    "pixels": 15,
+    "unclear": 2,
+    "agree": 9,
+    "share": 0.692,
+    "ci95": [
+     0.424,
+     0.873
+    ],
+    "agree_grouped": 9,
+    "share_grouped": 0.692,
+    "ci95_grouped": [
+     0.424,
+     0.873
+    ],
+    "eye_says": {
+     "built": 9,
+     "bare": 2,
+     "water": 2
+    }
+   },
+   "bare": {
+    "pixels": 15,
+    "unclear": 0,
+    "agree": 4,
+    "share": 0.267,
+    "ci95": [
+     0.109,
+     0.52
+    ],
+    "agree_grouped": 7,
+    "share_grouped": 0.467,
+    "ci95_grouped": [
+     0.248,
+     0.699
+    ],
+    "eye_says": {
+     "built": 5,
+     "bare": 4,
+     "sparse": 3,
+     "residue": 3
+    }
+   },
+   "residue": {
+    "pixels": 15,
+    "unclear": 2,
+    "agree": 3,
+    "share": 0.231,
+    "ci95": [
+     0.082,
+     0.503
+    ],
+    "agree_grouped": 10,
+    "share_grouped": 0.769,
+    "ci95_grouped": [
+     0.497,
+     0.918
+    ],
+    "eye_says": {
+     "bare": 7,
+     "residue": 3,
+     "sparse": 2,
+     "water": 1
+    }
+   },
+   "green": {
+    "pixels": 15,
+    "unclear": 0,
+    "agree": 12,
+    "share": 0.8,
+    "ci95": [
+     0.548,
+     0.93
+    ],
+    "agree_grouped": 14,
+    "share_grouped": 0.933,
+    "ci95_grouped": [
+     0.702,
+     0.988
+    ],
+    "eye_says": {
+     "green": 12,
+     "sparse": 2,
+     "water": 1
+    }
+   },
+   "sparse": {
+    "pixels": 15,
+    "unclear": 1,
+    "agree": 5,
+    "share": 0.357,
+    "ci95": [
+     0.163,
+     0.612
+    ],
+    "agree_grouped": 12,
+    "share_grouped": 0.857,
+    "ci95_grouped": [
+     0.601,
+     0.96
+    ],
+    "eye_says": {
+     "green": 7,
+     "sparse": 5,
+     "bare": 1,
+     "residue": 1
+    }
+   },
+   "water": {
+    "pixels": 15,
+    "unclear": 5,
+    "agree": 7,
+    "share": 0.7,
+    "ci95": [
+     0.397,
+     0.892
+    ],
+    "agree_grouped": 7,
+    "share_grouped": 0.7,
+    "ci95_grouped": [
+     0.397,
+     0.892
+    ],
+    "eye_says": {
+     "water": 7,
+     "bare": 2,
+     "built": 1
+    }
+   }
+  },
+  "overall_area_weighted": 0.488,
+  "overall_area_weighted_grouped": 0.761,
+  "overall_unweighted": 0.5,
+  "overall_unweighted_grouped": 0.738
+ }
+}

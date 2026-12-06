@@ -26,3 +26,6 @@ __pycache__/
 
 # Contact sheets of the reference review hold sub-metre archive cut-outs (Esri terms): published on the site, not committed
 outputs/reference_contact_sheet_*.jpg
+outputs/ground_check_sheet_*.jpg
+# candidate pixels of the ground check: an intermediate file, ground_check.py rebuilds it
+outputs/ground_check_candidates.csv
