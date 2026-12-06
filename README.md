@@ -56,7 +56,7 @@ Also: [What existed before the start](#what-existed-before-the-start) · [Reposi
 - **Ranking.** Each remaining site gets a transparent additive priority score: area, built-like surface, change strength, former cropland, access to a major road and, after the evidence ladder, confirmation. Every term is printed in `priority_reason`.
 - **Zones.** Connected patches of 100 ha or more stay one site (brief rule) but are marked `scale = zone` and get five 250 m start cells each, so the top of the queue can actually be visited.
 - **Two more open sources, checked and reported even where they failed.** Sentinel-1 radar (the pack's optional extension) and later Sentinel-2 springs, both from Microsoft Planetary Computer. Each had its acceptance test written before the run. Radar separates buildings from unchanged ground at the reference points, but not sites from fields, so it is not scored. "Green again next spring" failed its development-point check, so it is a view filter on the map, not a change to the rank (section 4.7).
-- **Evidence ladder, sub-metre step.** For the first 40 sites and the start cells of the zones among them, dated pairs from the Esri World Imagery Wayback archive. The pair is the capture closest to each Sentinel-2 date. A roof model counts new roofed structures, and every capture since 2022 brackets when they appeared. The result changes `confidence`, `priority_rank`, `priority_reason` and `sensors_used`, never the site list or the sample check.
+- **Evidence ladder, sub-metre step.** For the first 40 sites and the start cells of the zones among them, dated pairs from the Esri World Imagery Wayback archive. The pair is the capture closest to each Sentinel-2 date. A roof model counts new roofed structures, and every capture since 2022 brackets when they appeared. The result changes `confidence`, `priority_rank`, `priority_reason` and `sensors_used`, never the site list or the sample check. Further down the queue, up to rank 200, [`photos.py`](newtashkent/photos.py) adds the same archive pair without the model: photos to look at, not in the score.
 - **Output.** It writes the files required by the brief and a static web map. The map has:
   - a swipe between the two dates;
   - the queue, with a "Hide big zones" switch, and a site card (facts first, the numbers under Details);
@@ -83,6 +83,7 @@ Also: [What existed before the start](#what-existed-before-the-start) · [Reposi
 | Change type (from spectra) | other 3,115 · earthworks 1,438 · building footprint 630 · paved surface 385 · road 19 |
 | Zones (`scale = zone`, 100 ha or more) | 10 sites, 3,511.14 ha; Sentinel-2 ranks 5, 9, 10, 11, 26, 28, 31, 43, 258, 313 |
 | Sub-metre check (evidence ladder) | 40 sites and 14 zone start cells. Sites: new structures 11 · structures already there 1 · no structure visible 11 · earthworks only 3 · not checked (coarse imagery) 13 · not checked (no pair) 1; 141 new roofed structures in all. Start cells: new structures 1 · no structure visible 2 · earthworks only 3 · not checked (coarse imagery) 7 · not checked (no pair) 1 |
+| Sub-metre photos only (`photos.py`) | 152 more sites up to rank 200 (`scale = site`, not checked by `hires.py`); a before/after pair for 142, none usable for 10. No model and no status: not in the score, the confidence or the order |
 | Confidence, Sentinel-2 alone | high 501 · medium 3,120 · uncertain 1,966 |
 | Confidence after the ladder | high 495 · medium 3,117 · uncertain 1,975 (11 values changed, 42 ranks moved) |
 | Sample check, 26 points | 9 supported · 1 false positive · 1 missed · 9 correctly unchanged · 6 uncertain |
@@ -251,6 +252,8 @@ The ladder runs after the frozen Sentinel-2 run.
 
 **Eye check of the pairs.** Every pair that the model checked was also looked at on the map; the rules were not changed after this look. It found two model errors among the 40 sites. On CHG-0039 a new building with a bright white roof appears on the `after` image, the model misses it, and the site's confidence goes down to `uncertain`. On CHG-0037, a quarry, the model reads spoil heaps as new roofs. This is why the pair stays on the map next to the status.
 
+**Photos only, up to rank 200** ([`photos.py`](newtashkent/photos.py), [`outputs/photos_sites.csv`](outputs/photos_sites.csv), `data/newtashkent_hires/photos.json`). The roof model ran on the first 40 sites. So that a reviewer can still look further down the queue, the same archive lookup, pair rule and cut-out were run, without the model, for the 152 sites with `scale = site` up to rank 200 that `hires.py` did not check (zones are left out: a 400 m window shows only a corner of one). A pair was found for 142; for 10 the archive has no capture pair around the two dates. Of the `before` photos, 32 are the 2023-03-17 capture, which in the east exists only at about 0.9 m per pixel. There is no status: these photos change no score, confidence, rank or sample-check figure, and the card labels them "photos only". Every site card also shows the Sentinel-2 before/after: `build_web_data.py` writes cut-out files for the first 40 sites and the reference points, and the page cuts the same view for any other site from the map's own images.
+
 **Roof model check in New Tashkent** ([`roof_check.py`](newtashkent/roof_check.py), [`outputs/roof_check.json`](outputs/roof_check.json), [`roof_check.csv`](outputs/roof_check.csv)). The model was trained on other districts, so it was measured here against the pack's own OpenStreetMap buildings (`03_context/osm_buildings.gpkg`), with `hires.py`'s capture choice, mosaic, model and threshold unchanged. Seeded sample (seed 20261206) over a 4 × 4 grid of the area: 276 cells fully inside OSM buildings of 100 m² or more and 305 cells with no OSM building within 50 m, in 55 places.
 
 | Imagery | Places | Mapped-building cells read as roof | Empty cells read as roof |
@@ -306,7 +309,7 @@ The ladder runs after the frozen Sentinel-2 run.
 | OpenStreetMap roads and buildings (in the pack) | Distance-to-major-road priority term; buildings only as the reference of the roof model check (`roof_check.py`) | © OpenStreetMap contributors, ODbL 1.0 |
 | Copernicus Sentinel-1 RTC (gamma0), Microsoft Planetary Computer, collection `sentinel-1-rtc` | `s1.py`: radar change per pixel and site, for reference (the pack's optional extension) | Copernicus Data Policy, free and open. "Contains modified Copernicus Sentinel data [2023, 2025]". Read with Planetary Computer's anonymous token, no account |
 | Copernicus Sentinel-2 L2A, Microsoft Planetary Computer, collection `sentinel-2-l2a` (dates beyond the pack) | `seasons.py`: green in spring 2025 and spring 2026 | Copernicus Data Policy. "Contains modified Copernicus Sentinel data [2025, 2026]" |
-| Esri World Imagery Wayback | Sub-metre pairs and dates (`hires.py`, `reference_review.py`, `roof_check.py`); cut-outs on the live map | Esri, Maxar, Vantor, Earthstar Geographics and the GIS User Community. The cut-outs are not committed. *TODO: confirm the terms of use for this purpose* |
+| Esri World Imagery Wayback | Sub-metre pairs and dates (`hires.py`, `photos.py`, `reference_review.py`, `roof_check.py`); cut-outs on the live map | Esri, Maxar, Vantor, Earthstar Geographics and the GIS User Community. The cut-outs are not committed. *TODO: confirm the terms of use for this purpose* |
 | Esri World Imagery (current) | Optional "sub-metre reference" layer on the map, visual context only | as above |
 | torchvision ResNet-18, ImageNet weights | Starting point of the roof model (trained before the hackathon) | BSD-3-Clause |
 | Leaflet 1.9.4 | Web map | BSD-2-Clause |
@@ -389,6 +392,7 @@ python -m venv .venv-hires                                                      
 
    ```bash
    python newtashkent/build_web_data.py   # images, polygons, zone cells, cut-outs -> data/newtashkent/
+   python newtashkent/photos.py --top 200 # optional: sub-metre photos only (no model) for the sites up to rank 200, cached
    ```
 
    To open the map locally, serve the repository root with any static web server and open `web/index.html`:
@@ -397,7 +401,7 @@ python -m venv .venv-hires                                                      
    python -m http.server 8000             # then http://localhost:8000/web/index.html
    ```
 
-   The page loads Leaflet and the fonts from public CDNs, and the optional reference layer from Esri. The sub-metre cut-outs are not committed: locally the card shows the statuses and dates without the images, unless `hires.py` was run.
+   The page loads Leaflet and the fonts from public CDNs, and the optional reference layer from Esri. The sub-metre cut-outs are not committed: locally the card shows the statuses and dates without the images, unless `hires.py` (and `photos.py`) was run. Every site card shows a Sentinel-2 before/after: `build_web_data.py` writes cut-out files for the first 40 sites and the reference points, and the page cuts the same view for any other site from the map's own images.
 9. **Market view and data API** (extensions, section 6.1; after step 4, about 15 seconds each):
 
    ```bash
@@ -513,7 +517,7 @@ outputs/                 required files, run summaries, ladder, market and AI-no
 api/v1/                  static data API, generated by build_api.py (not committed)
 web/index.html           review queue map
 data/newtashkent/        web-map data generated from the pack and outputs/
-data/newtashkent_hires/  sub-metre results: results.json, per-place records (units/), the checked places; cut-outs are not committed
+data/newtashkent_hires/  sub-metre results: results.json, per-place records (units/), the checked places, photos.json (photos only); cut-outs are not committed
 pack/                    the official data pack goes here (not committed)
 models/                  roof-model weights for hires.py (not committed)
 ```

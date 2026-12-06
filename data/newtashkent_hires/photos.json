@@ -1,0 +1,4818 @@
+{
+ "generated": "2026-12-06T06:44",
+ "scope": "sites (scale = site) ranked up to 200 that hires.py did not check; zones left out",
+ "top": 200,
+ "imagery": "Esri World Imagery Wayback (Maxar, Vantor, Earthstar Geographics and the GIS User Community); capture dates from SRC_DATE2",
+ "pair_rule": "before = capture closest to 2023-08-17, after = capture closest to 2025-08-16, captures since 2022-01-01",
+ "used_for_ranking": false,
+ "sites": 152,
+ "with_pair": 142,
+ "sites_list": [
+  {
+   "site_id": "CHG-0049",
+   "priority_rank": 49,
+   "lat": 41.350594,
+   "lon": 69.347387,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-11-02",
+    "release": 10842,
+    "resolution_m": 0.5,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0049_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 1961.3
+    },
+    "after": {
+     "file": "chips/CHG-0049_after.jpg",
+     "date": "2025-11-02",
+     "sharpness": 4467.8
+    }
+   },
+   "window_m": 143,
+   "seconds": 2
+  },
+  {
+   "site_id": "CHG-0050",
+   "priority_rank": 50,
+   "lat": 41.302087,
+   "lon": 69.427313,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-11-02",
+    "release": 10842,
+    "resolution_m": 0.5,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0050_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 1544.5
+    },
+    "after": {
+     "file": "chips/CHG-0050_after.jpg",
+     "date": "2025-11-02",
+     "sharpness": 2771.3
+    }
+   },
+   "window_m": 400,
+   "seconds": 4
+  },
+  {
+   "site_id": "CHG-0051",
+   "priority_rank": 51,
+   "lat": 41.295144,
+   "lon": 69.425111,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-11-02",
+    "release": 10842,
+    "resolution_m": 0.5,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0051_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 2454.7
+    },
+    "after": {
+     "file": "chips/CHG-0051_after.jpg",
+     "date": "2025-11-02",
+     "sharpness": 5632.9
+    }
+   },
+   "window_m": 400,
+   "seconds": 3
+  },
+  {
+   "site_id": "CHG-0052",
+   "priority_rank": 52,
+   "lat": 41.334226,
+   "lon": 69.468298,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-09-12",
+    "release": 10842,
+    "resolution_m": 0.34,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0052_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 1448.9
+    },
+    "after": {
+     "file": "chips/CHG-0052_after.jpg",
+     "date": "2025-09-12",
+     "sharpness": 729.2
+    }
+   },
+   "window_m": 291,
+   "seconds": 2
+  },
+  {
+   "site_id": "CHG-0053",
+   "priority_rank": 53,
+   "lat": 41.20435,
+   "lon": 69.40954,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-11-02",
+    "release": 10842,
+    "resolution_m": 0.5,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0053_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 403.2
+    },
+    "after": {
+     "file": "chips/CHG-0053_after.jpg",
+     "date": "2025-11-02",
+     "sharpness": 598.8
+    }
+   },
+   "window_m": 400,
+   "seconds": 3
+  },
+  {
+   "site_id": "CHG-0054",
+   "priority_rank": 54,
+   "lat": 41.229319,
+   "lon": 69.369861,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-11-02",
+    "release": 10842,
+    "resolution_m": 0.5,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0054_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 2813.7
+    },
+    "after": {
+     "file": "chips/CHG-0054_after.jpg",
+     "date": "2025-11-02",
+     "sharpness": 6314.9
+    }
+   },
+   "window_m": 229,
+   "seconds": 2
+  },
+  {
+   "site_id": "CHG-0055",
+   "priority_rank": 55,
+   "lat": 41.333455,
+   "lon": 69.466827,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-09-12",
+    "release": 10842,
+    "resolution_m": 0.34,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0055_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 1386.6
+    },
+    "after": {
+     "file": "chips/CHG-0055_after.jpg",
+     "date": "2025-09-12",
+     "sharpness": 735.6
+    }
+   },
+   "window_m": 279,
+   "seconds": 1
+  },
+  {
+   "site_id": "CHG-0056",
+   "priority_rank": 56,
+   "lat": 41.253639,
+   "lon": 69.371577,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-11-02",
+    "release": 10842,
+    "resolution_m": 0.5,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0056_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 2345.5
+    },
+    "after": {
+     "file": "chips/CHG-0056_after.jpg",
+     "date": "2025-11-02",
+     "sharpness": 5148.4
+    }
+   },
+   "window_m": 154,
+   "seconds": 1
+  },
+  {
+   "site_id": "CHG-0057",
+   "priority_rank": 57,
+   "lat": 41.279031,
+   "lon": 69.436801,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-09-12",
+    "release": 10842,
+    "resolution_m": 0.34,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0057_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 795.1
+    },
+    "after": {
+     "file": "chips/CHG-0057_after.jpg",
+     "date": "2025-09-12",
+     "sharpness": 617.6
+    }
+   },
+   "window_m": 400,
+   "seconds": 3
+  },
+  {
+   "site_id": "CHG-0058",
+   "priority_rank": 58,
+   "lat": 41.221193,
+   "lon": 69.347864,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-11-02",
+    "release": 10842,
+    "resolution_m": 0.5,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0058_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 1238.7
+    },
+    "after": {
+     "file": "chips/CHG-0058_after.jpg",
+     "date": "2025-11-02",
+     "sharpness": 3653.2
+    }
+   },
+   "window_m": 400,
+   "seconds": 2
+  },
+  {
+   "site_id": "CHG-0059",
+   "priority_rank": 59,
+   "lat": 41.270073,
+   "lon": 69.424261,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-11-02",
+    "release": 10842,
+    "resolution_m": 0.5,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0059_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 858.1
+    },
+    "after": {
+     "file": "chips/CHG-0059_after.jpg",
+     "date": "2025-11-02",
+     "sharpness": 601.9
+    }
+   },
+   "window_m": 400,
+   "seconds": 3
+  },
+  {
+   "site_id": "CHG-0060",
+   "priority_rank": 60,
+   "lat": 41.322038,
+   "lon": 69.422991,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-11-02",
+    "release": 10842,
+    "resolution_m": 0.5,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0060_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 3176.0
+    },
+    "after": {
+     "file": "chips/CHG-0060_after.jpg",
+     "date": "2025-11-02",
+     "sharpness": 2531.3
+    }
+   },
+   "window_m": 400,
+   "seconds": 59
+  },
+  {
+   "site_id": "CHG-0061",
+   "priority_rank": 61,
+   "lat": 41.204715,
+   "lon": 69.533833,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-10-05",
+    "release": 48925,
+    "resolution_m": 0.5,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-09-01",
+    "release": 10842,
+    "resolution_m": 0.34,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0061_before.jpg",
+     "date": "2023-10-05",
+     "sharpness": 79.2
+    },
+    "after": {
+     "file": "chips/CHG-0061_after.jpg",
+     "date": "2025-09-01",
+     "sharpness": 24.9
+    }
+   },
+   "window_m": 400,
+   "seconds": 55
+  },
+  {
+   "site_id": "CHG-0062",
+   "priority_rank": 62,
+   "lat": 41.291897,
+   "lon": 69.548028,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-10-05",
+    "release": 48925,
+    "resolution_m": 0.5,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-09-01",
+    "release": 10842,
+    "resolution_m": 0.34,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0062_before.jpg",
+     "date": "2023-10-05",
+     "sharpness": 23.1
+    },
+    "after": {
+     "file": "chips/CHG-0062_after.jpg",
+     "date": "2025-09-01",
+     "sharpness": 12.0
+    }
+   },
+   "window_m": 400,
+   "seconds": 30
+  },
+  {
+   "site_id": "CHG-0063",
+   "priority_rank": 63,
+   "lat": 41.173938,
+   "lon": 69.473583,
+   "snapshots": 3,
+   "before": null,
+   "after": null,
+   "chips": {},
+   "window_m": null,
+   "seconds": 41
+  },
+  {
+   "site_id": "CHG-0064",
+   "priority_rank": 64,
+   "lat": 41.25356,
+   "lon": 69.489388,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-03-17",
+    "release": 52930,
+    "resolution_m": 0.5,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-09-12",
+    "release": 10842,
+    "resolution_m": 0.34,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0064_before.jpg",
+     "date": "2023-03-17",
+     "sharpness": 74.4
+    },
+    "after": {
+     "file": "chips/CHG-0064_after.jpg",
+     "date": "2025-09-12",
+     "sharpness": 1316.4
+    }
+   },
+   "window_m": 400,
+   "seconds": 50
+  },
+  {
+   "site_id": "CHG-0065",
+   "priority_rank": 65,
+   "lat": 41.323685,
+   "lon": 69.474514,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-09-12",
+    "release": 10842,
+    "resolution_m": 0.34,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0065_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 1807.7
+    },
+    "after": {
+     "file": "chips/CHG-0065_after.jpg",
+     "date": "2025-09-12",
+     "sharpness": 1543.9
+    }
+   },
+   "window_m": 400,
+   "seconds": 45
+  },
+  {
+   "site_id": "CHG-0066",
+   "priority_rank": 66,
+   "lat": 41.312399,
+   "lon": 69.546429,
+   "snapshots": 4,
+   "before": {
+    "date": "2023-03-17",
+    "release": 48925,
+    "resolution_m": 0.5,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-09-01",
+    "release": 10842,
+    "resolution_m": 0.34,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0066_before.jpg",
+     "date": "2023-03-17",
+     "sharpness": 77.1
+    },
+    "after": {
+     "file": "chips/CHG-0066_after.jpg",
+     "date": "2025-09-01",
+     "sharpness": 50.2
+    }
+   },
+   "window_m": 136,
+   "seconds": 26
+  },
+  {
+   "site_id": "CHG-0067",
+   "priority_rank": 67,
+   "lat": 41.209841,
+   "lon": 69.546773,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-10-05",
+    "release": 48925,
+    "resolution_m": 0.5,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-09-01",
+    "release": 10842,
+    "resolution_m": 0.34,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0067_before.jpg",
+     "date": "2023-10-05",
+     "sharpness": 57.6
+    },
+    "after": {
+     "file": "chips/CHG-0067_after.jpg",
+     "date": "2025-09-01",
+     "sharpness": 20.9
+    }
+   },
+   "window_m": 400,
+   "seconds": 26
+  },
+  {
+   "site_id": "CHG-0068",
+   "priority_rank": 68,
+   "lat": 41.319772,
+   "lon": 69.364443,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-11-02",
+    "release": 10842,
+    "resolution_m": 0.5,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0068_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 3658.2
+    },
+    "after": {
+     "file": "chips/CHG-0068_after.jpg",
+     "date": "2025-11-02",
+     "sharpness": 5441.6
+    }
+   },
+   "window_m": 292,
+   "seconds": 24
+  },
+  {
+   "site_id": "CHG-0069",
+   "priority_rank": 69,
+   "lat": 41.32745,
+   "lon": 69.442226,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-09-12",
+    "release": 10842,
+    "resolution_m": 0.34,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0069_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 1844.3
+    },
+    "after": {
+     "file": "chips/CHG-0069_after.jpg",
+     "date": "2025-09-12",
+     "sharpness": 1654.5
+    }
+   },
+   "window_m": 149,
+   "seconds": 23
+  },
+  {
+   "site_id": "CHG-0070",
+   "priority_rank": 70,
+   "lat": 41.324582,
+   "lon": 69.532183,
+   "snapshots": 4,
+   "before": {
+    "date": "2023-03-17",
+    "release": 48925,
+    "resolution_m": 0.5,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-09-01",
+    "release": 10842,
+    "resolution_m": 0.34,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0070_before.jpg",
+     "date": "2023-03-17",
+     "sharpness": 18.3
+    },
+    "after": {
+     "file": "chips/CHG-0070_after.jpg",
+     "date": "2025-09-01",
+     "sharpness": 13.4
+    }
+   },
+   "window_m": 400,
+   "seconds": 27
+  },
+  {
+   "site_id": "CHG-0071",
+   "priority_rank": 71,
+   "lat": 41.275942,
+   "lon": 69.352836,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-11-02",
+    "release": 10842,
+    "resolution_m": 0.5,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0071_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 1593.8
+    },
+    "after": {
+     "file": "chips/CHG-0071_after.jpg",
+     "date": "2025-11-02",
+     "sharpness": 4085.9
+    }
+   },
+   "window_m": 120,
+   "seconds": 23
+  },
+  {
+   "site_id": "CHG-0072",
+   "priority_rank": 72,
+   "lat": 41.311417,
+   "lon": 69.546745,
+   "snapshots": 4,
+   "before": {
+    "date": "2023-03-17",
+    "release": 48925,
+    "resolution_m": 0.5,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-09-01",
+    "release": 10842,
+    "resolution_m": 0.34,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0072_before.jpg",
+     "date": "2023-03-17",
+     "sharpness": 79.5
+    },
+    "after": {
+     "file": "chips/CHG-0072_after.jpg",
+     "date": "2025-09-01",
+     "sharpness": 47.5
+    }
+   },
+   "window_m": 255,
+   "seconds": 2
+  },
+  {
+   "site_id": "CHG-0073",
+   "priority_rank": 73,
+   "lat": 41.22026,
+   "lon": 69.500797,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-03-17",
+    "release": 52930,
+    "resolution_m": 0.5,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-09-12",
+    "release": 10842,
+    "resolution_m": 0.34,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0073_before.jpg",
+     "date": "2023-03-17",
+     "sharpness": 95.0
+    },
+    "after": {
+     "file": "chips/CHG-0073_after.jpg",
+     "date": "2025-09-12",
+     "sharpness": 63.1
+    }
+   },
+   "window_m": 400,
+   "seconds": 29
+  },
+  {
+   "site_id": "CHG-0074",
+   "priority_rank": 74,
+   "lat": 41.318973,
+   "lon": 69.45833,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-09-12",
+    "release": 10842,
+    "resolution_m": 0.34,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0074_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 1405.3
+    },
+    "after": {
+     "file": "chips/CHG-0074_after.jpg",
+     "date": "2025-09-12",
+     "sharpness": 1655.3
+    }
+   },
+   "window_m": 262,
+   "seconds": 25
+  },
+  {
+   "site_id": "CHG-0075",
+   "priority_rank": 75,
+   "lat": 41.358557,
+   "lon": 69.394693,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-11-02",
+    "release": 10842,
+    "resolution_m": 0.5,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0075_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 1000.6
+    },
+    "after": {
+     "file": "chips/CHG-0075_after.jpg",
+     "date": "2025-11-02",
+     "sharpness": 2356.3
+    }
+   },
+   "window_m": 216,
+   "seconds": 24
+  },
+  {
+   "site_id": "CHG-0076",
+   "priority_rank": 76,
+   "lat": 41.254772,
+   "lon": 69.353991,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-11-02",
+    "release": 10842,
+    "resolution_m": 0.5,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0076_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 2843.9
+    },
+    "after": {
+     "file": "chips/CHG-0076_after.jpg",
+     "date": "2025-11-02",
+     "sharpness": 7021.2
+    }
+   },
+   "window_m": 400,
+   "seconds": 25
+  },
+  {
+   "site_id": "CHG-0077",
+   "priority_rank": 77,
+   "lat": 41.298649,
+   "lon": 69.524168,
+   "snapshots": 4,
+   "before": {
+    "date": "2023-03-17",
+    "release": 48925,
+    "resolution_m": 0.5,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-09-01",
+    "release": 10842,
+    "resolution_m": 0.34,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0077_before.jpg",
+     "date": "2023-03-17",
+     "sharpness": 100.1
+    },
+    "after": {
+     "file": "chips/CHG-0077_after.jpg",
+     "date": "2025-09-01",
+     "sharpness": 44.5
+    }
+   },
+   "window_m": 390,
+   "seconds": 25
+  },
+  {
+   "site_id": "CHG-0078",
+   "priority_rank": 78,
+   "lat": 41.243254,
+   "lon": 69.369541,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-11-02",
+    "release": 10842,
+    "resolution_m": 0.5,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0078_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 3017.6
+    },
+    "after": {
+     "file": "chips/CHG-0078_after.jpg",
+     "date": "2025-11-02",
+     "sharpness": 7598.1
+    }
+   },
+   "window_m": 154,
+   "seconds": 24
+  },
+  {
+   "site_id": "CHG-0079",
+   "priority_rank": 79,
+   "lat": 41.205433,
+   "lon": 69.474746,
+   "snapshots": 3,
+   "before": null,
+   "after": null,
+   "chips": {},
+   "window_m": null,
+   "seconds": 22
+  },
+  {
+   "site_id": "CHG-0080",
+   "priority_rank": 80,
+   "lat": 41.30856,
+   "lon": 69.585299,
+   "snapshots": 4,
+   "before": {
+    "date": "2023-03-17",
+    "release": 48925,
+    "resolution_m": 0.5,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-09-01",
+    "release": 10842,
+    "resolution_m": 0.34,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0080_before.jpg",
+     "date": "2023-03-17",
+     "sharpness": 120.3
+    },
+    "after": {
+     "file": "chips/CHG-0080_after.jpg",
+     "date": "2025-09-01",
+     "sharpness": 77.2
+    }
+   },
+   "window_m": 151,
+   "seconds": 25
+  },
+  {
+   "site_id": "CHG-0081",
+   "priority_rank": 81,
+   "lat": 41.193956,
+   "lon": 69.463148,
+   "snapshots": 3,
+   "before": null,
+   "after": null,
+   "chips": {},
+   "window_m": null,
+   "seconds": 22
+  },
+  {
+   "site_id": "CHG-0082",
+   "priority_rank": 82,
+   "lat": 41.333486,
+   "lon": 69.341615,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-11-02",
+    "release": 10842,
+    "resolution_m": 0.5,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0082_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 2576.7
+    },
+    "after": {
+     "file": "chips/CHG-0082_after.jpg",
+     "date": "2025-11-02",
+     "sharpness": 4413.0
+    }
+   },
+   "window_m": 120,
+   "seconds": 24
+  },
+  {
+   "site_id": "CHG-0083",
+   "priority_rank": 83,
+   "lat": 41.316221,
+   "lon": 69.512258,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-03-17",
+    "release": 52930,
+    "resolution_m": 0.5,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-09-12",
+    "release": 10842,
+    "resolution_m": 0.34,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0083_before.jpg",
+     "date": "2023-03-17",
+     "sharpness": 326.6
+    },
+    "after": {
+     "file": "chips/CHG-0083_after.jpg",
+     "date": "2025-09-12",
+     "sharpness": 1672.5
+    }
+   },
+   "window_m": 120,
+   "seconds": 24
+  },
+  {
+   "site_id": "CHG-0084",
+   "priority_rank": 84,
+   "lat": 41.161904,
+   "lon": 69.408192,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-09-10",
+    "release": 10842,
+    "resolution_m": 0.34,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0084_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 842.0
+    },
+    "after": {
+     "file": "chips/CHG-0084_after.jpg",
+     "date": "2025-09-10",
+     "sharpness": 366.5
+    }
+   },
+   "window_m": 400,
+   "seconds": 35
+  },
+  {
+   "site_id": "CHG-0085",
+   "priority_rank": 85,
+   "lat": 41.256109,
+   "lon": 69.448658,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-09-12",
+    "release": 10842,
+    "resolution_m": 0.34,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0085_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 970.0
+    },
+    "after": {
+     "file": "chips/CHG-0085_after.jpg",
+     "date": "2025-09-12",
+     "sharpness": 1250.4
+    }
+   },
+   "window_m": 400,
+   "seconds": 25
+  },
+  {
+   "site_id": "CHG-0086",
+   "priority_rank": 86,
+   "lat": 41.195788,
+   "lon": 69.501945,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-03-17",
+    "release": 52930,
+    "resolution_m": 0.5,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-09-12",
+    "release": 10842,
+    "resolution_m": 0.34,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0086_before.jpg",
+     "date": "2023-03-17",
+     "sharpness": 14.3
+    },
+    "after": {
+     "file": "chips/CHG-0086_after.jpg",
+     "date": "2025-09-12",
+     "sharpness": 18.9
+    }
+   },
+   "window_m": 400,
+   "seconds": 27
+  },
+  {
+   "site_id": "CHG-0087",
+   "priority_rank": 87,
+   "lat": 41.241609,
+   "lon": 69.355623,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-11-02",
+    "release": 10842,
+    "resolution_m": 0.5,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0087_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 2981.7
+    },
+    "after": {
+     "file": "chips/CHG-0087_after.jpg",
+     "date": "2025-11-02",
+     "sharpness": 6886.7
+    }
+   },
+   "window_m": 303,
+   "seconds": 24
+  },
+  {
+   "site_id": "CHG-0088",
+   "priority_rank": 88,
+   "lat": 41.358747,
+   "lon": 69.403457,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-11-02",
+    "release": 10842,
+    "resolution_m": 0.5,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0088_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 808.9
+    },
+    "after": {
+     "file": "chips/CHG-0088_after.jpg",
+     "date": "2025-11-02",
+     "sharpness": 2569.8
+    }
+   },
+   "window_m": 279,
+   "seconds": 25
+  },
+  {
+   "site_id": "CHG-0089",
+   "priority_rank": 89,
+   "lat": 41.34248,
+   "lon": 69.341961,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-11-02",
+    "release": 10842,
+    "resolution_m": 0.5,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0089_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 1794.7
+    },
+    "after": {
+     "file": "chips/CHG-0089_after.jpg",
+     "date": "2025-11-02",
+     "sharpness": 4141.9
+    }
+   },
+   "window_m": 120,
+   "seconds": 23
+  },
+  {
+   "site_id": "CHG-0090",
+   "priority_rank": 90,
+   "lat": 41.308848,
+   "lon": 69.450309,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-09-12",
+    "release": 10842,
+    "resolution_m": 0.34,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0090_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 1860.6
+    },
+    "after": {
+     "file": "chips/CHG-0090_after.jpg",
+     "date": "2025-09-12",
+     "sharpness": 2050.8
+    }
+   },
+   "window_m": 400,
+   "seconds": 25
+  },
+  {
+   "site_id": "CHG-0091",
+   "priority_rank": 91,
+   "lat": 41.326177,
+   "lon": 69.517227,
+   "snapshots": 4,
+   "before": {
+    "date": "2023-03-17",
+    "release": 49849,
+    "resolution_m": 0.5,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-09-12",
+    "release": 10842,
+    "resolution_m": 0.34,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0091_before.jpg",
+     "date": "2023-03-17",
+     "sharpness": 11.9
+    },
+    "after": {
+     "file": "chips/CHG-0091_after.jpg",
+     "date": "2025-09-12",
+     "sharpness": 450.0
+    }
+   },
+   "window_m": 400,
+   "seconds": 26
+  },
+  {
+   "site_id": "CHG-0092",
+   "priority_rank": 92,
+   "lat": 41.330542,
+   "lon": 69.430879,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-11-02",
+    "release": 10842,
+    "resolution_m": 0.5,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0092_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 1977.3
+    },
+    "after": {
+     "file": "chips/CHG-0092_after.jpg",
+     "date": "2025-11-02",
+     "sharpness": 3200.5
+    }
+   },
+   "window_m": 400,
+   "seconds": 25
+  },
+  {
+   "site_id": "CHG-0093",
+   "priority_rank": 93,
+   "lat": 41.345002,
+   "lon": 69.39944,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-11-02",
+    "release": 10842,
+    "resolution_m": 0.5,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0093_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 1893.9
+    },
+    "after": {
+     "file": "chips/CHG-0093_after.jpg",
+     "date": "2025-11-02",
+     "sharpness": 5636.1
+    }
+   },
+   "window_m": 266,
+   "seconds": 25
+  },
+  {
+   "site_id": "CHG-0094",
+   "priority_rank": 94,
+   "lat": 41.281921,
+   "lon": 69.411649,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-11-02",
+    "release": 10842,
+    "resolution_m": 0.5,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0094_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 1973.5
+    },
+    "after": {
+     "file": "chips/CHG-0094_after.jpg",
+     "date": "2025-11-02",
+     "sharpness": 3958.1
+    }
+   },
+   "window_m": 342,
+   "seconds": 24
+  },
+  {
+   "site_id": "CHG-0095",
+   "priority_rank": 95,
+   "lat": 41.338237,
+   "lon": 69.403378,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-11-02",
+    "release": 10842,
+    "resolution_m": 0.5,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0095_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 2002.8
+    },
+    "after": {
+     "file": "chips/CHG-0095_after.jpg",
+     "date": "2025-11-02",
+     "sharpness": 4926.5
+    }
+   },
+   "window_m": 193,
+   "seconds": 23
+  },
+  {
+   "site_id": "CHG-0096",
+   "priority_rank": 96,
+   "lat": 41.176536,
+   "lon": 69.357255,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-09-10",
+    "release": 10842,
+    "resolution_m": 0.34,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0096_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 660.9
+    },
+    "after": {
+     "file": "chips/CHG-0096_after.jpg",
+     "date": "2025-09-10",
+     "sharpness": 286.9
+    }
+   },
+   "window_m": 400,
+   "seconds": 42
+  },
+  {
+   "site_id": "CHG-0097",
+   "priority_rank": 97,
+   "lat": 41.185592,
+   "lon": 69.489246,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-03-17",
+    "release": 52930,
+    "resolution_m": 0.5,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-09-12",
+    "release": 10842,
+    "resolution_m": 0.34,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0097_before.jpg",
+     "date": "2023-03-17",
+     "sharpness": 27.3
+    },
+    "after": {
+     "file": "chips/CHG-0097_after.jpg",
+     "date": "2025-09-12",
+     "sharpness": 26.5
+    }
+   },
+   "window_m": 400,
+   "seconds": 31
+  },
+  {
+   "site_id": "CHG-0098",
+   "priority_rank": 98,
+   "lat": 41.216918,
+   "lon": 69.356458,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-11-02",
+    "release": 10842,
+    "resolution_m": 0.5,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0098_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 1801.2
+    },
+    "after": {
+     "file": "chips/CHG-0098_after.jpg",
+     "date": "2025-11-02",
+     "sharpness": 3750.4
+    }
+   },
+   "window_m": 400,
+   "seconds": 25
+  },
+  {
+   "site_id": "CHG-0099",
+   "priority_rank": 99,
+   "lat": 41.331696,
+   "lon": 69.382181,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-11-02",
+    "release": 10842,
+    "resolution_m": 0.5,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0099_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 2165.0
+    },
+    "after": {
+     "file": "chips/CHG-0099_after.jpg",
+     "date": "2025-11-02",
+     "sharpness": 4091.3
+    }
+   },
+   "window_m": 375,
+   "seconds": 24
+  },
+  {
+   "site_id": "CHG-0100",
+   "priority_rank": 100,
+   "lat": 41.324298,
+   "lon": 69.431309,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-11-02",
+    "release": 10842,
+    "resolution_m": 0.5,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0100_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 2678.0
+    },
+    "after": {
+     "file": "chips/CHG-0100_after.jpg",
+     "date": "2025-11-02",
+     "sharpness": 3463.1
+    }
+   },
+   "window_m": 249,
+   "seconds": 25
+  },
+  {
+   "site_id": "CHG-0101",
+   "priority_rank": 101,
+   "lat": 41.280554,
+   "lon": 69.363826,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-11-02",
+    "release": 10842,
+    "resolution_m": 0.5,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0101_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 3566.1
+    },
+    "after": {
+     "file": "chips/CHG-0101_after.jpg",
+     "date": "2025-11-02",
+     "sharpness": 3820.3
+    }
+   },
+   "window_m": 212,
+   "seconds": 22
+  },
+  {
+   "site_id": "CHG-0102",
+   "priority_rank": 102,
+   "lat": 41.16545,
+   "lon": 69.450688,
+   "snapshots": 3,
+   "before": null,
+   "after": null,
+   "chips": {},
+   "window_m": null,
+   "seconds": 27
+  },
+  {
+   "site_id": "CHG-0103",
+   "priority_rank": 103,
+   "lat": 41.226255,
+   "lon": 69.43589,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-09-12",
+    "release": 10842,
+    "resolution_m": 0.34,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0103_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 526.5
+    },
+    "after": {
+     "file": "chips/CHG-0103_after.jpg",
+     "date": "2025-09-12",
+     "sharpness": 2063.3
+    }
+   },
+   "window_m": 400,
+   "seconds": 26
+  },
+  {
+   "site_id": "CHG-0104",
+   "priority_rank": 104,
+   "lat": 41.330669,
+   "lon": 69.535375,
+   "snapshots": 4,
+   "before": {
+    "date": "2023-03-17",
+    "release": 48925,
+    "resolution_m": 0.5,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-09-01",
+    "release": 10842,
+    "resolution_m": 0.34,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0104_before.jpg",
+     "date": "2023-03-17",
+     "sharpness": 33.5
+    },
+    "after": {
+     "file": "chips/CHG-0104_after.jpg",
+     "date": "2025-09-01",
+     "sharpness": 28.5
+    }
+   },
+   "window_m": 400,
+   "seconds": 28
+  },
+  {
+   "site_id": "CHG-0105",
+   "priority_rank": 105,
+   "lat": 41.327928,
+   "lon": 69.48263,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-03-17",
+    "release": 52930,
+    "resolution_m": 0.5,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-09-12",
+    "release": 10842,
+    "resolution_m": 0.34,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0105_before.jpg",
+     "date": "2023-03-17",
+     "sharpness": 150.4
+    },
+    "after": {
+     "file": "chips/CHG-0105_after.jpg",
+     "date": "2025-09-12",
+     "sharpness": 2729.0
+    }
+   },
+   "window_m": 365,
+   "seconds": 39
+  },
+  {
+   "site_id": "CHG-0106",
+   "priority_rank": 106,
+   "lat": 41.231696,
+   "lon": 69.363201,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-11-02",
+    "release": 10842,
+    "resolution_m": 0.5,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0106_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 3282.3
+    },
+    "after": {
+     "file": "chips/CHG-0106_after.jpg",
+     "date": "2025-11-02",
+     "sharpness": 5318.0
+    }
+   },
+   "window_m": 225,
+   "seconds": 25
+  },
+  {
+   "site_id": "CHG-0107",
+   "priority_rank": 107,
+   "lat": 41.274702,
+   "lon": 69.3647,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-11-02",
+    "release": 10842,
+    "resolution_m": 0.5,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0107_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 2007.8
+    },
+    "after": {
+     "file": "chips/CHG-0107_after.jpg",
+     "date": "2025-11-02",
+     "sharpness": 4034.5
+    }
+   },
+   "window_m": 129,
+   "seconds": 23
+  },
+  {
+   "site_id": "CHG-0108",
+   "priority_rank": 108,
+   "lat": 41.352278,
+   "lon": 69.350773,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-11-02",
+    "release": 10842,
+    "resolution_m": 0.5,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0108_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 3072.3
+    },
+    "after": {
+     "file": "chips/CHG-0108_after.jpg",
+     "date": "2025-11-02",
+     "sharpness": 6182.4
+    }
+   },
+   "window_m": 180,
+   "seconds": 2
+  },
+  {
+   "site_id": "CHG-0109",
+   "priority_rank": 109,
+   "lat": 41.328874,
+   "lon": 69.364089,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-11-02",
+    "release": 10842,
+    "resolution_m": 0.5,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0109_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 1853.6
+    },
+    "after": {
+     "file": "chips/CHG-0109_after.jpg",
+     "date": "2025-11-02",
+     "sharpness": 4616.7
+    }
+   },
+   "window_m": 120,
+   "seconds": 26
+  },
+  {
+   "site_id": "CHG-0110",
+   "priority_rank": 110,
+   "lat": 41.186107,
+   "lon": 69.438921,
+   "snapshots": 3,
+   "before": null,
+   "after": null,
+   "chips": {},
+   "window_m": null,
+   "seconds": 25
+  },
+  {
+   "site_id": "CHG-0111",
+   "priority_rank": 111,
+   "lat": 41.165068,
+   "lon": 69.400185,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-09-10",
+    "release": 10842,
+    "resolution_m": 0.34,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0111_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 3278.2
+    },
+    "after": {
+     "file": "chips/CHG-0111_after.jpg",
+     "date": "2025-09-10",
+     "sharpness": 346.6
+    }
+   },
+   "window_m": 400,
+   "seconds": 26
+  },
+  {
+   "site_id": "CHG-0112",
+   "priority_rank": 112,
+   "lat": 41.205335,
+   "lon": 69.39235,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-11-02",
+    "release": 10842,
+    "resolution_m": 0.5,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0112_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 1625.3
+    },
+    "after": {
+     "file": "chips/CHG-0112_after.jpg",
+     "date": "2025-11-02",
+     "sharpness": 1153.2
+    }
+   },
+   "window_m": 400,
+   "seconds": 25
+  },
+  {
+   "site_id": "CHG-0113",
+   "priority_rank": 113,
+   "lat": 41.303139,
+   "lon": 69.436095,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-09-12",
+    "release": 10842,
+    "resolution_m": 0.34,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0113_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 1929.7
+    },
+    "after": {
+     "file": "chips/CHG-0113_after.jpg",
+     "date": "2025-09-12",
+     "sharpness": 1692.3
+    }
+   },
+   "window_m": 400,
+   "seconds": 26
+  },
+  {
+   "site_id": "CHG-0114",
+   "priority_rank": 114,
+   "lat": 41.341882,
+   "lon": 69.341649,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-11-02",
+    "release": 10842,
+    "resolution_m": 0.5,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0114_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 2492.3
+    },
+    "after": {
+     "file": "chips/CHG-0114_after.jpg",
+     "date": "2025-11-02",
+     "sharpness": 5392.6
+    }
+   },
+   "window_m": 120,
+   "seconds": 1
+  },
+  {
+   "site_id": "CHG-0115",
+   "priority_rank": 115,
+   "lat": 41.215209,
+   "lon": 69.489926,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-03-17",
+    "release": 52930,
+    "resolution_m": 0.5,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-09-12",
+    "release": 10842,
+    "resolution_m": 0.34,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0115_before.jpg",
+     "date": "2023-03-17",
+     "sharpness": 33.3
+    },
+    "after": {
+     "file": "chips/CHG-0115_after.jpg",
+     "date": "2025-09-12",
+     "sharpness": 22.9
+    }
+   },
+   "window_m": 400,
+   "seconds": 30
+  },
+  {
+   "site_id": "CHG-0116",
+   "priority_rank": 116,
+   "lat": 41.311137,
+   "lon": 69.573777,
+   "snapshots": 4,
+   "before": {
+    "date": "2023-03-17",
+    "release": 48925,
+    "resolution_m": 0.5,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-09-01",
+    "release": 10842,
+    "resolution_m": 0.34,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0116_before.jpg",
+     "date": "2023-03-17",
+     "sharpness": 180.4
+    },
+    "after": {
+     "file": "chips/CHG-0116_after.jpg",
+     "date": "2025-09-01",
+     "sharpness": 103.7
+    }
+   },
+   "window_m": 337,
+   "seconds": 28
+  },
+  {
+   "site_id": "CHG-0117",
+   "priority_rank": 117,
+   "lat": 41.263075,
+   "lon": 69.343055,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-11-02",
+    "release": 10842,
+    "resolution_m": 0.5,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0117_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 2182.0
+    },
+    "after": {
+     "file": "chips/CHG-0117_after.jpg",
+     "date": "2025-11-02",
+     "sharpness": 6131.6
+    }
+   },
+   "window_m": 400,
+   "seconds": 26
+  },
+  {
+   "site_id": "CHG-0118",
+   "priority_rank": 118,
+   "lat": 41.349647,
+   "lon": 69.483585,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-03-17",
+    "release": 52930,
+    "resolution_m": 0.5,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-09-12",
+    "release": 10842,
+    "resolution_m": 0.34,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0118_before.jpg",
+     "date": "2023-03-17",
+     "sharpness": 61.7
+    },
+    "after": {
+     "file": "chips/CHG-0118_after.jpg",
+     "date": "2025-09-12",
+     "sharpness": 850.7
+    }
+   },
+   "window_m": 218,
+   "seconds": 25
+  },
+  {
+   "site_id": "CHG-0119",
+   "priority_rank": 119,
+   "lat": 41.2485,
+   "lon": 69.50726,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-03-17",
+    "release": 52930,
+    "resolution_m": 0.5,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-09-12",
+    "release": 10842,
+    "resolution_m": 0.34,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0119_before.jpg",
+     "date": "2023-03-17",
+     "sharpness": 34.3
+    },
+    "after": {
+     "file": "chips/CHG-0119_after.jpg",
+     "date": "2025-09-12",
+     "sharpness": 487.1
+    }
+   },
+   "window_m": 174,
+   "seconds": 24
+  },
+  {
+   "site_id": "CHG-0120",
+   "priority_rank": 120,
+   "lat": 41.255147,
+   "lon": 69.374841,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-11-02",
+    "release": 10842,
+    "resolution_m": 0.5,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0120_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 4909.7
+    },
+    "after": {
+     "file": "chips/CHG-0120_after.jpg",
+     "date": "2025-11-02",
+     "sharpness": 7199.7
+    }
+   },
+   "window_m": 120,
+   "seconds": 23
+  },
+  {
+   "site_id": "CHG-0121",
+   "priority_rank": 121,
+   "lat": 41.317096,
+   "lon": 69.502844,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-03-17",
+    "release": 52930,
+    "resolution_m": 0.5,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-09-12",
+    "release": 10842,
+    "resolution_m": 0.34,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0121_before.jpg",
+     "date": "2023-03-17",
+     "sharpness": 25.2
+    },
+    "after": {
+     "file": "chips/CHG-0121_after.jpg",
+     "date": "2025-09-12",
+     "sharpness": 596.3
+    }
+   },
+   "window_m": 400,
+   "seconds": 25
+  },
+  {
+   "site_id": "CHG-0122",
+   "priority_rank": 122,
+   "lat": 41.32437,
+   "lon": 69.421111,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-11-02",
+    "release": 10842,
+    "resolution_m": 0.5,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0122_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 2110.6
+    },
+    "after": {
+     "file": "chips/CHG-0122_after.jpg",
+     "date": "2025-11-02",
+     "sharpness": 3080.6
+    }
+   },
+   "window_m": 187,
+   "seconds": 23
+  },
+  {
+   "site_id": "CHG-0123",
+   "priority_rank": 123,
+   "lat": 41.272121,
+   "lon": 69.40008,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-11-02",
+    "release": 10842,
+    "resolution_m": 0.5,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0123_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 1506.7
+    },
+    "after": {
+     "file": "chips/CHG-0123_after.jpg",
+     "date": "2025-11-02",
+     "sharpness": 3239.9
+    }
+   },
+   "window_m": 400,
+   "seconds": 27
+  },
+  {
+   "site_id": "CHG-0124",
+   "priority_rank": 124,
+   "lat": 41.165447,
+   "lon": 69.372261,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-09-10",
+    "release": 10842,
+    "resolution_m": 0.34,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0124_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 2890.3
+    },
+    "after": {
+     "file": "chips/CHG-0124_after.jpg",
+     "date": "2025-09-10",
+     "sharpness": 449.4
+    }
+   },
+   "window_m": 400,
+   "seconds": 26
+  },
+  {
+   "site_id": "CHG-0125",
+   "priority_rank": 125,
+   "lat": 41.175892,
+   "lon": 69.470871,
+   "snapshots": 3,
+   "before": null,
+   "after": null,
+   "chips": {},
+   "window_m": null,
+   "seconds": 24
+  },
+  {
+   "site_id": "CHG-0126",
+   "priority_rank": 126,
+   "lat": 41.349044,
+   "lon": 69.356274,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-11-02",
+    "release": 10842,
+    "resolution_m": 0.5,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0126_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 2970.6
+    },
+    "after": {
+     "file": "chips/CHG-0126_after.jpg",
+     "date": "2025-11-02",
+     "sharpness": 5731.6
+    }
+   },
+   "window_m": 191,
+   "seconds": 24
+  },
+  {
+   "site_id": "CHG-0127",
+   "priority_rank": 127,
+   "lat": 41.351633,
+   "lon": 69.60039,
+   "snapshots": 4,
+   "before": {
+    "date": "2023-03-17",
+    "release": 48925,
+    "resolution_m": 0.5,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-09-01",
+    "release": 10842,
+    "resolution_m": 0.34,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0127_before.jpg",
+     "date": "2023-03-17",
+     "sharpness": 23.8
+    },
+    "after": {
+     "file": "chips/CHG-0127_after.jpg",
+     "date": "2025-09-01",
+     "sharpness": 23.9
+    }
+   },
+   "window_m": 400,
+   "seconds": 31
+  },
+  {
+   "site_id": "CHG-0128",
+   "priority_rank": 128,
+   "lat": 41.341602,
+   "lon": 69.568558,
+   "snapshots": 4,
+   "before": {
+    "date": "2023-03-17",
+    "release": 48925,
+    "resolution_m": 0.5,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-09-01",
+    "release": 10842,
+    "resolution_m": 0.34,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0128_before.jpg",
+     "date": "2023-03-17",
+     "sharpness": 32.6
+    },
+    "after": {
+     "file": "chips/CHG-0128_after.jpg",
+     "date": "2025-09-01",
+     "sharpness": 29.2
+    }
+   },
+   "window_m": 400,
+   "seconds": 30
+  },
+  {
+   "site_id": "CHG-0129",
+   "priority_rank": 129,
+   "lat": 41.338332,
+   "lon": 69.346147,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-11-02",
+    "release": 10842,
+    "resolution_m": 0.5,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0129_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 1543.2
+    },
+    "after": {
+     "file": "chips/CHG-0129_after.jpg",
+     "date": "2025-11-02",
+     "sharpness": 4075.7
+    }
+   },
+   "window_m": 400,
+   "seconds": 26
+  },
+  {
+   "site_id": "CHG-0130",
+   "priority_rank": 130,
+   "lat": 41.328892,
+   "lon": 69.370386,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-11-02",
+    "release": 10842,
+    "resolution_m": 0.5,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0130_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 1775.9
+    },
+    "after": {
+     "file": "chips/CHG-0130_after.jpg",
+     "date": "2025-11-02",
+     "sharpness": 4331.1
+    }
+   },
+   "window_m": 400,
+   "seconds": 26
+  },
+  {
+   "site_id": "CHG-0131",
+   "priority_rank": 131,
+   "lat": 41.235943,
+   "lon": 69.355277,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-11-02",
+    "release": 10842,
+    "resolution_m": 0.5,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0131_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 2526.5
+    },
+    "after": {
+     "file": "chips/CHG-0131_after.jpg",
+     "date": "2025-11-02",
+     "sharpness": 7444.5
+    }
+   },
+   "window_m": 228,
+   "seconds": 25
+  },
+  {
+   "site_id": "CHG-0132",
+   "priority_rank": 132,
+   "lat": 41.217147,
+   "lon": 69.483207,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-03-17",
+    "release": 52930,
+    "resolution_m": 0.5,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-09-12",
+    "release": 10842,
+    "resolution_m": 0.34,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0132_before.jpg",
+     "date": "2023-03-17",
+     "sharpness": 18.6
+    },
+    "after": {
+     "file": "chips/CHG-0132_after.jpg",
+     "date": "2025-09-12",
+     "sharpness": 17.5
+    }
+   },
+   "window_m": 400,
+   "seconds": 27
+  },
+  {
+   "site_id": "CHG-0133",
+   "priority_rank": 133,
+   "lat": 41.161134,
+   "lon": 69.456656,
+   "snapshots": 3,
+   "before": null,
+   "after": null,
+   "chips": {},
+   "window_m": null,
+   "seconds": 22
+  },
+  {
+   "site_id": "CHG-0134",
+   "priority_rank": 134,
+   "lat": 41.299213,
+   "lon": 69.550837,
+   "snapshots": 4,
+   "before": {
+    "date": "2023-03-17",
+    "release": 48925,
+    "resolution_m": 0.5,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-09-01",
+    "release": 10842,
+    "resolution_m": 0.34,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0134_before.jpg",
+     "date": "2023-03-17",
+     "sharpness": 13.5
+    },
+    "after": {
+     "file": "chips/CHG-0134_after.jpg",
+     "date": "2025-09-01",
+     "sharpness": 10.9
+    }
+   },
+   "window_m": 400,
+   "seconds": 28
+  },
+  {
+   "site_id": "CHG-0135",
+   "priority_rank": 135,
+   "lat": 41.271853,
+   "lon": 69.517889,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-10-05",
+    "release": 49849,
+    "resolution_m": 0.5,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-09-12",
+    "release": 10842,
+    "resolution_m": 0.34,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0135_before.jpg",
+     "date": "2023-10-05",
+     "sharpness": 43.5
+    },
+    "after": {
+     "file": "chips/CHG-0135_after.jpg",
+     "date": "2025-09-12",
+     "sharpness": 411.9
+    }
+   },
+   "window_m": 400,
+   "seconds": 30
+  },
+  {
+   "site_id": "CHG-0136",
+   "priority_rank": 136,
+   "lat": 41.333702,
+   "lon": 69.442659,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-09-12",
+    "release": 10842,
+    "resolution_m": 0.34,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0136_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 1559.7
+    },
+    "after": {
+     "file": "chips/CHG-0136_after.jpg",
+     "date": "2025-09-12",
+     "sharpness": 1617.9
+    }
+   },
+   "window_m": 329,
+   "seconds": 25
+  },
+  {
+   "site_id": "CHG-0137",
+   "priority_rank": 137,
+   "lat": 41.324479,
+   "lon": 69.357634,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-11-02",
+    "release": 10842,
+    "resolution_m": 0.5,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0137_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 2953.6
+    },
+    "after": {
+     "file": "chips/CHG-0137_after.jpg",
+     "date": "2025-11-02",
+     "sharpness": 6319.7
+    }
+   },
+   "window_m": 126,
+   "seconds": 24
+  },
+  {
+   "site_id": "CHG-0138",
+   "priority_rank": 138,
+   "lat": 41.243821,
+   "lon": 69.369814,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-11-02",
+    "release": 10842,
+    "resolution_m": 0.5,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0138_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 2268.3
+    },
+    "after": {
+     "file": "chips/CHG-0138_after.jpg",
+     "date": "2025-11-02",
+     "sharpness": 6817.5
+    }
+   },
+   "window_m": 120,
+   "seconds": 1
+  },
+  {
+   "site_id": "CHG-0139",
+   "priority_rank": 139,
+   "lat": 41.26907,
+   "lon": 69.415411,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-11-02",
+    "release": 10842,
+    "resolution_m": 0.5,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0139_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 875.0
+    },
+    "after": {
+     "file": "chips/CHG-0139_after.jpg",
+     "date": "2025-11-02",
+     "sharpness": 946.5
+    }
+   },
+   "window_m": 400,
+   "seconds": 26
+  },
+  {
+   "site_id": "CHG-0140",
+   "priority_rank": 140,
+   "lat": 41.346508,
+   "lon": 69.44866,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-09-12",
+    "release": 10842,
+    "resolution_m": 0.34,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0140_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 948.3
+    },
+    "after": {
+     "file": "chips/CHG-0140_after.jpg",
+     "date": "2025-09-12",
+     "sharpness": 905.5
+    }
+   },
+   "window_m": 400,
+   "seconds": 30
+  },
+  {
+   "site_id": "CHG-0141",
+   "priority_rank": 141,
+   "lat": 41.316174,
+   "lon": 69.463538,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-09-12",
+    "release": 10842,
+    "resolution_m": 0.34,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0141_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 1347.1
+    },
+    "after": {
+     "file": "chips/CHG-0141_after.jpg",
+     "date": "2025-09-12",
+     "sharpness": 1132.8
+    }
+   },
+   "window_m": 400,
+   "seconds": 30
+  },
+  {
+   "site_id": "CHG-0142",
+   "priority_rank": 142,
+   "lat": 41.285063,
+   "lon": 69.507729,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-03-17",
+    "release": 52930,
+    "resolution_m": 0.5,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-09-12",
+    "release": 10842,
+    "resolution_m": 0.34,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0142_before.jpg",
+     "date": "2023-03-17",
+     "sharpness": 12.3
+    },
+    "after": {
+     "file": "chips/CHG-0142_after.jpg",
+     "date": "2025-09-12",
+     "sharpness": 240.9
+    }
+   },
+   "window_m": 400,
+   "seconds": 26
+  },
+  {
+   "site_id": "CHG-0143",
+   "priority_rank": 143,
+   "lat": 41.237288,
+   "lon": 69.341413,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-11-02",
+    "release": 10842,
+    "resolution_m": 0.5,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0143_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 1630.5
+    },
+    "after": {
+     "file": "chips/CHG-0143_after.jpg",
+     "date": "2025-11-02",
+     "sharpness": 3551.5
+    }
+   },
+   "window_m": 138,
+   "seconds": 54
+  },
+  {
+   "site_id": "CHG-0144",
+   "priority_rank": 144,
+   "lat": 41.328803,
+   "lon": 69.382656,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-11-02",
+    "release": 10842,
+    "resolution_m": 0.5,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0144_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 1450.0
+    },
+    "after": {
+     "file": "chips/CHG-0144_after.jpg",
+     "date": "2025-11-02",
+     "sharpness": 3283.8
+    }
+   },
+   "window_m": 400,
+   "seconds": 26
+  },
+  {
+   "site_id": "CHG-0145",
+   "priority_rank": 145,
+   "lat": 41.266836,
+   "lon": 69.371324,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-11-02",
+    "release": 10842,
+    "resolution_m": 0.5,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0145_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 1353.6
+    },
+    "after": {
+     "file": "chips/CHG-0145_after.jpg",
+     "date": "2025-11-02",
+     "sharpness": 2664.4
+    }
+   },
+   "window_m": 216,
+   "seconds": 24
+  },
+  {
+   "site_id": "CHG-0146",
+   "priority_rank": 146,
+   "lat": 41.191279,
+   "lon": 69.418863,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-11-02",
+    "release": 10842,
+    "resolution_m": 0.5,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0146_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 1647.1
+    },
+    "after": {
+     "file": "chips/CHG-0146_after.jpg",
+     "date": "2025-11-02",
+     "sharpness": 4473.7
+    }
+   },
+   "window_m": 263,
+   "seconds": 24
+  },
+  {
+   "site_id": "CHG-0147",
+   "priority_rank": 147,
+   "lat": 41.249535,
+   "lon": 69.343445,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-11-02",
+    "release": 10842,
+    "resolution_m": 0.5,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0147_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 1804.6
+    },
+    "after": {
+     "file": "chips/CHG-0147_after.jpg",
+     "date": "2025-11-02",
+     "sharpness": 5344.7
+    }
+   },
+   "window_m": 342,
+   "seconds": 29
+  },
+  {
+   "site_id": "CHG-0148",
+   "priority_rank": 148,
+   "lat": 41.342427,
+   "lon": 69.47557,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-09-12",
+    "release": 10842,
+    "resolution_m": 0.34,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0148_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 897.5
+    },
+    "after": {
+     "file": "chips/CHG-0148_after.jpg",
+     "date": "2025-09-12",
+     "sharpness": 665.6
+    }
+   },
+   "window_m": 179,
+   "seconds": 25
+  },
+  {
+   "site_id": "CHG-0149",
+   "priority_rank": 149,
+   "lat": 41.180065,
+   "lon": 69.364902,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-09-10",
+    "release": 10842,
+    "resolution_m": 0.34,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0149_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 638.4
+    },
+    "after": {
+     "file": "chips/CHG-0149_after.jpg",
+     "date": "2025-09-10",
+     "sharpness": 580.3
+    }
+   },
+   "window_m": 400,
+   "seconds": 28
+  },
+  {
+   "site_id": "CHG-0150",
+   "priority_rank": 150,
+   "lat": 41.308645,
+   "lon": 69.58614,
+   "snapshots": 4,
+   "before": {
+    "date": "2023-03-17",
+    "release": 48925,
+    "resolution_m": 0.5,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-09-01",
+    "release": 10842,
+    "resolution_m": 0.34,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0150_before.jpg",
+     "date": "2023-03-17",
+     "sharpness": 186.7
+    },
+    "after": {
+     "file": "chips/CHG-0150_after.jpg",
+     "date": "2025-09-01",
+     "sharpness": 121.0
+    }
+   },
+   "window_m": 120,
+   "seconds": 1
+  },
+  {
+   "site_id": "CHG-0151",
+   "priority_rank": 151,
+   "lat": 41.248741,
+   "lon": 69.353305,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-11-02",
+    "release": 10842,
+    "resolution_m": 0.5,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0151_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 3349.6
+    },
+    "after": {
+     "file": "chips/CHG-0151_after.jpg",
+     "date": "2025-11-02",
+     "sharpness": 7326.4
+    }
+   },
+   "window_m": 120,
+   "seconds": 25
+  },
+  {
+   "site_id": "CHG-0152",
+   "priority_rank": 152,
+   "lat": 41.274382,
+   "lon": 69.382988,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-11-02",
+    "release": 10842,
+    "resolution_m": 0.5,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0152_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 1836.1
+    },
+    "after": {
+     "file": "chips/CHG-0152_after.jpg",
+     "date": "2025-11-02",
+     "sharpness": 4088.2
+    }
+   },
+   "window_m": 340,
+   "seconds": 30
+  },
+  {
+   "site_id": "CHG-0153",
+   "priority_rank": 153,
+   "lat": 41.314244,
+   "lon": 69.525143,
+   "snapshots": 4,
+   "before": {
+    "date": "2023-03-17",
+    "release": 48925,
+    "resolution_m": 0.5,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-09-01",
+    "release": 10842,
+    "resolution_m": 0.34,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0153_before.jpg",
+     "date": "2023-03-17",
+     "sharpness": 277.2
+    },
+    "after": {
+     "file": "chips/CHG-0153_after.jpg",
+     "date": "2025-09-01",
+     "sharpness": 110.0
+    }
+   },
+   "window_m": 120,
+   "seconds": 23
+  },
+  {
+   "site_id": "CHG-0154",
+   "priority_rank": 154,
+   "lat": 41.277676,
+   "lon": 69.413386,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-11-02",
+    "release": 10842,
+    "resolution_m": 0.5,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0154_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 1200.4
+    },
+    "after": {
+     "file": "chips/CHG-0154_after.jpg",
+     "date": "2025-11-02",
+     "sharpness": 1623.0
+    }
+   },
+   "window_m": 400,
+   "seconds": 26
+  },
+  {
+   "site_id": "CHG-0155",
+   "priority_rank": 155,
+   "lat": 41.244134,
+   "lon": 69.356574,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-11-02",
+    "release": 10842,
+    "resolution_m": 0.5,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0155_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 2115.7
+    },
+    "after": {
+     "file": "chips/CHG-0155_after.jpg",
+     "date": "2025-11-02",
+     "sharpness": 5130.1
+    }
+   },
+   "window_m": 120,
+   "seconds": 24
+  },
+  {
+   "site_id": "CHG-0156",
+   "priority_rank": 156,
+   "lat": 41.303938,
+   "lon": 69.519352,
+   "snapshots": 4,
+   "before": {
+    "date": "2023-03-17",
+    "release": 49849,
+    "resolution_m": 0.5,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-09-12",
+    "release": 10842,
+    "resolution_m": 0.34,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0156_before.jpg",
+     "date": "2023-03-17",
+     "sharpness": 92.6
+    },
+    "after": {
+     "file": "chips/CHG-0156_after.jpg",
+     "date": "2025-09-12",
+     "sharpness": 870.8
+    }
+   },
+   "window_m": 329,
+   "seconds": 27
+  },
+  {
+   "site_id": "CHG-0157",
+   "priority_rank": 157,
+   "lat": 41.251159,
+   "lon": 69.356053,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-11-02",
+    "release": 10842,
+    "resolution_m": 0.5,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0157_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 4120.3
+    },
+    "after": {
+     "file": "chips/CHG-0157_after.jpg",
+     "date": "2025-11-02",
+     "sharpness": 7542.5
+    }
+   },
+   "window_m": 180,
+   "seconds": 24
+  },
+  {
+   "site_id": "CHG-0158",
+   "priority_rank": 158,
+   "lat": 41.309461,
+   "lon": 69.352592,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-11-02",
+    "release": 10842,
+    "resolution_m": 0.5,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0158_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 1236.7
+    },
+    "after": {
+     "file": "chips/CHG-0158_after.jpg",
+     "date": "2025-11-02",
+     "sharpness": 3502.6
+    }
+   },
+   "window_m": 400,
+   "seconds": 25
+  },
+  {
+   "site_id": "CHG-0159",
+   "priority_rank": 159,
+   "lat": 41.235101,
+   "lon": 69.441391,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-09-12",
+    "release": 10842,
+    "resolution_m": 0.34,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0159_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 381.4
+    },
+    "after": {
+     "file": "chips/CHG-0159_after.jpg",
+     "date": "2025-09-12",
+     "sharpness": 1489.7
+    }
+   },
+   "window_m": 400,
+   "seconds": 27
+  },
+  {
+   "site_id": "CHG-0160",
+   "priority_rank": 160,
+   "lat": 41.269641,
+   "lon": 69.609399,
+   "snapshots": 3,
+   "before": null,
+   "after": null,
+   "chips": {},
+   "window_m": null,
+   "seconds": 10
+  },
+  {
+   "site_id": "CHG-0161",
+   "priority_rank": 161,
+   "lat": 41.324331,
+   "lon": 69.41931,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-11-02",
+    "release": 10842,
+    "resolution_m": 0.5,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0161_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 1983.0
+    },
+    "after": {
+     "file": "chips/CHG-0161_after.jpg",
+     "date": "2025-11-02",
+     "sharpness": 2801.3
+    }
+   },
+   "window_m": 247,
+   "seconds": 24
+  },
+  {
+   "site_id": "CHG-0162",
+   "priority_rank": 162,
+   "lat": 41.345887,
+   "lon": 69.435096,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-09-12",
+    "release": 10842,
+    "resolution_m": 0.34,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0162_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 1141.2
+    },
+    "after": {
+     "file": "chips/CHG-0162_after.jpg",
+     "date": "2025-09-12",
+     "sharpness": 2273.5
+    }
+   },
+   "window_m": 400,
+   "seconds": 25
+  },
+  {
+   "site_id": "CHG-0163",
+   "priority_rank": 163,
+   "lat": 41.267474,
+   "lon": 69.379189,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-11-02",
+    "release": 10842,
+    "resolution_m": 0.5,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0163_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 925.2
+    },
+    "after": {
+     "file": "chips/CHG-0163_after.jpg",
+     "date": "2025-11-02",
+     "sharpness": 2165.0
+    }
+   },
+   "window_m": 400,
+   "seconds": 25
+  },
+  {
+   "site_id": "CHG-0164",
+   "priority_rank": 164,
+   "lat": 41.195582,
+   "lon": 69.373141,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-11-02",
+    "release": 10842,
+    "resolution_m": 0.5,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0164_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 1131.6
+    },
+    "after": {
+     "file": "chips/CHG-0164_after.jpg",
+     "date": "2025-11-02",
+     "sharpness": 2639.8
+    }
+   },
+   "window_m": 400,
+   "seconds": 25
+  },
+  {
+   "site_id": "CHG-0165",
+   "priority_rank": 165,
+   "lat": 41.258164,
+   "lon": 69.347612,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-11-02",
+    "release": 10842,
+    "resolution_m": 0.5,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0165_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 1950.4
+    },
+    "after": {
+     "file": "chips/CHG-0165_after.jpg",
+     "date": "2025-11-02",
+     "sharpness": 5275.3
+    }
+   },
+   "window_m": 305,
+   "seconds": 25
+  },
+  {
+   "site_id": "CHG-0166",
+   "priority_rank": 166,
+   "lat": 41.307012,
+   "lon": 69.466715,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-09-12",
+    "release": 10842,
+    "resolution_m": 0.34,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0166_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 1860.8
+    },
+    "after": {
+     "file": "chips/CHG-0166_after.jpg",
+     "date": "2025-09-12",
+     "sharpness": 2016.2
+    }
+   },
+   "window_m": 313,
+   "seconds": 24
+  },
+  {
+   "site_id": "CHG-0167",
+   "priority_rank": 167,
+   "lat": 41.219735,
+   "lon": 69.510744,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-03-17",
+    "release": 52930,
+    "resolution_m": 0.5,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-09-01",
+    "release": 10842,
+    "resolution_m": 0.34,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0167_before.jpg",
+     "date": "2023-03-17",
+     "sharpness": 18.4
+    },
+    "after": {
+     "file": "chips/CHG-0167_after.jpg",
+     "date": "2025-09-01",
+     "sharpness": 19.8
+    }
+   },
+   "window_m": 400,
+   "seconds": 26
+  },
+  {
+   "site_id": "CHG-0168",
+   "priority_rank": 168,
+   "lat": 41.264274,
+   "lon": 69.580878,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-10-05",
+    "release": 48925,
+    "resolution_m": 0.5,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-09-01",
+    "release": 10842,
+    "resolution_m": 0.34,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0168_before.jpg",
+     "date": "2023-10-05",
+     "sharpness": 75.4
+    },
+    "after": {
+     "file": "chips/CHG-0168_after.jpg",
+     "date": "2025-09-01",
+     "sharpness": 21.3
+    }
+   },
+   "window_m": 400,
+   "seconds": 28
+  },
+  {
+   "site_id": "CHG-0169",
+   "priority_rank": 169,
+   "lat": 41.211753,
+   "lon": 69.341582,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-11-02",
+    "release": 10842,
+    "resolution_m": 0.5,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0169_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 1018.7
+    },
+    "after": {
+     "file": "chips/CHG-0169_after.jpg",
+     "date": "2025-11-02",
+     "sharpness": 2210.0
+    }
+   },
+   "window_m": 400,
+   "seconds": 25
+  },
+  {
+   "site_id": "CHG-0170",
+   "priority_rank": 170,
+   "lat": 41.349821,
+   "lon": 69.376336,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-11-02",
+    "release": 10842,
+    "resolution_m": 0.5,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0170_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 1319.6
+    },
+    "after": {
+     "file": "chips/CHG-0170_after.jpg",
+     "date": "2025-11-02",
+     "sharpness": 3376.2
+    }
+   },
+   "window_m": 120,
+   "seconds": 24
+  },
+  {
+   "site_id": "CHG-0171",
+   "priority_rank": 171,
+   "lat": 41.318063,
+   "lon": 69.451642,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-09-12",
+    "release": 10842,
+    "resolution_m": 0.34,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0171_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 2033.2
+    },
+    "after": {
+     "file": "chips/CHG-0171_after.jpg",
+     "date": "2025-09-12",
+     "sharpness": 1748.5
+    }
+   },
+   "window_m": 266,
+   "seconds": 24
+  },
+  {
+   "site_id": "CHG-0172",
+   "priority_rank": 172,
+   "lat": 41.272627,
+   "lon": 69.514328,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-03-17",
+    "release": 52930,
+    "resolution_m": 0.5,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-09-12",
+    "release": 10842,
+    "resolution_m": 0.34,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0172_before.jpg",
+     "date": "2023-03-17",
+     "sharpness": 29.5
+    },
+    "after": {
+     "file": "chips/CHG-0172_after.jpg",
+     "date": "2025-09-12",
+     "sharpness": 392.7
+    }
+   },
+   "window_m": 129,
+   "seconds": 23
+  },
+  {
+   "site_id": "CHG-0173",
+   "priority_rank": 173,
+   "lat": 41.33198,
+   "lon": 69.523721,
+   "snapshots": 4,
+   "before": {
+    "date": "2023-03-17",
+    "release": 48925,
+    "resolution_m": 0.5,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-09-01",
+    "release": 10842,
+    "resolution_m": 0.34,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0173_before.jpg",
+     "date": "2023-03-17",
+     "sharpness": 189.6
+    },
+    "after": {
+     "file": "chips/CHG-0173_after.jpg",
+     "date": "2025-09-01",
+     "sharpness": 94.6
+    }
+   },
+   "window_m": 400,
+   "seconds": 27
+  },
+  {
+   "site_id": "CHG-0174",
+   "priority_rank": 174,
+   "lat": 41.327674,
+   "lon": 69.348492,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-11-02",
+    "release": 10842,
+    "resolution_m": 0.5,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0174_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 2204.6
+    },
+    "after": {
+     "file": "chips/CHG-0174_after.jpg",
+     "date": "2025-11-02",
+     "sharpness": 6150.1
+    }
+   },
+   "window_m": 120,
+   "seconds": 23
+  },
+  {
+   "site_id": "CHG-0175",
+   "priority_rank": 175,
+   "lat": 41.199205,
+   "lon": 69.442892,
+   "snapshots": 3,
+   "before": null,
+   "after": null,
+   "chips": {},
+   "window_m": null,
+   "seconds": 22
+  },
+  {
+   "site_id": "CHG-0176",
+   "priority_rank": 176,
+   "lat": 41.266382,
+   "lon": 69.364584,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-11-02",
+    "release": 10842,
+    "resolution_m": 0.5,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0176_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 2949.7
+    },
+    "after": {
+     "file": "chips/CHG-0176_after.jpg",
+     "date": "2025-11-02",
+     "sharpness": 5742.8
+    }
+   },
+   "window_m": 120,
+   "seconds": 23
+  },
+  {
+   "site_id": "CHG-0177",
+   "priority_rank": 177,
+   "lat": 41.278133,
+   "lon": 69.375834,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-11-02",
+    "release": 10842,
+    "resolution_m": 0.5,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0177_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 3332.5
+    },
+    "after": {
+     "file": "chips/CHG-0177_after.jpg",
+     "date": "2025-11-02",
+     "sharpness": 7748.4
+    }
+   },
+   "window_m": 150,
+   "seconds": 23
+  },
+  {
+   "site_id": "CHG-0178",
+   "priority_rank": 178,
+   "lat": 41.244185,
+   "lon": 69.370144,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-11-02",
+    "release": 10842,
+    "resolution_m": 0.5,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0178_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 1856.1
+    },
+    "after": {
+     "file": "chips/CHG-0178_after.jpg",
+     "date": "2025-11-02",
+     "sharpness": 7414.0
+    }
+   },
+   "window_m": 120,
+   "seconds": 0
+  },
+  {
+   "site_id": "CHG-0179",
+   "priority_rank": 179,
+   "lat": 41.338653,
+   "lon": 69.426267,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-11-02",
+    "release": 10842,
+    "resolution_m": 0.5,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0179_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 1988.2
+    },
+    "after": {
+     "file": "chips/CHG-0179_after.jpg",
+     "date": "2025-11-02",
+     "sharpness": 2505.6
+    }
+   },
+   "window_m": 400,
+   "seconds": 26
+  },
+  {
+   "site_id": "CHG-0180",
+   "priority_rank": 180,
+   "lat": 41.346148,
+   "lon": 69.386545,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-11-02",
+    "release": 10842,
+    "resolution_m": 0.5,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0180_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 2125.0
+    },
+    "after": {
+     "file": "chips/CHG-0180_after.jpg",
+     "date": "2025-11-02",
+     "sharpness": 3442.4
+    }
+   },
+   "window_m": 120,
+   "seconds": 24
+  },
+  {
+   "site_id": "CHG-0181",
+   "priority_rank": 181,
+   "lat": 41.320076,
+   "lon": 69.510019,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-03-17",
+    "release": 52930,
+    "resolution_m": 0.5,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-09-12",
+    "release": 10842,
+    "resolution_m": 0.34,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0181_before.jpg",
+     "date": "2023-03-17",
+     "sharpness": 120.8
+    },
+    "after": {
+     "file": "chips/CHG-0181_after.jpg",
+     "date": "2025-09-12",
+     "sharpness": 851.0
+    }
+   },
+   "window_m": 120,
+   "seconds": 24
+  },
+  {
+   "site_id": "CHG-0182",
+   "priority_rank": 182,
+   "lat": 41.217334,
+   "lon": 69.522879,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-10-05",
+    "release": 48925,
+    "resolution_m": 0.5,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-09-01",
+    "release": 10842,
+    "resolution_m": 0.34,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0182_before.jpg",
+     "date": "2023-10-05",
+     "sharpness": 114.0
+    },
+    "after": {
+     "file": "chips/CHG-0182_after.jpg",
+     "date": "2025-09-01",
+     "sharpness": 42.6
+    }
+   },
+   "window_m": 400,
+   "seconds": 29
+  },
+  {
+   "site_id": "CHG-0183",
+   "priority_rank": 183,
+   "lat": 41.264364,
+   "lon": 69.345193,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-11-02",
+    "release": 10842,
+    "resolution_m": 0.5,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0183_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 2330.6
+    },
+    "after": {
+     "file": "chips/CHG-0183_after.jpg",
+     "date": "2025-11-02",
+     "sharpness": 5383.5
+    }
+   },
+   "window_m": 400,
+   "seconds": 25
+  },
+  {
+   "site_id": "CHG-0184",
+   "priority_rank": 184,
+   "lat": 41.348349,
+   "lon": 69.480947,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-09-12",
+    "release": 10842,
+    "resolution_m": 0.34,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0184_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 80.4
+    },
+    "after": {
+     "file": "chips/CHG-0184_after.jpg",
+     "date": "2025-09-12",
+     "sharpness": 1042.6
+    }
+   },
+   "window_m": 317,
+   "seconds": 26
+  },
+  {
+   "site_id": "CHG-0185",
+   "priority_rank": 185,
+   "lat": 41.30562,
+   "lon": 69.603463,
+   "snapshots": 4,
+   "before": {
+    "date": "2023-03-17",
+    "release": 48925,
+    "resolution_m": 0.5,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-09-01",
+    "release": 10842,
+    "resolution_m": 0.34,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0185_before.jpg",
+     "date": "2023-03-17",
+     "sharpness": 270.2
+    },
+    "after": {
+     "file": "chips/CHG-0185_after.jpg",
+     "date": "2025-09-01",
+     "sharpness": 160.6
+    }
+   },
+   "window_m": 120,
+   "seconds": 25
+  },
+  {
+   "site_id": "CHG-0186",
+   "priority_rank": 186,
+   "lat": 41.267177,
+   "lon": 69.452366,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-09-12",
+    "release": 10842,
+    "resolution_m": 0.34,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0186_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 1368.7
+    },
+    "after": {
+     "file": "chips/CHG-0186_after.jpg",
+     "date": "2025-09-12",
+     "sharpness": 3019.4
+    }
+   },
+   "window_m": 400,
+   "seconds": 26
+  },
+  {
+   "site_id": "CHG-0187",
+   "priority_rank": 187,
+   "lat": 41.183758,
+   "lon": 69.439261,
+   "snapshots": 3,
+   "before": null,
+   "after": null,
+   "chips": {},
+   "window_m": null,
+   "seconds": 25
+  },
+  {
+   "site_id": "CHG-0188",
+   "priority_rank": 188,
+   "lat": 41.3468,
+   "lon": 69.457396,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-09-12",
+    "release": 10842,
+    "resolution_m": 0.34,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0188_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 802.7
+    },
+    "after": {
+     "file": "chips/CHG-0188_after.jpg",
+     "date": "2025-09-12",
+     "sharpness": 1022.8
+    }
+   },
+   "window_m": 400,
+   "seconds": 25
+  },
+  {
+   "site_id": "CHG-0189",
+   "priority_rank": 189,
+   "lat": 41.246226,
+   "lon": 69.364548,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-11-02",
+    "release": 10842,
+    "resolution_m": 0.5,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0189_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 2219.6
+    },
+    "after": {
+     "file": "chips/CHG-0189_after.jpg",
+     "date": "2025-11-02",
+     "sharpness": 4904.3
+    }
+   },
+   "window_m": 268,
+   "seconds": 25
+  },
+  {
+   "site_id": "CHG-0190",
+   "priority_rank": 190,
+   "lat": 41.326194,
+   "lon": 69.47437,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-09-12",
+    "release": 10842,
+    "resolution_m": 0.34,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0190_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 2549.6
+    },
+    "after": {
+     "file": "chips/CHG-0190_after.jpg",
+     "date": "2025-09-12",
+     "sharpness": 1774.1
+    }
+   },
+   "window_m": 141,
+   "seconds": 24
+  },
+  {
+   "site_id": "CHG-0191",
+   "priority_rank": 191,
+   "lat": 41.359203,
+   "lon": 69.342456,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-11-02",
+    "release": 10842,
+    "resolution_m": 0.5,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0191_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 1260.5
+    },
+    "after": {
+     "file": "chips/CHG-0191_after.jpg",
+     "date": "2025-11-02",
+     "sharpness": 3363.5
+    }
+   },
+   "window_m": 120,
+   "seconds": 24
+  },
+  {
+   "site_id": "CHG-0192",
+   "priority_rank": 192,
+   "lat": 41.34156,
+   "lon": 69.446922,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-09-12",
+    "release": 10842,
+    "resolution_m": 0.34,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0192_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 1673.5
+    },
+    "after": {
+     "file": "chips/CHG-0192_after.jpg",
+     "date": "2025-09-12",
+     "sharpness": 2902.0
+    }
+   },
+   "window_m": 400,
+   "seconds": 29
+  },
+  {
+   "site_id": "CHG-0193",
+   "priority_rank": 193,
+   "lat": 41.337791,
+   "lon": 69.45207,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-09-12",
+    "release": 10842,
+    "resolution_m": 0.34,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0193_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 1859.2
+    },
+    "after": {
+     "file": "chips/CHG-0193_after.jpg",
+     "date": "2025-09-12",
+     "sharpness": 1734.0
+    }
+   },
+   "window_m": 400,
+   "seconds": 25
+  },
+  {
+   "site_id": "CHG-0194",
+   "priority_rank": 194,
+   "lat": 41.280303,
+   "lon": 69.409558,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-11-02",
+    "release": 10842,
+    "resolution_m": 0.5,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0194_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 1858.9
+    },
+    "after": {
+     "file": "chips/CHG-0194_after.jpg",
+     "date": "2025-11-02",
+     "sharpness": 4306.4
+    }
+   },
+   "window_m": 266,
+   "seconds": 26
+  },
+  {
+   "site_id": "CHG-0195",
+   "priority_rank": 195,
+   "lat": 41.329827,
+   "lon": 69.457821,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-09-12",
+    "release": 10842,
+    "resolution_m": 0.34,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0195_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 2141.6
+    },
+    "after": {
+     "file": "chips/CHG-0195_after.jpg",
+     "date": "2025-09-12",
+     "sharpness": 1719.7
+    }
+   },
+   "window_m": 186,
+   "seconds": 24
+  },
+  {
+   "site_id": "CHG-0196",
+   "priority_rank": 196,
+   "lat": 41.351876,
+   "lon": 69.354262,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-11-02",
+    "release": 10842,
+    "resolution_m": 0.5,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0196_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 3060.7
+    },
+    "after": {
+     "file": "chips/CHG-0196_after.jpg",
+     "date": "2025-11-02",
+     "sharpness": 6313.4
+    }
+   },
+   "window_m": 120,
+   "seconds": 23
+  },
+  {
+   "site_id": "CHG-0197",
+   "priority_rank": 197,
+   "lat": 41.357948,
+   "lon": 69.612766,
+   "snapshots": 3,
+   "before": {
+    "date": "2023-06-12",
+    "release": 56102,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2024-06-25",
+    "release": 49849,
+    "resolution_m": 0.46,
+    "source": "Maxar"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0197_before.jpg",
+     "date": "2023-06-12",
+     "sharpness": 71.2
+    },
+    "after": {
+     "file": "chips/CHG-0197_after.jpg",
+     "date": "2024-06-25",
+     "sharpness": 71.2
+    }
+   },
+   "window_m": 400,
+   "seconds": 14
+  },
+  {
+   "site_id": "CHG-0198",
+   "priority_rank": 198,
+   "lat": 41.318131,
+   "lon": 69.543553,
+   "snapshots": 4,
+   "before": {
+    "date": "2023-03-17",
+    "release": 48925,
+    "resolution_m": 0.5,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-09-01",
+    "release": 10842,
+    "resolution_m": 0.34,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0198_before.jpg",
+     "date": "2023-03-17",
+     "sharpness": 24.4
+    },
+    "after": {
+     "file": "chips/CHG-0198_after.jpg",
+     "date": "2025-09-01",
+     "sharpness": 17.1
+    }
+   },
+   "window_m": 400,
+   "seconds": 29
+  },
+  {
+   "site_id": "CHG-0199",
+   "priority_rank": 199,
+   "lat": 41.293797,
+   "lon": 69.414859,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-11-02",
+    "release": 10842,
+    "resolution_m": 0.5,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0199_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 1754.8
+    },
+    "after": {
+     "file": "chips/CHG-0199_after.jpg",
+     "date": "2025-11-02",
+     "sharpness": 2688.8
+    }
+   },
+   "window_m": 400,
+   "seconds": 33
+  },
+  {
+   "site_id": "CHG-0200",
+   "priority_rank": 200,
+   "lat": 41.327261,
+   "lon": 69.36643,
+   "snapshots": 5,
+   "before": {
+    "date": "2023-10-29",
+    "release": 49849,
+    "resolution_m": 0.31,
+    "source": "Maxar"
+   },
+   "after": {
+    "date": "2025-11-02",
+    "release": 10842,
+    "resolution_m": 0.5,
+    "source": "Vantor"
+   },
+   "chips": {
+    "before": {
+     "file": "chips/CHG-0200_before.jpg",
+     "date": "2023-10-29",
+     "sharpness": 1670.3
+    },
+    "after": {
+     "file": "chips/CHG-0200_after.jpg",
+     "date": "2025-11-02",
+     "sharpness": 3041.3
+    }
+   },
+   "window_m": 216,
+   "seconds": 25
+  }
+ ]
+}

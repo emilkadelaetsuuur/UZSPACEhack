@@ -66,30 +66,62 @@
   .tag.a { right: calc(100% + 9px); } .tag.b { left: 9px; }
   .solo .tag { left: 14px; right: auto; }
   .vhrnote { position: absolute; top: var(--below-dock, 52px); left: 50%; transform: translateX(-50%); max-width: calc(100% - 24px); background: rgba(0, 0, 0, .86); border: 1px solid var(--hair-2); border-radius: 6px; padding: 4px 12px; font: 500 11.5px/1.5 var(--mono); letter-spacing: .03em; color: var(--ink); text-align: center; }
-  .legends { position: absolute; left: 12px; bottom: 48px; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+  /* bottom-left, never taller than the map below the date tags: a long legend scrolls instead of running off the top */
+  .legends { position: absolute; left: 12px; bottom: 48px; top: calc(var(--below-dock, 52px) + 30px); display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 6px; }
+  .legends > .legend { flex: 0 1 auto; min-height: 0; overflow-y: auto; }
   .legend { background: rgba(0, 0, 0, .88); border: 1px solid var(--hair-2); border-radius: 6px; padding: 8px 10px 7px; font: 500 11.5px/1.45 var(--mono); color: var(--ink); max-width: 290px; }
   .legend h4 { margin: 0 0 4px; font: 500 10px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); }
   .legend table { border-collapse: collapse; } .legend td { padding: 1px 0 1px 10px; white-space: nowrap; } .legend td:first-child { padding-left: 0; }
   .legend .k { display: inline-block; width: 10px; height: 10px; border-radius: 2px; vertical-align: -1px; margin-right: 7px; }
   .legend .n { text-align: right; color: var(--ink-2); } .legend .up { color: var(--ink); }
-  .legend .gd { display: block; margin: 0 0 2px 17px; font-size: 10px; line-height: 1.3; color: var(--ink-3); white-space: normal; max-width: 160px; font-weight: 400; }
-  .legend p.gi { margin: 0 0 6px; color: var(--ink-2); font-size: 10.5px; white-space: normal; }
-  #groundLegend.min .gi { display: none; }
   .legend p { margin: 6px 0 0; color: var(--ink-2); font-size: 10.5px; white-space: normal; }
-  #groundLegend { pointer-events: auto; max-width: min(340px, calc(100vw - 48px)); }
+  /* ground cover legend: header, the two dates as composition bars, one row per class (was → is), what to look for,
+     the class under the cursor, opacity, source. Minimised, only the header and the cursor readout stay. */
+  #groundLegend { pointer-events: auto; width: 340px; max-width: calc(100vw - 48px); padding: 10px 12px 10px; font: 400 12px/1.4 var(--sans); }
+  #groundLegend .gh { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  #groundLegend .gh h4 { margin: 0; font: 600 13px var(--sans); letter-spacing: 0; text-transform: none; color: #fff; }
+  #groundLegend .gmin { background: none; border: 1px solid var(--hair-2); border-radius: 4px; padding: 0 8px; font: 500 10px/19px var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); }
+  #groundLegend .gmin:hover { color: #fff; border-color: var(--ink-3); }
+  #groundLegend .gi { margin: 3px 0 9px; font-size: 11.5px; color: var(--ink-2); }
+  #groundLegend .gbars { margin: 0 0 10px; grid-template-columns: 34px 1fr; gap: 4px 8px; font-size: 11px; }
+  #groundLegend .gbars .track { height: 14px; }
+  #groundLegend .gbars .track i { transition: opacity .12s; }
+  .gc { display: grid; grid-template-columns: 11px 1fr 74px 40px; column-gap: 8px; align-items: start; padding: 3px 4px; margin: 0 -4px; border-radius: 4px; transition: opacity .12s; }
+  .gc:not(.hd):hover { background: var(--box-2); }
+  .gc .k { width: 11px; height: 11px; border-radius: 2px; margin: 3px 0 0; }
+  .gc .nm b { display: block; font-weight: 500; color: var(--ink); }
+  .gc .nm small { display: block; font-size: 10.5px; line-height: 1.3; color: var(--ink-3); }
+  .gc .v { text-align: right; white-space: nowrap; color: var(--ink-3); } .gc .v b { color: var(--ink); font-weight: 600; }
+  .gc .dl { text-align: right; color: var(--ink-2); font-weight: 600; }
+  .gc.hd { padding-bottom: 2px; font-size: 9.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+  .gc.hd .dl, .gc.hd .v { color: var(--ink-3); font-weight: 500; letter-spacing: .04em; }
+  .gc.key .nm b { color: #fff; font-weight: 700; } .gc.key .dl { color: #fff; }
+  #groundLegend .dim { opacity: .28; }
+  .glook { display: flex; align-items: center; gap: 9px; margin: 9px 0 0; padding: 7px 9px; border-radius: 6px; background: var(--box-2); font-size: 11.5px; color: var(--ink-2); }
+  .glook .sw { display: flex; align-items: center; gap: 3px; flex: none; color: var(--ink-3); }
+  .glook .sw i { display: block; width: 12px; height: 12px; border-radius: 2px; } .glook .sw .ar { margin: 0 3px; }
+  .glook b { color: #fff; font-weight: 600; }
   /* ground cover: the class colours over a grey photo, so green vegetation is not read against green fields underneath */
   #map.gmode .leaflet-images-pane, #map.gmode .leaflet-img2-pane { filter: grayscale(1) brightness(.7) contrast(1.1); }
   /* the classes are categories: zoomed in, each display pixel keeps its class colour instead of a blend of two neighbours */
   #map.gcrisp .leaflet-ground1-pane img, #map.gcrisp .leaflet-ground2-pane img { image-rendering: pixelated; }
-  #groundLegend h4 { display: flex; justify-content: space-between; gap: 14px; cursor: pointer; user-select: none; }
-  #groundLegend h4::after { content: "hide"; color: var(--ink-2); } #groundLegend.min h4::after { content: "show"; }
-  #groundLegend.min table, #groundLegend.min p, #groundLegend.min .op { display: none; } #groundLegend.min .read { margin-top: 4px; padding-top: 0; border-top: 0; }
+  #groundLegend.min .gfull { display: none; } #groundLegend.min .read { margin-top: 8px; }
   .legend .d { text-align: right; color: var(--ink-3); } .legend tr.hl td { color: #fff; font-weight: 700; } .legend tr.hl .d { color: var(--ink); }
-  .legend .read { display: grid; grid-template-columns: 32px 1fr; gap: 1px 6px; margin-top: 7px; padding-top: 6px; border-top: 1px solid var(--hair); min-height: 40px; color: var(--ink-2); }
-  .legend .read .h { grid-column: 1 / -1; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); }
-  .legend .read b { color: var(--ink); font-weight: 500; } .legend .read .chg { color: #fff; font-weight: 700; }
-  .legend .op { display: flex; align-items: center; gap: 8px; margin-top: 6px; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); }
+  /* under the cursor: 2023 class → 2025 class, and a badge when they differ */
+  .legend .read { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--hair); min-height: 58px; color: var(--ink-2); }
+  .legend .read .rh { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; font-size: 9.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+  .legend .read .badge { padding: 0 6px; border-radius: 3px; font-weight: 700; line-height: 16px; border: 1px solid var(--hair-2); color: var(--ink-2); }
+  .legend .read .badge.chg { border-color: #fff; color: #000; background: #fff; }
+  .legend .read .rv { display: grid; grid-template-columns: 1fr 16px 1fr; align-items: end; gap: 6px; }
+  .legend .read .rv .ar { text-align: center; color: var(--ink-3); padding-bottom: 1px; }
+  .legend .read .y { display: block; font-size: 10.5px; color: var(--ink-3); }
+  .legend .read .c { display: flex; align-items: center; gap: 6px; color: var(--ink); font-weight: 500; line-height: 1.25; }
+  .legend .read .c .k { flex: none; margin: 0; }
+  .legend .read .none { color: var(--ink-3); font-weight: 400; }
+  .legend .op { display: flex; align-items: center; gap: 10px; margin-top: 10px; font-size: 11px; color: var(--ink-2); }
   .legend .op input { flex: 1; height: 12px; accent-color: var(--paper); }
+  .legend .op output { width: 32px; text-align: right; color: var(--ink); }
+  #groundLegend .gsrc { margin-top: 8px; font-size: 10.5px; line-height: 1.4; color: var(--ink-3); }
   .gbars { display: grid; grid-template-columns: 30px 1fr; gap: 5px 8px; align-items: center; margin: 8px 0 6px; font: 11.5px var(--mono); color: var(--ink-2); }
   .gbars .track { display: flex; gap: 2px; height: 12px; } .gbars .track i { display: block; min-width: 2px; border-radius: 2px; }
   .gk { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
@@ -181,6 +213,7 @@
   .smt { display: inline-block; margin-left: 4px; padding: 0 5px; border-radius: 3px; border: 1px solid var(--hair-2); font: 500 10px/14px var(--mono); letter-spacing: .04em; color: var(--ink-2); white-space: nowrap; }
   .smt[data-l="new_structures"] { color: #000; background: var(--accent); border-color: var(--accent); }
   .smt[data-l="no_structure_visible"], .smt[data-l="earthworks_only"] { color: var(--ink); }
+  .smt[data-l="photos"] { border-style: dashed; color: var(--ink); }
   .smt.radar { color: #000; background: #9ecbff; border-color: #9ecbff; }
   .smt.field { color: #000; background: #cfae3a; border-color: #cfae3a; }
   .cut.fld { color: #cfae3a; border-top-color: #cfae3a; }
@@ -212,7 +245,7 @@
   .badge { display: inline-block; font: 700 11px/18px var(--mono); letter-spacing: .08em; padding: 0 7px; border-radius: 3px; background: var(--paper); color: var(--paper-ink); white-space: nowrap; }
   .conf { font: 600 10.5px/16px var(--mono); letter-spacing: .1em; text-transform: uppercase; padding: 0 6px; border-radius: 3px; border: 1px solid currentColor; }
   .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 10px; }
-  .pair figure { margin: 0; } .pair img { width: 100%; display: block; border-radius: 4px; border: 1px solid var(--hair); }
+  .pair figure { margin: 0; } .pair img, .pair canvas { width: 100%; height: auto; aspect-ratio: 1; display: block; border-radius: 4px; border: 1px solid var(--hair); background: #04070a; }
   .pair figcaption { font: 10px var(--mono); letter-spacing: .1em; color: var(--ink-3); margin-top: 3px; text-transform: uppercase; }
   .note { font-size: 12px; color: var(--ink-3); margin-top: 6px; }
   .nu { text-transform: none; }                 /* units inside upper-case captions: 0.5 m, not 0.5 M */
@@ -539,11 +572,11 @@ map.createPane('ground2').style.zIndex = 264;
 state.gOpacity = 0.6;
 // what each class is on the ground, and the rule that assigns it (ground.py, the detection rule's own thresholds)
 const GDESC = {
-  built: ['Roofs, concrete, asphalt, packed ground', 'SWIR1/Red < 1.35, NDVI < 0.30, NDTI < 0.08'],
-  bare: ['Open soil: graded plots, ploughed or bare fields', 'NDVI < 0.25 and not built-like'],
-  residue: ['Dry straw and stubble left after the harvest', 'NDTI > 0.12, NDVI < 0.35'],
+  built: ['Roofs, paving, packed ground', 'SWIR1/Red < 1.35, NDVI < 0.30, NDTI < 0.08'],
+  bare: ['Graded plots, ploughed fields', 'NDVI < 0.25 and not built-like'],
+  residue: ['Straw and stubble after harvest', 'NDTI > 0.12, NDVI < 0.35'],
   green: ['Growing crops, gardens, trees', 'NDVI > 0.45'],
-  sparse: ['Thin or drying plants, between bare and dense', 'everything else'],
+  sparse: ['Thin or drying plants', 'everything else'],
   water: ['River, canals, ponds', 'Sentinel-2 scene classification'],
 };
 const GSHORT = { built: 'built-like surface', bare: 'bare ground', residue: 'harvested field (stubble)', green: 'dense vegetation', sparse: 'sparse vegetation', water: 'water' };
@@ -560,6 +593,8 @@ function setGround(on) {
     state.g2.on('load', clipLater); state.g1.on('load', clipLater);
   }
   $('groundLegend').hidden = !on;
+  // on a short map (phones, small windows) the legend opens minimised, so the colours are not hidden under it
+  if (on && !state.groundSeen) { state.groundSeen = true; if (state.groundMin && map.getSize().y < 560) state.groundMin(true); }
   map.getContainer().classList.toggle('gmode', on);
   groundPanes();
   clipLater();
@@ -576,22 +611,40 @@ function groundPanes() {
 function renderGround() {
   const g = state.meta.ground;
   if (!g) { document.querySelector('[data-img]').parentElement.hidden = true; return; }
-  const [y1, y2] = years();
-  const share = (y, k) => (g.share[y][k] * 100).toFixed(1) + '%';
+  const [y1, y2] = years(), L1 = $('groundLegend');
+  const pc = (y, k) => g.share[y][k] * 100;
+  const byKey = Object.fromEntries(g.classes.map((c) => [c.key, c]));
+  const sw = (k) => (byKey[k] ? `<i style="background:${rgba(byKey[k])}" title="${esc(byKey[k].label)}"></i>` : '');
+  // one composition bar per date: the share of the whole area in each class, in legend order
+  const bar = (y) => `<div class="track">${g.classes.filter((c) => pc(y, c.key) > 0).map((c) => `<i data-k="${c.key}" style="flex:${pc(y, c.key)} 1 0;background:${rgba(c)}" title="${esc(c.label)} · ${pc(y, c.key).toFixed(1)}% in ${y}"></i>`).join('')}</div>`;
   const rows = g.classes.map((c) => {
-    const d = (g.share[y2][c.key] - g.share[y1][c.key]) * 100;
+    const a = pc(y1, c.key), b = pc(y2, c.key), d = b - a;
     const [what, rule] = GDESC[c.key] || ['', ''];
-    return `<tr${c.key === 'built' ? ' class="hl"' : ''}><td title="${esc(rule)}"><span class="k" style="background:${rgba(c)}"></span>${esc(c.label)}<span class="gd">${esc(what)}</span></td><td class="n">${share(y1, c.key)}</td><td class="n">${share(y2, c.key)}</td><td class="d">${d >= 0.05 ? '+' : d <= -0.05 ? '−' : ''}${Math.abs(d).toFixed(1)}</td></tr>`;
+    return `<div class="gc${c.key === 'built' ? ' key' : ''}" data-k="${c.key}" title="Rule: ${esc(rule)}"><span class="k" style="background:${rgba(c)}"></span>
+      <span class="nm"><b>${esc(c.label)}</b><small>${esc(what)}</small></span>
+      <span class="v">${a.toFixed(1)} → <b>${b.toFixed(1)}%</b></span><span class="dl">${d >= 0.05 ? '+' : d <= -0.05 ? '−' : ''}${Math.abs(d).toFixed(1)}</span></div>`;
   }).join('');
-  $('groundLegend').innerHTML = `<h4>Ground cover · what the surface was</h4>
-    <p class="gi">Each 10 m pixel is coloured by what covered it on that date: ${y1} left of the handle, ${y2} right. Where green or yellow on the left turns magenta on the right, new built-like surface appeared.</p>
-    <table><tr><td></td><td class="n">${y1}</td><td class="n">${y2}</td><td class="d" title="change in percentage points of the whole area">change</td></tr>${rows}</table>
+  L1.innerHTML = `<div class="gh"><h4>Ground cover</h4><button type="button" class="gmin" aria-expanded="true">Minimise</button></div>
+    <div class="gfull">
+      <p class="gi">What covered the ground on each date, one colour per 10 m pixel: ${y1} left of the handle, ${y2} right.</p>
+      <div class="gbars"><span>${y1}</span>${bar(y1)}<span>${y2}</span>${bar(y2)}</div>
+      <div class="gcls"><div class="gc hd"><span></span><span title="Share of the whole New Tashkent area in each class">Share of area</span><span class="v">${y1} → ${y2}</span><span class="dl" title="Change in percentage points of the whole area">change</span></div>${rows}</div>
+      <div class="glook"><span class="sw">${sw('green')}${sw('residue')}<span class="ar">→</span>${sw('built')}</span><span>Green or yellow in ${y1}, magenta in ${y2}: <b>new built-like surface</b></span></div>
+    </div>
     <div class="read" id="groundRead"></div>
-    <label class="op">Opacity <input type="range" id="gOpacity" min="20" max="100" step="5" value="${Math.round(state.gOpacity * 100)}"></label>
-    <p>Sentinel-2, 10 m, the detection rule's own classes. Map: patches under 1,000 m² merged; figures: every pixel. Surface only, not soil type or permission to build.</p>`;
-  // the header folds the legend down to the cursor readout, so it covers less of the map
-  $('groundLegend').querySelector('h4').addEventListener('click', () => $('groundLegend').classList.toggle('min'));
-  $('gOpacity').addEventListener('input', (e) => { state.gOpacity = e.target.value / 100; [state.g1, state.g2].forEach((l) => l && l.setOpacity(state.gOpacity)); });
+    <div class="gfull">
+      <label class="op"><span>Layer opacity</span><input type="range" id="gOpacity" min="20" max="100" step="5" value="${Math.round(state.gOpacity * 100)}"><output id="gOpv">${Math.round(state.gOpacity * 100)}%</output></label>
+      <p class="gsrc">Sentinel-2, 10 m: the detection rule's own surface classes. Surface only, not soil type or permission to build. The map merges patches under 1,000 m²; the figures count every pixel.</p>
+    </div>`;
+  // minimised, the legend keeps only the cursor readout, so it covers less of the map
+  const minBtn = L1.querySelector('.gmin');
+  state.groundMin = (m) => { L1.classList.toggle('min', m); minBtn.textContent = m ? 'Expand' : 'Minimise'; minBtn.setAttribute('aria-expanded', String(!m)); };
+  minBtn.addEventListener('click', () => state.groundMin(!L1.classList.contains('min')));
+  // pointing at a class row picks it out in both bars
+  const focus = (k) => L1.querySelectorAll('.gbars [data-k], .gcls .gc[data-k]').forEach((el) => el.classList.toggle('dim', !!k && el.dataset.k !== k));
+  L1.querySelector('.gcls').addEventListener('mouseover', (e) => { const r = e.target.closest('.gc[data-k]'); focus(r ? r.dataset.k : null); });
+  L1.querySelector('.gcls').addEventListener('mouseleave', () => focus(null));
+  $('gOpacity').addEventListener('input', (e) => { state.gOpacity = e.target.value / 100; $('gOpv').textContent = e.target.value + '%'; [state.g1, state.g2].forEach((l) => l && l.setOpacity(state.gOpacity)); });
   groundRead(null);
 }
 // readout: the class under the cursor on both dates, read from the displayed images (one pixel at a time)
@@ -624,10 +677,11 @@ function groundAt(ll) {
 function groundRead(v) {
   const el = $('groundRead');
   if (!el) return;
-  if (!v || (!v[0] && !v[1])) { el.innerHTML = '<span class="h">Under the cursor</span><span></span><span>Point at the map to read the surface on both dates.</span>'; return; }
+  if (!v || (!v[0] && !v[1])) { el.innerHTML = '<div class="rh"><span>Under the cursor</span></div><span class="none">Point at the map to see what covered that spot in both years.</span>'; return; }
   const [y1, y2] = years(), changed = v[0] && v[1] && v[0].key !== v[1].key;
-  const k = (c) => (c ? `<span><span class="k" style="background:${rgba(c)}"></span><b>${esc(c.label)}</b></span>` : '<span>no data (cloud or shadow)</span>');
-  el.innerHTML = `<span class="h">Under the cursor${changed ? ' · <span class="chg">changed</span>' : ''}</span><span>${y1}</span>${k(v[0])}<span>${y2}</span>${k(v[1])}`;
+  const k = (y, c) => `<div><span class="y">${y}</span>${c ? `<span class="c"><span class="k" style="background:${rgba(c)}"></span>${esc(c.label)}</span>` : '<span class="c none">no data (cloud or shadow)</span>'}</div>`;
+  el.innerHTML = `<div class="rh"><span>Under the cursor</span>${v[0] && v[1] ? `<span class="badge${changed ? ' chg' : ''}">${changed ? 'changed' : 'no change'}</span>` : ''}</div>
+    <div class="rv">${k(y1, v[0])}<span class="ar">→</span>${k(y2, v[1])}</div>`;
 }
 let readAt = null, readTimer = 0;
 map.on('mousemove', (e) => {
@@ -870,6 +924,54 @@ function chipPair(id, cap) {
     <figure><img src="${DATA}chips/${id}_2025.jpg?v=${state.meta.chips_v}" alt="${id} in 2025" loading="lazy"><figcaption>${state.meta.period_2}</figcaption></figure></div>
     ${cap ? `<p class="note">Sentinel-2, 10 m pixels, ${fmt(size)} m across; ${cap}.</p>` : ''}`;
 }
+// Sentinel-2 before/after for every site. build_web_data.py writes cut-outs for the first sites and the reference points;
+// any other site gets the same view cut in the browser from the photos the map shows (s2_<year>.jpg, or the 5 m display
+// version once the map has loaded it). Display only: the same pixels as the map, the outline as drawn on the map.
+const s2img = new Map();
+function s2Image(y) {
+  const url = `${DATA}s2_${y}${state.sharpReady ? '_x2' : ''}.jpg`;
+  if (!s2img.has(url)) s2img.set(url, new Promise((ok, fail) => { const im = new Image(); im.onload = () => ok(im); im.onerror = fail; im.src = url; }));
+  return s2img.get(url);
+}
+const S2PX = 480;   // canvas pixels (shown at half size, sharp on high-density screens)
+function s2Pair(id) {
+  if (state.meta.chips[id]) return chipPair(id);
+  const dates = [state.meta.period_1, state.meta.period_2];
+  return `<div class="pair" data-s2="${id}">${years().map((y, i) => `<figure><canvas width="${S2PX}" height="${S2PX}" role="img" aria-label="${id} in ${y}, Sentinel-2"></canvas><figcaption>${dates[i]}</figcaption></figure>`).join('')}</div>`;
+}
+function fillS2Pair(root) {
+  const el = root.querySelector('[data-s2]');
+  if (!el) return;
+  state.geoById = state.geoById || new Map(state.geo.features.map((x) => [x.properties.site_id, x]));
+  const f = state.geoById.get(el.dataset.s2);
+  if (!f) { el.remove(); return; }
+  // the map overlays are linear in Web Mercator between the image bounds, as in groundAt()
+  const crs = L.CRS.EPSG3857, bnd = state.meta.image_bounds;
+  const isw = crs.project(L.latLng(bnd[0])), ine = crs.project(L.latLng(bnd[1]));
+  const lb = L.geoJSON(f).getBounds(), a = crs.project(lb.getSouthWest()), b = crs.project(lb.getNorthEast());
+  const k = 1 / Math.cos(lb.getCenter().lat * Math.PI / 180);                        // projected units per metre
+  // window as in build_web_data.py: the site's larger side x 1.3 plus 120 m, at least 240 m and at most 5 km across
+  const half = Math.min(Math.max(Math.max(b.x - a.x, b.y - a.y) / k * 0.65 + 60, 120), 2500) * k;
+  const cx = (a.x + b.x) / 2, cy = (a.y + b.y) / 2, x0 = cx - half, y1 = cy + half;
+  const toC = (ll) => { const q = crs.project(L.latLng(ll[1], ll[0])); return [(q.x - x0) / (2 * half) * S2PX, (y1 - q.y) / (2 * half) * S2PX]; };
+  const polys = f.geometry.type === 'MultiPolygon' ? f.geometry.coordinates : [f.geometry.coordinates];
+  Promise.all(years().map(s2Image)).then((ims) => {
+    if (!el.isConnected) return;
+    el.querySelectorAll('canvas').forEach((cv, i) => {
+      const im = ims[i], c = cv.getContext('2d');
+      const px = (x) => (x - isw.x) / (ine.x - isw.x) * im.naturalWidth, py = (y) => (ine.y - y) / (ine.y - isw.y) * im.naturalHeight;
+      c.fillStyle = '#04070a'; c.fillRect(0, 0, S2PX, S2PX);
+      c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high';
+      c.drawImage(im, px(x0), py(y1), px(cx + half) - px(x0), py(cy - half) - py(y1), 0, 0, S2PX, S2PX);
+      c.lineJoin = 'round';
+      [['rgba(0,0,0,.7)', 6], ['#57e77d', 2.5]].forEach(([col, w]) => {
+        c.strokeStyle = col; c.lineWidth = w; c.beginPath();
+        polys.forEach((rings) => rings.forEach((ring) => ring.forEach((ll, j) => { const [x, y] = toC(ll); if (j) c.lineTo(x, y); else c.moveTo(x, y); })));
+        c.stroke();
+      });
+    });
+  }).catch(() => el.remove());
+}
 // ---- evidence ladder, step 3: dated sub-metre pairs. ladder.py writes the result into the queue (rank, confidence, reason).
 const share = (x) => x == null ? '–' : (x < 0.1 && x > 0 ? (x * 100).toFixed(1) : Math.round(x * 100)) + '%';
 function hTag(p) {
@@ -916,9 +1018,18 @@ function hiresUnitMore(r, title) {
     ${model ? `<dl class="kv">${model}</dl>` : ''}`;
 }
 const unitTitle = (r) => (r.kind === 'zone_cell' ? `Square ${r.unit_id.split('-C')[1]}` : '');
+// photos only (newtashkent/photos.py): the same archive pair for the next sites of the queue, no roof model, not in the score
+function photoBlock(p) {
+  const r = state.photos && state.photos.get(p.site_id);
+  if (!r || !r.chips.before) return '';
+  return `<div class="h3">Sharp archive photos</div>
+    <div class="text"><span class="smt" data-l="photos">photos only</span> <b style="color:#fff">Look for yourself</b><span class="gl">Not checked by the roof model (it ran on the first ${state.hiresMeta ? state.hiresMeta.units.filter((u) => u.kind === 'site').length : 40} sites); not in the score</span></div>
+    <div class="pair">${hChips(r)}</div>
+    <p class="note">Esri Wayback archive, sub-metre: the captures closest to ${state.meta.period_1} and ${state.meta.period_2}. Red = outline. Click a photo to enlarge.</p>`;
+}
 function hiresBlock(p) {
   const units = state.hires ? state.hiresBySite.get(p.site_id) || [] : [];
-  if (!units.length) return '';
+  if (!units.length) return photoBlock(p);
   return `<div class="h3">Sharp archive photos</div>
     ${units.map((r) => hiresUnit(r, unitTitle(r))).join('')}
     <p class="note">Esri Wayback archive, sub-metre. Red = outline. Click a photo to enlarge.</p>`;
@@ -928,9 +1039,18 @@ function hiresMore(p) {
   if (!units.length) return '';
   return `<div class="h3">Sharp archive images · how they were read</div>
     ${units.map((r) => hiresUnitMore(r, unitTitle(r))).join('')}
-    <p class="note">Every archive capture since 2022 at the place: filled dot = roof on the new-roof cells, empty = no roof, grey = unclear; yellow = the two Sentinel-2 dates. The pair is the archive captures closest to ${state.meta.period_1} and ${state.meta.period_2}; they show what appeared, they do not replace the detection. Roof model: ResNet-18, trained before the hackathon on other districts, not validated in New Tashkent; a structure = a group of neighbouring 10 m cells with a new roof.</p>`;
+    <p class="note">Every archive capture since 2022 at the place: filled dot = roof on the new-roof cells, empty = no roof, grey = unclear; yellow = the two Sentinel-2 dates. The pair is the archive captures closest to ${state.meta.period_1} and ${state.meta.period_2}; they show what appeared, they do not replace the detection. Roof model: ResNet-18, trained before the hackathon on other districts; checked in New Tashkent only against OpenStreetMap buildings (Method); a structure = a group of neighbouring 10 m cells with a new roof.</p>`;
 }
 function renderUnitImg(id) {
+  const ph = !(state.hires && state.hires.get(id)) && state.photos && state.photos.get(id);
+  if (ph) {
+    const src = (s) => `${s.date} (${esc(s.source || '?')}, ${s.resolution_m ?? '?'} m)`;
+    $('pop-subimg').innerHTML = `<h3>${id} · sub-metre pair<button class="x" type="button" aria-label="Close">×</button></h3>
+      <p>Photos only: not checked by the roof model, not in the score. Window ${ph.window_m ?? '?'} m; red = site outline from Sentinel-2.</p>
+      <div class="big">${hChips(ph)}</div>
+      <p class="note">Esri World Imagery Wayback: before ${src(ph.before)}, after ${src(ph.after)}; ${ph.snapshots} captures since 2022 at the place (<code>photos.py</code>).</p>`;
+    return;
+  }
   const r = state.hires.get(id);
   $('pop-subimg').innerHTML = `<h3>${id} · sub-metre pair<button class="x" type="button" aria-label="Close">×</button></h3>
     <p>${esc(state.hiresMeta.status_text[r.status])}${r.status === 'new_structures' ? ` · ${r.new_structures}` : ''}. Window ${r.window_m ?? '?'} m; red = ${r.kind === 'site' ? 'site outline from Sentinel-2' : r.kind === 'zone_cell' ? 'part of the zone inside a 250 m start cell' : '100 m circle around the development point'}.</p>
@@ -948,6 +1068,7 @@ function renderHiresSummary() {
   $('pop-submetre').innerHTML = `<h3>Evidence ladder · sub-metre archive<button class="x" type="button" aria-label="Close">×</button></h3>
     <p>Sentinel-2 shows where something changed. For the first 40 sites (scale = site) and two start cells of each zone among the first 40 rows, the Esri World Imagery Wayback archive gives dated sub-metre pairs: <b>before</b> = capture closest to ${state.meta.period_1}, <b>after</b> = closest to ${state.meta.period_2}, plus every capture since 2022 for dating. A roof model checks a grid of 10 m cells (roof if p ≥ ${m.params.ROOF_P}; new roof if p &lt; ${m.params.NO_ROOF_P} on before). <b>New structures</b> needs ${share(m.params.NEW_MIN)} or more new-roof cells.</p>
     <ul>${counts}</ul>
+    ${state.photosMeta ? `<p><b>Photos only</b> (<code>photos.py</code>): the same archive pair, without the roof model, for ${fmt(state.photosMeta.with_pair)} more sites up to rank ${state.photosMeta.top} (zones left out). They are there to look at: no status, nothing in the score changes.</p>` : ''}
     <p>Effect on the queue (<code>ladder.py</code>): new structures add the sixth priority term <b>confirmation = +${L.confirmation_value}</b> and raise confidence one level; no structure visible sets a site's confidence to <b>uncertain</b> (not a zone's: two start cells say little about the rest; not for paved surfaces and roads, which have no roof); <code>sensors_used</code> becomes <b>S2+S1+VHR</b> where a pair was used. ${fmt(L.rank_changed)} ranks and ${fmt(L.confidence_changed)} confidence values changed. Sites are never removed; the status stays <code>requires_review</code>; the sample check does not use this step.</p>
     <h4>Checked places</h4>
     <table class="t"><tr><th>Place</th><th class="n">Rank</th><th class="n">S2 rank</th><th>Sentinel-2 type</th><th>Pair</th><th>Status</th><th class="n">New</th><th>Appeared</th></tr>${sites.map(row).join('')}</table>
@@ -973,7 +1094,7 @@ function renderCard() {
   const gs = groundSay(p);
   $('card').innerHTML = `
     <div class="ctitle"><div><h2>${p.site_id}</h2><p>Rank ${fmt(p.priority_rank)} of ${fmt(state.sites.length)} · score ${p.score.toFixed(2)}</p></div><span class="badge">requires_review</span></div>
-    ${chipPair(p.site_id)}
+    ${s2Pair(p.site_id)}
     <dl class="kv sum">
       <dt>Change</dt><dd>${TYPES[p.change_type]}${p.scale === 'zone' ? ' <span class="smt zone">ZONE</span>' : ''}<span class="gl">${TYPE_HOW[p.change_type]}</span></dd>
       <dt>Area</dt><dd>${areaText(p.area_m2)}</dd>
@@ -1008,6 +1129,7 @@ function renderCard() {
       <div class="h3">What cannot be seen from space</div>
       <ul class="cant"><li>Whether a permit exists or what it allows.</li><li>The intended use of the site.</li><li>Who owns or occupies it.</li><li>Structures smaller than about 1,000 m² or changes outside the two August dates.</li></ul>
     </details>`;
+  fillS2Pair($('card'));
   const d = $('card').querySelector('details.dtl');
   d.open = !!state.detailsOpen;
   d.addEventListener('toggle', () => { state.detailsOpen = d.open; });
@@ -1315,6 +1437,12 @@ async function init() {
     const checked = hires.units.filter((r) => r.kind !== 'dev_point');
     $('subBtn').hidden = false; $('subSum').textContent = `${checked.length} places · ${checked.filter((r) => r.status === 'new_structures').length} with new roofs`;
     renderHiresSummary();
+  }
+  const photos = await fetch(HIRES + 'photos.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  if (photos && photos.sites_list) {
+    state.photosMeta = photos;
+    state.photos = new Map(photos.sites_list.map((r) => [r.site_id, { ...r, unit_id: r.site_id }]));
+    if (state.hiresMeta) renderHiresSummary();
   }
   $('sitesOnly').title = `Hide the ${meta.ladder.zones} zones of 100 ha and more (${fmt(meta.ladder.zone_area_ha)} ha) from the list; their start squares stay on the map`;
   const SN = meta.ladder.seasons;
