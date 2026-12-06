@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GOD EYE · Concept demo: a planned building on the ground</title>
+<title>Arasaka Vision · Concept demo: a planned building on the ground</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
 <style>
-  :root { --bg: #0b0d10; --panel: #111418; --line: #262c33; --fg: #eef1f4; --mut: #8d99a6; --plan: #ffd60a; --site: #57e77d; }
+  :root { --bg: #0b0d10; --panel: #111418; --line: #262c33; --fg: #eef1f4; --mut: #8d99a6; --plan: #ffd60a; --site: #57e77d; --ink: #9fc3ff; }
   * { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; background: var(--bg); color: var(--fg); font: 14px/1.45 Inter, system-ui, sans-serif; }
   #map { position: fixed; inset: 0; }
-  .panel { position: fixed; top: 12px; left: 12px; bottom: 12px; width: 340px; overflow-y: auto; background: rgba(17, 20, 24, .94);
+  .panel { position: fixed; top: 12px; left: 12px; bottom: 12px; width: 350px; overflow-y: auto; background: rgba(17, 20, 24, .94);
     border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; z-index: 2; }
   .brand { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
-  .brand b { font: 700 15px/1 Inter, sans-serif; letter-spacing: .12em; }
+  .brand b { font: 700 15px/1 Inter, sans-serif; letter-spacing: .12em; text-transform: uppercase; }
   .brand a { color: var(--mut); font-size: 12px; text-decoration: none; }
   .brand a:hover { color: var(--fg); }
   h1 { font-size: 17px; margin: 10px 0 4px; }
@@ -25,6 +25,7 @@
   button, .file { background: #1a1f25; color: var(--fg); border: 1px solid var(--line); border-radius: 6px; padding: 7px 10px; font: inherit; font-size: 13px; cursor: pointer; }
   button[aria-pressed="true"] { background: var(--fg); color: #0b0d10; border-color: var(--fg); }
   button:hover, .file:hover { border-color: #4a545e; }
+  button small { display: block; font-size: 11px; opacity: .7; }
   input[type="text"] { background: #0b0d10; color: var(--fg); border: 1px solid var(--line); border-radius: 6px; padding: 7px 9px; font: 13px 'JetBrains Mono', monospace; width: 120px; }
   input[type="range"] { width: 100%; accent-color: var(--plan); }
   .sl { display: grid; grid-template-columns: 70px 1fr 44px; align-items: center; gap: 8px; font-size: 13px; color: var(--mut); }
@@ -33,6 +34,9 @@
   .facts { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; font-size: 13px; }
   .facts span:nth-child(even) { text-align: right; font-family: 'JetBrains Mono', monospace; }
   .key { display: inline-block; width: 14px; height: 3px; vertical-align: middle; margin-right: 6px; }
+  .sheet { margin-top: 8px; border: 1px solid #23415f; border-radius: 6px; background: #0c1622; padding: 6px 8px 4px; }
+  .sheet .cap { display: flex; justify-content: space-between; font: 500 10px/1.2 'JetBrains Mono', monospace; color: var(--ink); letter-spacing: .06em; text-transform: uppercase; }
+  .sheet svg { display: block; width: 100%; height: 170px; }
   ul { margin: 6px 0 0; padding-left: 18px; color: #cfd5db; font-size: 13px; }
   li { margin: 4px 0; }
   .file input { display: none; }
@@ -44,16 +48,17 @@
 <body>
 <div id="map"></div>
 <aside class="panel">
-  <div class="brand"><b>GOD EYE</b><a href="index.html">← Review map</a></div>
+  <div class="brand"><b>Arasaka Vision</b><a href="index.html">← Review map</a></div>
   <h1>A planned building on the real ground</h1>
   <div class="demo"><b>Concept demo.</b> The building plans here are made up for the demo: no real project, permit, developer or owner. Nothing on this page is part of the review queue or its numbers.</div>
 
   <div class="lab">1 · Place</div>
   <div class="row"><input type="text" id="siteId" value="CHG-0027" aria-label="Site id"><button type="button" id="openSite">Open site</button></div>
-  <p class="hint">The <span class="key" style="background:var(--site)"></span>green outline is the change GOD EYE found between Aug 2023 and Aug 2025. Click the map to put the plan anywhere.</p>
+  <p class="hint">The <span class="key" style="background:var(--site)"></span>green outline is the change found between Aug 2023 and Aug 2025. Click the map to put the plan anywhere.</p>
 
-  <div class="lab">2 · Plan from the developer (demo)</div>
+  <div class="lab">2 · Developer's plan (demo)</div>
   <div class="row" id="plans"></div>
+  <div class="sheet"><div class="cap"><span id="sheetName">Ground-floor plan</span><span>demo · m</span></div><svg id="sheet" viewBox="0 0 320 170" aria-label="Ground-floor plan with dimensions"></svg></div>
   <div class="row" style="margin-top:6px"><label class="file">Upload a plan (GeoJSON)<input type="file" id="upload" accept=".json,.geojson"></label></div>
   <div id="upErr" class="err"></div>
 
@@ -72,7 +77,7 @@
     <li><b>The city</b>: the approved plan is uploaded once; every new satellite image is compared with it, and construction outside the approved outline goes to the review queue.</li>
     <li><b>Pricing</b>: per project for developers, per area and month for the city.</li>
   </ul>
-  <p class="hint">Imagery: Esri World Imagery, current, not dated. Outline: GOD EYE, Sentinel-2.</p>
+  <p class="hint">Imagery: Esri World Imagery, current, not dated. Outline: Sentinel-2 change, Arasaka Vision.</p>
 </aside>
 
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
@@ -81,22 +86,121 @@
 'use strict';
 const $ = (id) => document.getElementById(id);
 const API = '../api/v1/';
-const FLOOR = 3.2;   // metres per floor (demo)
-// demo plans in local metres (x east, y north, centred on 0,0); each polygon is one building part
+const FLOOR = 3.1, PLINTH = 0.45;   // metres (demo)
+const C = { cream: '#ede2cc', sand: '#e0cfae', brick: '#c07f58', white: '#f3f2ee', panel: '#dcd8cf', band: '#cfc6b6', glass: '#22313f', door: '#5b4130',
+  terra: '#a14e2f', slate: '#4a5056', plinth: '#7b766f', fence: '#cbbfaa', wallFence: '#b98a66', trunk: '#6b5136', leaf: '#557f3c', leaf2: '#456f31', rail: '#cfd8dc' };
+
+// ---- geometry in local metres (x east, y north); every plan is built from boxes, rings and slices
+const rect = (x0, y0, x1, y1) => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]];
+const grow = (b, d) => [b[0] - d, b[1] - d, b[2] + d, b[3] + d];
+const signed = (r) => r.reduce((a, p, i) => { const q = r[(i + 1) % r.length]; return a + p[0] * q[1] - q[0] * p[1]; }, 0) / 2;
+const ccw = (r) => (signed(r) < 0 ? r.slice().reverse() : r);
+const area = (r) => Math.abs(signed(r));
+const octagon = (x, y, r) => Array.from({ length: 8 }, (_, i) => { const a = (i + 0.5) * Math.PI / 4; return [x + r * Math.cos(a), y + r * Math.sin(a)]; });
+function G() { return { solids: [], flats: [], foot: [], gross: 0, top: 0 }; }
+function solid(g, rings, base, top, c) { g.solids.push({ rings, base, top, c }); g.top = Math.max(g.top, top); }
+function box(g, b, base, top, c) { solid(g, [rect(...b)], base, top, c); }
+function ringWall(g, b, t, base, top, c) { solid(g, [rect(...b), rect(...grow(b, -t)).reverse()], base, top, c); }
+function flat(g, b, c) { g.flats.push({ ring: rect(...b), c }); }
+function storeys(g, b, from, to, wall) {   // walls of floors [from, to), a thin slab band between floors
+  for (let f = from; f < to; f++) {
+    const z = PLINTH + f * FLOOR;
+    box(g, b, z, z + FLOOR - 0.18, wall);
+    box(g, grow(b, 0.06), z + FLOOR - 0.18, z + FLOOR, C.band);
+  }
+}
+function windows(g, b, from, to, o = {}) {   // glass set 0.14 m out of each facade; o.doors = [[edge, k], ...] on the ground floor
+  const r = rect(...b), w = o.w || 1.3, h = o.h || 1.5, sill = o.sill ?? 0.9, gap = o.gap || 3.2;
+  for (let i = 0; i < 4; i++) {
+    const a = r[i], c = r[(i + 1) % 4], dx = c[0] - a[0], dy = c[1] - a[1], L = Math.hypot(dx, dy);
+    if (o.skip && o.skip.includes(i)) continue;
+    const ux = dx / L, uy = dy / L, nx = uy, ny = -ux, n = Math.max(1, Math.floor((L - 1) / gap));
+    for (let k = 0; k < n; k++) {
+      const t = (k + 0.5) * L / n, cx = a[0] + ux * t, cy = a[1] + uy * t;
+      const p = (s, d) => [cx + ux * s + nx * d, cy + uy * s + ny * d];
+      for (let f = from; f < to; f++) {
+        const door = f === 0 && o.doors && o.doors.some(([e, kk]) => e === i && kk === k);
+        const ww = door ? 1.1 : w, z = PLINTH + f * FLOOR;
+        const poly = ccw([p(-ww / 2, -0.02), p(ww / 2, -0.02), p(ww / 2, 0.14), p(-ww / 2, 0.14)]);
+        solid(g, [poly], door ? z : z + sill, door ? z + 2.2 : z + sill + h, door ? C.door : C.glass);
+      }
+    }
+  }
+}
+function gable(g, b, z, h, c, eave = 0.5, N = 9) {   // stepped slices towards a ridge along the longer side
+  const [x0, y0, x1, y1] = grow(b, eave), alongX = (x1 - x0) >= (y1 - y0), half = alongX ? (y1 - y0) / 2 : (x1 - x0) / 2;
+  for (let k = 0; k < N; k++) {
+    const d = half * k / N;
+    box(g, alongX ? [x0, y0 + d, x1, y1 - d] : [x0 + d, y0, x1 - d, y1], z + h * k / N, z + h * (k + 1) / N, c);
+  }
+}
+function flatRoof(g, b, z, wall) { box(g, b, z, z + 0.2, '#8e8a84'); ringWall(g, b, 0.3, z, z + 0.9, wall); }
+function tree(g, x, y, s = 1) {
+  solid(g, [ccw(octagon(x, y, 0.25 * s))], 0, 2.2 * s, C.trunk);
+  solid(g, [ccw(octagon(x, y, 2.1 * s))], 2 * s, 4.3 * s, C.leaf);
+  solid(g, [ccw(octagon(x, y, 1.4 * s))], 4.3 * s, 5.7 * s, C.leaf2);
+}
+function plinth(g, b) { box(g, grow(b, 0.15), 0, PLINTH, C.plinth); }
+function foot(g, b, floors) { g.foot.push(rect(...b)); g.gross += area(rect(...b)) * floors; }
+
+// ---- the demo plans (made up): each builds its geometry for a number of floors
 const PLANS = {
-  house: { label: 'House', floors: 2, zoom: 18.6, parts: [[[-6, -5], [6, -5], [6, 1], [1, 1], [1, 5], [-6, 5]]] },
-  town: { label: 'Townhouses', floors: 3, zoom: 18.3, parts: [0, 1, 2, 3].map((i) => { const x = -16 + i * 8, d = i % 2 ? 1 : 0; return [[x, -5 + d], [x + 8, -5 + d], [x + 8, 5 + d], [x, 5 + d]]; }) },
-  block: { label: 'Apartment block', floors: 9, zoom: 17.7, parts: [[[-30, -7.5], [30, -7.5], [30, 7.5], [-30, 7.5]]] },
-  campus: { label: 'Block + wing', floors: 12, zoom: 17.5, parts: [[[-24, -7.5], [24, -7.5], [24, 7.5], [-24, 7.5]], [[9, 7.5], [24, 7.5], [24, 37.5], [9, 37.5]]] },
+  house: { label: 'Family house', sub: 'gable roof', floors: 2, max: 3, zoom: 18.9, build(F) {
+    const g = G(), b = [-6, -4.5, 6, 4.5], plot = [-13, -12, 13, 10];
+    flat(g, plot, '#7f9b5b'); flat(g, [-1.5, -12, 1.5, -4.5], '#bdb5a8'); flat(g, [4, -12, 9, -4.5], '#a9a398');
+    ringWall(g, plot, 0.2, 0, 1.8, C.fence);
+    plinth(g, b); storeys(g, b, 0, F, C.cream); windows(g, b, 0, F, { doors: [[0, 1]] });
+    gable(g, b, PLINTH + F * FLOOR, 2.7, C.terra);
+    tree(g, -9.5, 6); tree(g, 9.5, 6.5, 1.1); tree(g, -10, -8, 0.9);
+    foot(g, b, F); return g; } },
+  villa: { label: 'Modern villa', sub: 'flat roof, terrace', floors: 2, max: 3, zoom: 18.9, build(F) {
+    const g = G(), b1 = [-8, -5, 8, 5], b2 = [-8, -5, 3, 5], plot = [-15, -17, 15, 11];
+    flat(g, plot, '#7f9b5b'); flat(g, [-7, -15, 4, -8], '#d8d1c3'); flat(g, [-6, -14, 3, -9], '#3aa0cf');
+    ringWall(g, plot, 0.2, 0, 2.0, '#e6e3dc');
+    plinth(g, b1); storeys(g, b1, 0, 1, C.white); windows(g, b1, 0, 1, { w: 2.4, h: 2.2, sill: 0.35, gap: 3.8, doors: [[0, 1]] });
+    if (F > 1) {
+      ringWall(g, [3, -5, 8, 5], 0.08, PLINTH + FLOOR, PLINTH + FLOOR + 1.0, C.rail);
+      storeys(g, b2, 1, F, C.white); windows(g, b2, 1, F, { w: 2.4, h: 2.2, sill: 0.35, gap: 3.8 });
+      flatRoof(g, b2, PLINTH + F * FLOOR, C.white);
+    } else flatRoof(g, b1, PLINTH + FLOOR, C.white);
+    tree(g, -12, 7, 1.1); tree(g, 11, 7);
+    foot(g, b1, 1); if (F > 1) g.gross += area(rect(...b2)) * (F - 1); return g; } },
+  hovli: { label: 'Courtyard house', sub: 'hovli, three wings', floors: 1, max: 2, zoom: 18.9, build(F) {
+    const g = G(), wings = [[-10, 4, 10, 10], [-10, -10, -4, 4], [4, -10, 10, 4]], plot = [-12, -12, 12, 12];
+    flat(g, plot, '#9a8f74'); flat(g, [-4, -10, 4, 4], '#cdbd9b');
+    ringWall(g, plot, 0.3, 0, 2.4, C.wallFence);
+    wings.forEach((b, i) => { plinth(g, b); storeys(g, b, 0, F, C.brick); windows(g, b, 0, F, { doors: i === 0 ? [[0, 2]] : null }); gable(g, b, PLINTH + F * FLOOR, 2.0, C.slate, 0.4); foot(g, b, F); });
+    tree(g, -1.5, -3, 1.1); tree(g, 2, -6.5, 0.9);
+    return g; } },
+  town: { label: 'Townhouses', sub: '4 homes in a row', floors: 3, max: 4, zoom: 18.5, build(F) {
+    const g = G(), row = [-14, -5.5, 14, 5.5], walls = [C.cream, C.sand, C.white, C.brick];
+    flat(g, [-15, -11, 15, 8], '#a9a398');
+    for (let i = 0; i < 4; i++) {
+      const x = -14 + i * 7, b = [x, -5.5, x + 7, 5.5];
+      flat(g, [x + 0.4, -10.5, x + 6.6, -6], i % 2 ? '#7f9b5b' : '#86a262');
+      plinth(g, b); storeys(g, b, 0, F, walls[i]); windows(g, b, 0, F, { doors: [[0, 0]], skip: [1, 3] });
+      foot(g, b, F);
+    }
+    gable(g, row, PLINTH + F * FLOOR, 3.0, C.slate, 0.5);
+    tree(g, -17, -8, 0.9); tree(g, 17, -8, 0.9);
+    return g; } },
+  block: { label: 'Apartment block', sub: 'flat roof', floors: 9, max: 16, zoom: 17.9, build(F) {
+    const g = G(), b = [-24, -7, 24, 7];
+    flat(g, [-29, -14, 29, 12], '#b7b2a8'); flat(g, [-27, -13, 27, -10], '#7f9b5b');
+    plinth(g, b); storeys(g, b, 0, F, C.panel); windows(g, b, 0, F, { w: 1.5, h: 1.6, gap: 3.0, doors: [[0, 3], [0, 8], [0, 12]] });
+    flatRoof(g, b, PLINTH + F * FLOOR, C.panel);
+    box(g, [-15, -2, -10, 3], PLINTH + F * FLOOR, PLINTH + F * FLOOR + 3, C.panel); box(g, [10, -2, 15, 3], PLINTH + F * FLOOR, PLINTH + F * FLOOR + 3, C.panel);
+    for (let x = -22; x <= 22; x += 7.3) tree(g, x, -11.5, 0.9);
+    foot(g, b, F); return g; } },
 };
 const st = { plan: 'house', center: null, rot: 0, floors: 2, site: null, upload: null };
 
 const map = new maplibregl.Map({
-  container: 'map', center: [69.374, 41.345], zoom: 17, pitch: 60, bearing: -25, maxPitch: 75,
+  container: 'map', center: [69.397, 41.216], zoom: 18.9, pitch: 60, bearing: -25, maxPitch: 75,
   style: { version: 8,
     sources: { esri: { type: 'raster', tileSize: 256, maxzoom: 19,
       tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],
-      attribution: 'Imagery © Esri, Maxar, Earthstar Geographics · Concept demo by GOD EYE' } },
+      attribution: 'Imagery © Esri, Maxar, Earthstar Geographics · Concept demo by Arasaka Vision' } },
     layers: [{ id: 'esri', type: 'raster', source: 'esri' }] },
 });
 map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'bottom-right');
@@ -106,43 +210,68 @@ function toLngLat([x, y]) {
   const xr = x * c - y * s, yr = x * s + y * c, [lon, lat] = st.center;
   return [lon + xr / (111320 * Math.cos(lat * Math.PI / 180)), lat + yr / 110540];
 }
-function footprint() {   // array of GeoJSON polygons on the ground
-  if (st.upload) return st.upload;
-  return PLANS[st.plan].parts.map((ring) => { const r = ring.map(toLngLat); return turf.polygon([[...r, r[0]]]); });
-}
+const geo = (ring) => { const r = ring.map(toLngLat); return [...r, r[0]]; };
 function render() {
   if (!st.center || !map.getSource('plan')) return;
-  const fp = footprint(), floors = [];
-  fp.forEach((poly) => {
-    for (let i = 0; i < st.floors; i++) floors.push(turf.feature(poly.geometry, { base: i * FLOOR, top: i * FLOOR + FLOOR - 0.25, c: i % 2 ? '#d9d5cc' : '#ece9e2' }));
-    floors.push(turf.feature(poly.geometry, { base: st.floors * FLOOR - 0.25, top: st.floors * FLOOR + 0.35, c: '#5b6168' }));
-  });
-  map.getSource('plan').setData(turf.featureCollection(floors));
-  map.getSource('foot').setData(turf.featureCollection(fp));
-  facts(fp);
-}
-function facts(fp) {
-  const area = fp.reduce((s, p) => s + turf.area(p), 0);
-  let inside = null;
-  if (st.site) {
-    inside = 0;
-    fp.forEach((p) => { const x = turf.intersect(turf.featureCollection([p, st.site])); if (x) inside += turf.area(x); });
+  let solids, flats, fp, gross, top;
+  if (st.upload) {   // an uploaded outline: plain storeys and a flat roof
+    fp = st.upload; flats = []; solids = []; gross = 0;
+    fp.forEach((p) => {
+      for (let f = 0; f < st.floors; f++) {
+        solids.push(turf.feature(p.geometry, { base: f * FLOOR, top: f * FLOOR + FLOOR - 0.18, c: C.cream }));
+        solids.push(turf.feature(p.geometry, { base: f * FLOOR + FLOOR - 0.18, top: f * FLOOR + FLOOR, c: C.band }));
+      }
+      gross += turf.area(p) * st.floors;
+    });
+    top = st.floors * FLOOR;
+  } else {
+    const g = PLANS[st.plan].build(st.floors);
+    solids = g.solids.map((s) => turf.feature({ type: 'Polygon', coordinates: s.rings.map(geo) }, { base: s.base, top: s.top, c: s.c }));
+    flats = g.flats.map((f) => turf.feature({ type: 'Polygon', coordinates: [geo(f.ring)] }, { c: f.c }));
+    fp = g.foot.map((r) => turf.polygon([geo(r)]));
+    gross = g.gross; top = g.top;
   }
+  map.getSource('plan').setData(turf.featureCollection(solids));
+  map.getSource('flats').setData(turf.featureCollection(flats));
+  map.getSource('foot').setData(turf.featureCollection(fp));
+  facts(fp, gross, top);
+}
+function facts(fp, gross, top) {
+  const area = fp.reduce((s, p) => s + turf.area(p), 0);
   const fmt = (n) => Math.round(n).toLocaleString('en-US');
-  const rows = [['Footprint', `${fmt(area)} m²`], ['Floors × height', `${st.floors} × ${FLOOR} m = ${(st.floors * FLOOR).toFixed(1)} m`],
-    ['Floor area (gross)', `${fmt(area * st.floors)} m²`]];
+  const rows = [['Footprint', `${fmt(area)} m²`], ['Floors', `${st.floors}`], ['Height to the top', `${top.toFixed(1)} m`], ['Floor area (gross)', `${fmt(gross)} m²`]];
   if (st.site) {
-    rows.push(['Site found by GOD EYE', `${st.site.properties.site_id}`]);
-    rows.push(['Plan inside the changed area', `${Math.round(inside / area * 100)}%`]);
-    rows.push(['Plan outside it', `${fmt(area - inside)} m²`]);
+    let inside = 0;
+    fp.forEach((p) => { const x = turf.intersect(turf.featureCollection([p, st.site])); if (x) inside += turf.area(x); });
+    rows.push(['Site in the queue', `${st.site.properties.site_id}`], ['Plan inside the changed area', `${Math.round(inside / area * 100)}%`], ['Plan outside it', `${fmt(area - inside)} m²`]);
   }
   $('facts').innerHTML = rows.map(([a, b]) => `<span>${a}</span><span>${b}</span>`).join('');
 }
+function drawSheet() {   // the plan as a drawing: ground-floor outlines with overall dimensions
+  const svg = $('sheet');
+  if (st.upload) { $('sheetName').textContent = 'Uploaded outline'; svg.innerHTML = '<text x="160" y="90" fill="#9fc3ff" font-size="11" text-anchor="middle" font-family="JetBrains Mono, monospace">outline from the file</text>'; return; }
+  const g = PLANS[st.plan].build(1), rings = [...g.foot, ...g.flats.slice(0, 1).map((f) => f.ring)];
+  const xs = rings.flat().map((p) => p[0]), ys = rings.flat().map((p) => p[1]);
+  const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
+  const s = Math.min(250 / (x1 - x0), 120 / (y1 - y0)), ox = 160 - (x0 + x1) / 2 * s, oy = 80 + (y0 + y1) / 2 * s;
+  const P = (p) => `${(ox + p[0] * s).toFixed(1)},${(oy - p[1] * s).toFixed(1)}`;
+  const fx = g.foot.flat().map((p) => p[0]), fy = g.foot.flat().map((p) => p[1]);
+  const [a0, a1, b0, b1] = [Math.min(...fx), Math.max(...fx), Math.min(...fy), Math.max(...fy)];
+  const ink = '#9fc3ff', yb = oy - b0 * s + 14, xr = ox + a1 * s + 14;
+  svg.innerHTML = (g.flats.length ? `<polygon points="${g.flats[0].ring.map(P).join(' ')}" fill="none" stroke="#3b5a7a" stroke-dasharray="3 3"/>` : '')
+    + g.foot.map((r) => `<polygon points="${r.map(P).join(' ')}" fill="rgba(159,195,255,.12)" stroke="${ink}" stroke-width="1.4"/>`).join('')
+    + `<line x1="${ox + a0 * s}" x2="${ox + a1 * s}" y1="${yb}" y2="${yb}" stroke="${ink}" stroke-width=".8"/><line x1="${ox + a0 * s}" x2="${ox + a0 * s}" y1="${yb - 4}" y2="${yb + 4}" stroke="${ink}"/><line x1="${ox + a1 * s}" x2="${ox + a1 * s}" y1="${yb - 4}" y2="${yb + 4}" stroke="${ink}"/>`
+    + `<text x="${ox + (a0 + a1) / 2 * s}" y="${yb + 11}" fill="${ink}" font-size="10" text-anchor="middle" font-family="JetBrains Mono, monospace">${(a1 - a0).toFixed(1)} m</text>`
+    + `<line x1="${xr}" x2="${xr}" y1="${oy - b0 * s}" y2="${oy - b1 * s}" stroke="${ink}" stroke-width=".8"/><text x="${xr + 4}" y="${oy - (b0 + b1) / 2 * s + 3}" fill="${ink}" font-size="10" font-family="JetBrains Mono, monospace">${(b1 - b0).toFixed(1)} m</text>`
+    + `<text x="6" y="164" fill="#5f7d9c" font-size="9" font-family="JetBrains Mono, monospace">dashed: plot</text>`;
+  $('sheetName').textContent = `${PLANS[st.plan].label} · ground floor`;
+}
 function planButtons() {
-  $('plans').innerHTML = Object.entries(PLANS).map(([k, p]) => `<button type="button" data-plan="${k}" aria-pressed="${!st.upload && k === st.plan}">${p.label} · ${p.floors} fl.</button>`).join('');
+  $('plans').innerHTML = Object.entries(PLANS).map(([k, p]) => `<button type="button" data-plan="${k}" aria-pressed="${!st.upload && k === st.plan}">${p.label}<small>${p.sub} · ${p.floors} fl.</small></button>`).join('');
   document.querySelectorAll('[data-plan]').forEach((b) => b.addEventListener('click', () => {
-    st.plan = b.dataset.plan; st.upload = null; st.floors = PLANS[st.plan].floors; $('floors').value = st.floors; $('floorsV').value = st.floors;
-    $('upErr').textContent = ''; planButtons(); render();
+    st.plan = b.dataset.plan; st.upload = null; st.floors = PLANS[st.plan].floors;
+    $('floors').max = PLANS[st.plan].max; $('floors').value = st.floors; $('floorsV').value = st.floors;
+    $('upErr').textContent = ''; planButtons(); drawSheet(); render();
     if (st.center) map.easeTo({ center: st.center, zoom: PLANS[st.plan].zoom });
   }));
 }
@@ -174,7 +303,7 @@ $('upload').addEventListener('change', async (e) => {
     turf.flattenEach(g, (f) => { if (f.geometry && f.geometry.type === 'Polygon') polys.push(turf.polygon(f.geometry.coordinates)); });
     if (!polys.length) throw new Error('no polygon');
     st.upload = polys; st.center = turf.centroid(turf.featureCollection(polys)).geometry.coordinates;
-    $('upErr').textContent = ''; planButtons(); map.jumpTo({ center: st.center }); render();
+    $('upErr').textContent = ''; planButtons(); drawSheet(); map.jumpTo({ center: st.center }); render();
   } catch (err) { $('upErr').textContent = 'Could not read the file: a GeoJSON polygon in longitude/latitude is expected.'; }
 });
 map.on('click', (e) => { if (st.upload) return; st.center = [e.lngLat.lng, e.lngLat.lat]; render(); });
@@ -182,17 +311,19 @@ let ready = false;
 function init() {
   if (ready || !map.isStyleLoaded()) return;
   ready = true;
-  map.addSource('site', { type: 'geojson', data: turf.featureCollection([]) });
-  map.addSource('foot', { type: 'geojson', data: turf.featureCollection([]) });
-  map.addSource('plan', { type: 'geojson', data: turf.featureCollection([]) });
+  const empty = turf.featureCollection([]);
+  ['site', 'foot', 'plan', 'flats'].forEach((s) => map.addSource(s, { type: 'geojson', data: empty }));
   map.addLayer({ id: 'site-fill', type: 'fill', source: 'site', paint: { 'fill-color': '#57e77d', 'fill-opacity': 0.08 } });
   map.addLayer({ id: 'site-casing', type: 'line', source: 'site', paint: { 'line-color': '#000', 'line-width': 5, 'line-opacity': 0.6 } });
   map.addLayer({ id: 'site-line', type: 'line', source: 'site', paint: { 'line-color': '#57e77d', 'line-width': 2.5 } });
+  map.addLayer({ id: 'flats', type: 'fill', source: 'flats', paint: { 'fill-color': ['get', 'c'], 'fill-opacity': 0.92 } });
   map.addLayer({ id: 'foot-line', type: 'line', source: 'foot', paint: { 'line-color': '#ffd60a', 'line-width': 2, 'line-dasharray': [2, 1] } });
   map.addLayer({ id: 'plan-3d', type: 'fill-extrusion', source: 'plan', paint: {
     'fill-extrusion-color': ['get', 'c'], 'fill-extrusion-base': ['get', 'base'], 'fill-extrusion-height': ['get', 'top'],
-    'fill-extrusion-opacity': 0.95, 'fill-extrusion-vertical-gradient': true } });
-  planButtons();
+    'fill-extrusion-opacity': 1, 'fill-extrusion-vertical-gradient': false } });
+  if (innerWidth > 700) map.setPadding({ left: 380, top: 0, right: 0, bottom: 0 });   // keep the building clear of the panel
+  map.setLight({ anchor: 'map', position: [1.4, 215, 40], intensity: 0.45, color: '#ffffff' });
+  planButtons(); drawSheet();
   const id = new URLSearchParams(location.search).get('site') || 'CHG-0027';
   $('siteId').value = id;
   openSite(id);

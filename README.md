@@ -1,8 +1,10 @@
-# GOD EYE · Construction Change Review Queue
+# Arasaka Vision · Construction Change Review Queue
+
+**Live map:** https://godeye.moddai.uz · **Concept demo:** https://godeye.moddai.uz/web/concept.html · **Code:** https://github.com/emilkadelaetsuuur/UZSPACEhack
 
 A ranked queue of physical construction changes in New Tashkent between two Copernicus Sentinel-2 dates. Every site comes with a reason for its rank, the spectral evidence and one status: `requires_review`. The system shows where something changed on the ground. It does not decide whether anything is permitted.
 
-Sentinel-2 shows where something changed. GOD EYE then climbs an **evidence ladder** for the top of the queue:
+Sentinel-2 shows where something changed. Arasaka Vision then climbs an **evidence ladder** for the top of the queue:
 - large connected zones get start cells;
 - the top sites get dated sub-metre image pairs from the Esri Wayback archive, with a count of new roofed structures and the interval in which they appeared.
 
@@ -29,18 +31,22 @@ Also: [What existed before the start](#what-existed-before-the-start) · [Reposi
 
 | | |
 |---|---|
-| Team | **GOD EYE** *(TODO: official team name as registered)* |
+| Team | **Arasaka Vision** (earlier working name: GOD EYE) |
+| Live demo | **https://godeye.moddai.uz** (map and review queue) · concept demo: https://godeye.moddai.uz/web/concept.html |
+| Code | https://github.com/emilkadelaetsuuur/UZSPACEhack |
 | Event | Uzspace Hackathon, 5–6 December 2026 |
 | Track | Challenge 2: Illegal Construction Monitoring (official track name) |
 | Pilot area | New Tashkent (Yangi Toshkent), Eastern Perimeter of Tashkent: Yuqorichirchiq and Urtachirchiq districts, 527 km² |
 
 ## 2. Participants and roles
 
-*TODO: the team fills this table. Do not leave it empty in the submission.*
-
 | Name | Role | What they did |
 |---|---|---|
-| TODO | TODO | TODO |
+| Bobur Arifbaev | Product Lead | Defined the challenge, user needs and product scope |
+| Yuriy Alaverdyan | DevOps Engineer | Responsible for deployment and infrastructure |
+| Emil Abduraxmanov | AI/ML Engineer | Developed the change screening logic, selected thresholds, reviewed model outputs and analysed errors |
+| Shaxriyor Axmedov | Data Engineer | Handled data ingestion, processing services, APIs, storage and reliability of the application workflow |
+| Behruz Baxromjonov | Designer | Designed the web interface, interactive map experience, layer controls and presentation |
 
 ## 3. Problem and solution
 
@@ -64,7 +70,7 @@ Also: [What existed before the start](#what-existed-before-the-start) · [Reposi
   - the sample check on 26 points;
   - export of the same files.
 
-**What is different.** GOD EYE is a review layer on top of change detection and of state monitoring, not a replacement for either:
+**What is different.** Arasaka Vision is a review layer on top of change detection and of state monitoring, not a replacement for either:
 
 - **A work list, not a mask.** Every site has a rank and a printed reason. Nothing is dropped silently: patches the field filter moves out stay on the map, with the reason.
 - **Evidence in steps.** Sentinel-2 at 10 m covers all 527 km²; dated sub-metre archive pairs are added where the queue starts. A roof model counts new roofed structures and brackets when they appeared. The ladder can move a site up or down, but never removes it and never touches the sample check.
@@ -487,7 +493,7 @@ These two are built on top of the core task for developers, investors, GIS compa
 
 [`newtashkent/api_client.py`](newtashkent/api_client.py) (standard library only) answers the insurer's question "which candidate sites lie within R metres of this point?": `python newtashkent/api_client.py 41.3244 69.4289 500`. On that example it returns 19 sites within 500 m, nearest first; the point lies inside CHG-0006. The `hires_*` fields derive from Esri World Imagery Wayback, whose terms apply to their use.
 
-**Concept demo: a planned building on the ground** ([`web/concept.html`](web/concept.html), linked from the map and from every site card). A sketch of how the project could be paid for, not part of the analysis. It puts a building plan in 3D on the current Esri imagery of a chosen site (MapLibre GL, Turf), with floors and rotation. It then reports the footprint and how much of it lies inside the change GOD EYE found. The four plans are made up for the demo; there is no real project, permit, developer or owner. A plan can also be uploaded as a GeoJSON polygon. The idea behind it:
+**Concept demo: a planned building on the ground** ([`web/concept.html`](web/concept.html), linked from the map and from every site card). A sketch of how the project could be paid for, not part of the analysis. It puts a building plan in 3D (five made-up plans with windows, roofs, yard and trees, and a dimensioned plan drawing) on the current Esri imagery of a chosen site (MapLibre GL, Turf), with floors and rotation. It then reports the footprint and how much of it lies inside the change Arasaka Vision found. The five plans are made up for the demo; there is no real project, permit, developer or owner. A plan can also be uploaded as a GeoJSON polygon. The idea behind it:
 - a developer shows buyers the planned building on the real plot;
 - a city uploads the approved outline once, and construction outside it on later images goes to the review queue.
 
@@ -549,7 +555,7 @@ The hackathon platform opened on 2026-12-05 at 12:00 (UTC+5). Everything in the 
 | Sub-metre prototype for four sectors in Tashkent and Samarkand: pipeline, configuration and a prototype web page (Russian UI) | 2026-12-04 to 2026-12-05 morning | No. Not linked from the map; its data includes third-party layers whose terms of use are not yet verified |
 | ResNet-18 roof (building-presence) model and its training pipeline | trained 2026-12-04 22:00 | Weights and training code: no. `hires.py` reuses the model architecture, the Wayback version lookup and the tile mosaic from the prototype, rewritten in English |
 | Manual review of 10 prototype sites | 2026-12-04 | No |
-| The GOD EYE logo, hosting scripts | 2026-12-04 | Logo: yes (`web/logo-mark.svg`) |
+| The logo (made under the earlier name GOD EYE), hosting scripts | 2026-12-04 | Logo: yes (`web/logo-mark.svg`) |
 
 | Built during the hackathon | |
 |---|---|

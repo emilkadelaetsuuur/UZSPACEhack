@@ -91,7 +91,7 @@ def openapi(example_site, example_cell):
         return {"get": op}
     return {
         "openapi": "3.0.3",
-        "info": {"title": "GOD EYE construction change data, New Tashkent", "version": "1",
+        "info": {"title": "Arasaka Vision construction change data, New Tashkent", "version": "1",
                  "description": "Static JSON files. " + " ".join(RULES)},
         "servers": [{"url": "/api/v1"}],
         "paths": {
@@ -153,7 +153,7 @@ def main():
     example_site, example_cell = sites["site_id"].iloc[0], summary["top_cells"][0]["cell_id"]
     write(API / "openapi.json", openapi(example_site, example_cell))
     index = {
-        "name": "GOD EYE construction change data, New Tashkent", "version": "1",
+        "name": "Arasaka Vision construction change data, New Tashkent", "version": "1",
         "aoi": meta["aoi"], "periods": [meta["period_1"], meta["period_2"]],
         "counts": {"sites": len(sites), "cells": len(grid), "cells_with_sites": len(by_cell)},
         "crs": "Coordinates EPSG:4326; areas computed in EPSG:32642 on the 10 m Sentinel-2 grid",

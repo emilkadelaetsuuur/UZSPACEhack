@@ -1,4 +1,4 @@
-"""Client for the static GOD EYE data API (api/v1): candidate sites near a point, for an exposure check.
+"""Client for the static Arasaka Vision data API (api/v1): candidate sites near a point, for an exposure check.
 
 Standard library only, so it runs anywhere Python 3 does. It reads the cells around the point (cell id =
 floor(lat * 100)_floor(lon * 100)), keeps the sites whose bounding box can reach the radius, fetches those sites and
