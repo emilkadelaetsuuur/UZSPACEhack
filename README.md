@@ -581,3 +581,18 @@ models/                  roof-model weights for hires.py (not committed)
 ```
 
 The `.gitignore` is a whitelist: only the folders above are committed.
+
+## What is not in this repository, and why
+
+Everything needed to read, check and rerun the method is committed: code, `outputs/`, the map data and this README. The following is left out on purpose.
+
+| Left out | Size | Why | How to get it back |
+|---|---|---|---|
+| The official data pack (`pack/`: Sentinel-2 scenes, reference points, OSM layers) | 211 MB | It is distributed by the organisers, and the brief keeps it out of the repository | Put the pack in `pack/data/uzspace_ch2_new_tashkent_pack`, or pass its path to `detect_changes.py` |
+| Roof-model weights (`models/`) | 137 MB | Trained before the hackathon (see "What existed before the start"); the brief keeps weights out | `hires.py --collect` rebuilds the sub-metre results from the committed per-place records without the weights |
+| Esri World Imagery Wayback cut-outs (`data/newtashkent_hires/chips/`, contact sheets, `review/`) | about 70 MB | Esri terms of use: shown on the live site, not redistributed in a repository | `hires.py`, `photos.py`, `reference_review.py --images` and `ground_check.py --photos` fetch them again |
+| Download caches (`data/_cache/`: SoilGrids, Sentinel-1, spring scenes, Wayback lookups) | 4.6 GB | Copies of public services, far too large for Git | The scripts download them again on the first run |
+| The local vision-language model (Qwen3-VL-2B) | | Public weights, run on the team's machine | Its answers are committed (`outputs/vlm_*`, section 6.2) |
+| Generated files: `api/v1/` and the site build | | Rebuilt from the committed data | `python newtashkent/build_api.py`; the site is `web/` and `data/` served as static files |
+| Deployment scripts (`pipeline/`, `deploy/`) and the prototype configuration (`config/`) | | Specific to our server; the prototype predates the hackathon | Not needed to reproduce the results |
+
