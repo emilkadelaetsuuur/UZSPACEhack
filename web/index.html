@@ -192,6 +192,8 @@
   .chip { border: 1px solid var(--hair-2); border-radius: 12px; background: none; padding: 2px 9px; font: 500 11.5px var(--mono); color: var(--ink-2); }
   .chip[aria-pressed="true"] { background: var(--paper); color: var(--paper-ink); border-color: var(--paper); }
   .chip i { font-style: normal; opacity: .6; margin-left: 4px; }
+  a.chip { text-decoration: none; display: inline-flex; align-items: center; }
+  a.chip:hover { color: var(--paper); border-color: var(--paper); }
   .btn { width: 100%; display: flex; justify-content: space-between; align-items: center; margin-top: 6px; padding: 8px 10px; border: 1px solid var(--hair-2); border-radius: 6px; background: var(--box); text-align: left; font-size: 13px; }
   .btn:hover { background: var(--box-2); }
   .btn span { font: 10.5px var(--mono); color: var(--ink-3); letter-spacing: .04em; }
@@ -385,6 +387,7 @@
     <div class="qsub">Most likely construction first: larger, more built-like and stronger changes score higher.<span id="qsubF" hidden> Sites that turned green again the next spring, as fields do, come last.</span></div>
     <div class="formula">score = area + built-like surface + change strength + former cropland + major road + confirmation · <a href="#" data-pop="method">formula</a></div>
     <div class="qtools"><button class="chip" type="button" id="fieldsOff" aria-pressed="false" hidden title="View filter only: hide sites that were green again in spring 2025 and spring 2026 on half or more of their area, as fields are. Sites with new roofs on the sharp photos stay. Not part of the rank (see Method)">Hide green again</button><button class="chip" type="button" id="sitesOnly" aria-pressed="false" title="Hide zones of 100 ha and more from the list; their start squares stay on the map">Hide big zones</button><button class="chip vlm" type="button" id="vlmOnly" aria-pressed="false" hidden title="A local AI model looked at the sharp photos and sees a field or no change where the rule sees construction. A second opinion, not evidence">AI disagrees</button></div>
+    <div class="qtools"><a class="chip" id="routeG" target="_blank" rel="noopener" title="Trip plan: the first 10 sites of this list as one route in Google Maps, starting at the top site and going to the nearest next one. The queue order does not change">Route: top 10 ↗</a><a class="chip" id="routeY" target="_blank" rel="noopener" title="The same 10 sites as one route in Yandex Maps">Yandex ↗</a></div>
     <div class="list" id="list"></div>
   </div>
   <div id="cardView" style="display:none;flex-direction:column;min-height:0;flex:1">
@@ -1000,6 +1003,24 @@ $('vlmOnly').addEventListener('click', () => {
 map.on('zoomend', () => { if (!state.layers.pins) return; layoutBadges(); showPins(); layoutBadgesSoon(); });   // again after the sharp-image switch, which can hide the swipe
 map.on('move resize', layoutBadgesSoon);
 $('swipe').addEventListener('input', layoutBadgesSoon);
+// Trip planning only: links to a map app at a site's point (lat/lon inside the polygon, from the queue).
+function gmapsAt(p) { return `https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lon}`; }
+function ymapsAt(p) { return `https://yandex.com/maps/?pt=${p.lon},${p.lat}&z=16&l=sat`; }
+// Visiting order for a day trip: start at the first site of the list, then always the nearest site not yet visited.
+// It orders the trip only; the queue order stays as ranked.
+function tripOrder(sites) {
+  if (!sites.length) return [];
+  const km = (a, b) => Math.hypot((a.lat - b.lat) * 111.32, (a.lon - b.lon) * 111.32 * Math.cos(a.lat * Math.PI / 180));
+  const left = sites.slice(1), out = [sites[0]];
+  while (left.length) {
+    const last = out[out.length - 1];
+    let k = 0;
+    left.forEach((s, i) => { if (km(last, s) < km(last, left[k])) k = i; });
+    out.push(left.splice(k, 1)[0]);
+  }
+  return out;
+}
+
 function renderList() {
   const rows = state.filtered.slice(0, state.shown);
   const area = state.filtered.reduce((s, p) => s + p.area_m2, 0);
@@ -1014,6 +1035,9 @@ function renderList() {
       <span class="sc" title="Priority score and confidence">${p.score.toFixed(2)}<i style="color:${CONF[p.confidence]}">${p.confidence}</i></span>
     </button>`).join('') + (state.filtered.length > state.shown ? `<button class="more" type="button" id="more">Show ${fmt(Math.min(150, state.filtered.length - state.shown))} more of ${fmt(state.filtered.length - state.shown)}</button>` : '');
   $('list').querySelectorAll('.row').forEach((b) => b.addEventListener('click', () => select(b.dataset.id, true)));
+  const trip = tripOrder(state.filtered.slice(0, 10));
+  $('routeG').href = trip.length ? 'https://www.google.com/maps/dir/' + trip.map((p) => `${p.lat},${p.lon}`).join('/') : '#';
+  $('routeY').href = trip.length ? 'https://yandex.com/maps/?rtt=auto&rtext=' + trip.map((p) => `${p.lat},${p.lon}`).join('~') : '#';
   const more = $('more'); if (more) more.onclick = () => { state.shown += 150; renderList(); };
 }
 
@@ -1203,7 +1227,7 @@ function renderCard() {
       ${p.s1_mean_dvv_db == null ? '' : `<dt>Radar</dt><dd>${p.s1_mean_dvv_db > 0 ? '+' : ''}${p.s1_mean_dvv_db} dB <span class="micro">reference only</span><span class="gl">Sentinel-1 change, Aug 2023 to Aug 2025. Not in the score: fields change as much (Method)</span></dd>`}
       ${soilRow(p)}
       <dt>Confidence</dt><dd><span class="conf" style="color:${CONF[p.confidence]}">${p.confidence}</span><span class="gl">${confWhy(p)}</span></dd>
-      <dt>Location</dt><dd>${p.lat}, ${p.lon}</dd>
+      <dt>Location</dt><dd>${p.lat}, ${p.lon}<br><a href="${gmapsAt(p)}" target="_blank" rel="noopener" title="Open this point in Google Maps to plan the trip">Google Maps ↗</a> · <a href="${ymapsAt(p)}" target="_blank" rel="noopener" title="Open this point in Yandex Maps to plan the trip">Yandex Maps ↗</a></dd>
     </dl>
     <div class="h3">Why rank ${fmt(p.priority_rank)} · score ${p.score.toFixed(2)}</div>
     ${terms}
