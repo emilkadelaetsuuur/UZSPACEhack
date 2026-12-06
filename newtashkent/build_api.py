@@ -11,9 +11,10 @@ new, needs no server code and no keys, so the site stays static. Every site keep
                                 sites touching the cell with their bounding boxes, so a point lookup needs no database
   api/v1/market/summary.json, api/v1/market/grid.geojson   market view (market.py)
   api/v1/ground/summary.json    ground-cover shares in the AOI (build_web_data.py)
+  api/v1/soil/summary.json      topsoil reference from SoilGrids 2.0 for the AOI (soil.py); not in the score
 
 A client for point lookups (exposure checks) is newtashkent/api_client.py (standard library only).
-Run after market.py and build_web_data.py:  python newtashkent/build_api.py
+Run after market.py, build_web_data.py and soil.py:  python newtashkent/build_api.py
 api/ is generated, not committed; pipeline/build_site.py copies it to the site.
 """
 import json
@@ -49,6 +50,7 @@ FIELDS = {
     "new_built_ha": "Built-like surface new in the second period inside the site (market.py)",
     "built_share_2023, built_share_2025": "Share of the site that is built-like surface on each date",
     "cell_id": "0.01 degree cell of the representative point: floor(lat * 100)_floor(lon * 100)",
+    "soil_*": "Topsoil 0-30 cm inside the site, SoilGrids 2.0 model estimate at 250 m (soil.py): soil_texture (USDA class), soil_clay/sand/silt in %, soil_soc organic carbon in %, soil_phh2o pH in water, soil_clay_q05/q95 and soil_sand_q05/q95 the model's 90% range, soil_no_value_share the share of the site without a model value. Reference only, not in the rank: the AOI is clay loam almost everywhere and the range at a point is wider than the spread between sites",
 }
 RULES = [
     "Physical change only. status is requires_review for every site: a detected change does not establish permit status, use, ownership or value.",
@@ -62,6 +64,7 @@ LICENCES = [
     "hires_* fields are derived from Esri World Imagery Wayback; Esri's terms apply to their use.",
     "s1_* fields: Sentinel-1 RTC from Microsoft Planetary Computer (contains modified Copernicus Sentinel data [2023, 2025]).",
     "field_share: Sentinel-2 L2A from Microsoft Planetary Computer (contains modified Copernicus Sentinel data [2025, 2026]).",
+    "soil_* fields and soil/summary.json: SoilGrids 2.0, ISRIC - World Soil Information, CC BY 4.0.",
 ]
 
 
@@ -103,6 +106,7 @@ def openapi(example_site, example_cell):
             "/market/summary.json": get("Market view: totals, first cells by growth, zones"),
             "/market/grid.geojson": get("Market view per cell as a GeoJSON FeatureCollection"),
             "/ground/summary.json": get("Ground-cover class shares in the AOI on both dates"),
+            "/soil/summary.json": get("Topsoil reference for the AOI from SoilGrids 2.0: texture shares, medians, spread; not in the score"),
         },
     }
 
@@ -112,7 +116,8 @@ def main():
         shutil.rmtree(API)
     queue = pd.read_csv(OUT / "review_queue.csv")
     market_sites = pd.read_csv(OUT / "market_sites.csv")
-    sites = gpd.read_file(OUT / "candidate_sites.gpkg")[["site_id", "geometry"]].merge(queue, on="site_id").merge(market_sites, on="site_id")
+    soil = pd.read_csv(OUT / "soil_sites.csv")    # soil.py; one row per site, empty values where the model has none
+    sites = gpd.read_file(OUT / "candidate_sites.gpkg")[["site_id", "geometry"]].merge(queue, on="site_id").merge(market_sites, on="site_id").merge(soil, on="site_id", how="left")
     sites = sites.sort_values("priority_rank").to_crs("EPSG:4326").reset_index(drop=True)
     grid = gpd.read_file(OUT / "market_grid.geojson")
     summary = json.loads((OUT / "market_summary.json").read_text(encoding="utf-8"))
@@ -149,6 +154,8 @@ def main():
     shutil.copy2(OUT / "market_grid.geojson", API / "market" / "grid.geojson")
     write(API / "ground" / "summary.json", {"period_1": meta["period_1"], "period_2": meta["period_2"], **meta["ground"],
                                             "note": "Share of valid AOI pixels per class; physical surface only."})
+    write(API / "soil" / "summary.json", {**json.loads((OUT / "soil_summary.json").read_text(encoding="utf-8")),
+                                          "note": "Reference only, not in the rank or the queue. A model estimate, not a survey: a construction decision needs samples taken on site."})
 
     example_site, example_cell = sites["site_id"].iloc[0], summary["top_cells"][0]["cell_id"]
     write(API / "openapi.json", openapi(example_site, example_cell))
@@ -165,6 +172,7 @@ def main():
             {"path": "market/summary.json", "what": "Market view: totals, first cells by growth, zones"},
             {"path": "market/grid.geojson", "what": "Market view per cell"},
             {"path": "ground/summary.json", "what": "Ground-cover shares on both dates"},
+            {"path": "soil/summary.json", "what": "Topsoil reference from SoilGrids 2.0 (not in the score)"},
             {"path": "openapi.json", "what": "OpenAPI 3.0 description of these paths"},
         ],
         "bulk_files": ["../../outputs/review_queue.csv", "../../outputs/review_queue.geojson", "../../outputs/candidate_sites.gpkg",
